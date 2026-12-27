@@ -144,12 +144,14 @@
             shadeOpen || device.classList.contains('lifted');
         window.webkit?.messageHandlers.browser.postMessage({action:'suspend', value:!!value});
     }
-    function suspendMaps() {
+    function suspendLocation() {
         if (active === 'maps') document.dispatchEvent(new Event('mapsuspend'));
+        if (active === 'weather') ClassicWeather.suspend();
     }
     function openShade(open) {
-        if (open) suspendMaps();
+        if (open) suspendLocation();
         if (open) document.activeElement.blur();
+        if (open && !shadeOpen) ClassicWeather.refreshWidget();
         shadeOpen = open;
         suspendBrowser(false);
         device.classList.toggle('notifications',open);
@@ -158,7 +160,7 @@
         device.classList.toggle('darkBar',open || ['camera','photos','videos','music','weather','stocks'].includes(active));
     }
     function toggleSwitcher(show) {
-        if (show) suspendMaps();
+        if (show) suspendLocation();
         $('#switcher').classList.toggle('open',show);
         $('#switcher').inert = !show;
         device.classList.toggle('lifted',show);
@@ -202,7 +204,7 @@
         animate(app,[{transform:'scale(.15)',opacity:0},{transform:'scale(1)',opacity:1}],285);
     }
     function leaveApp() {
-        suspendMaps();
+        suspendLocation();
         suspendBrowser(true);
         active = null;
         device.classList.remove('inApp','darkBar');
@@ -227,7 +229,7 @@
         go(page === 1 ? 0 : 1);
     }
     function power() {
-        suspendMaps();
+        suspendLocation();
         if (!sleep.hidden) { sleep.hidden = true; return; }
         document.activeElement.blur();
         toggleSwitcher(false);
@@ -275,7 +277,7 @@
             $('#app [data-media=shutter]')?.click();
         } else volume(event);
     }
-    $('#forecast').onclick = () => launch('weather');
+    ClassicWeather.attachWidget($('#forecast'), () => launch('weather'));
     $('#ticker').onclick = () => launch('stocks');
     $('#quickCamera').onclick = () => unlock(true);
     document.addEventListener('click',e => {
@@ -315,6 +317,7 @@
         suppressTap = false;
         if (e.button !== 0 || !sleep.hidden || device.classList.contains('lifted')) return;
         let type = '';
+        if (shadeOpen && e.target.closest('#forecast')) return;
         if (e.target.closest('#slider')) type = 'unlock';
         else if (!lock.hidden) return;
         else if (shadeOpen || e.target.closest('#status')) type = 'shade';

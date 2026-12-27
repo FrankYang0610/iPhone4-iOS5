@@ -24,6 +24,7 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     }
 
     private let maps = MapServices()
+    private let weather = WeatherServices()
     private let browser = MobileBrowser()
     private var window: DeviceWindow!
     private let hardware = HardwareView(frame: NSRect(x: 0, y: 0, width: 388, height: 752))
@@ -46,8 +47,9 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         window.collectionBehavior = [.fullScreenNone]
         window.setAccessibilityLabel("iPhone 4 simulator")
         let config = WKWebViewConfiguration()
-        config.applicationNameForUserAgent = "iPhone4-iOS5/0.2"
+        config.applicationNameForUserAgent = "iPhone4-iOS5/0.3"
         config.userContentController.addScriptMessageHandler(browser, contentWorld:.page, name:"browser")
+        config.userContentController.addScriptMessageHandler(weather, contentWorld: .page, name: "weather")
         config.userContentController.addScriptMessageHandler(maps, contentWorld: .page, name: "maps")
         #if DEBUG
         if CommandLine.arguments.contains("--verify") { config.websiteDataStore = .nonPersistent() }
@@ -92,7 +94,7 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         }
         #if DEBUG
         if CommandLine.arguments.contains("--verify") {
-            Task { await SmokeTest.run(webView: webView, hardware: hardware, browser: browser) }
+            Task { await SmokeTest.run(webView: webView, hardware: hardware, browser: browser, weather: weather) }
         }
         #endif
     }
@@ -114,6 +116,7 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         browser.hide()
         maps.cancel()
+        weather.cancel()
         hasLaunched = false
         webView.reload()
     }

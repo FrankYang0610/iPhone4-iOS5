@@ -9,7 +9,7 @@ enum SmokeTest {
         init(_ message: String) { errorDescription = message }
     }
 
-    static func run(webView: WKWebView, hardware: HardwareView, browser: MobileBrowser) async {
+    static func run(webView: WKWebView, hardware: HardwareView, browser: MobileBrowser, weather: WeatherServices) async {
         let base = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
             .appendingPathComponent("build/Previews")
         func pause(_ ms: UInt64) async throws {
@@ -87,7 +87,7 @@ enum SmokeTest {
                 guard let remote = browser.visiblePage, remote.title == "Example Domain",
                       remote.url?.host == "example.org" else { throw Failure("External page failed to load") }
                 let hasBridge = try await remote.evaluateJavaScript(
-                    "!!(window.webkit?.messageHandlers?.maps || window.webkit?.messageHandlers?.browser)")
+                    "['maps', 'browser', 'weather'].some(name => !!window.webkit?.messageHandlers?.[name])")
                 guard hasBridge as? Bool == false else { throw Failure("Simulator bridge leaked into Safari") }
                 try await capture("SafariLive")
                 func tap(_ key:String) async throws {
@@ -118,6 +118,144 @@ enum SmokeTest {
                 try await pause(250)
                 guard browser.visiblePage == nil else { throw Failure("Web page visible over lock screen") }
                 print("Verified real Safari navigation, bookmarks, page previews, tab switching, isolation and screen locking.")
+                exit(0)
+            }
+            if CommandLine.arguments.contains("--live-weather") {
+                // Only use named public cities in the verification web view.
+                var capturedNight = false
+                func tap(_ selector: String) async throws {
+                    try await waitFor("document.querySelector('\(selector):not(:disabled)')")
+                    try await check("document.querySelector('\(selector)').click(); return true;")
+                }
+                func forecast(_ city: String) async throws -> Double {
+                    try await waitFor("""
+                        document.querySelector('.wx-front[data-status=ready]') &&
+                        document.querySelector('.wx-name')?.textContent.includes('\(city)') &&
+                        document.querySelectorAll('.wx-day').length === 6
+                    """)
+                    let reading = try await webView.evaluateJavaScript("""
+                        document.querySelector('.wx-current')?.textContent.replace('−', '-').match(/-?[0-9]+/)?.[0]
+                    """)
+                    guard let text = reading as? String, let value = Double(text) else {
+                        throw Failure("No current temperature for \(city).")
+                    }
+                    // Local daylight changes throughout the year and across test runs.
+                    if !capturedNight, try await webView.evaluateJavaScript(
+                        "!!document.querySelector('.wx-board.night')") as? Bool == true {
+                        try await capture("WeatherNight")
+                        capturedNight = true
+                    }
+                    return value
+                }
+
+                try await check("PhoneUI.launch('weather'); return true;")
+                _ = try await forecast("Cupertino")
+                try await capture("WeatherLive")
+                try await tap(".wx-hourly")
+                try await waitFor("document.querySelectorAll('.wx-hour').length === 24")
+                try await capture("WeatherHourly")
+                try await tap(".wx-hourly")
+                try await tap("[data-city-index=\"1\"]")
+                _ = try await forecast("New York")
+                try await capture("WeatherNewYork")
+
+                try await tap(".wx-info")
+                try await waitFor("document.querySelector('.wx-settings')")
+                try await capture("WeatherCities")
+                try await tap("[data-wx=celsius]")
+                try await tap("[data-wx=add]")
+                try await check("""
+                    const input = document.querySelector('[data-wx=search]');
+                    input.focus();
+                    input.value = 'Tokyo';
+                    input.dispatchEvent(new Event('input', {bubbles:true}));
+                    input.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', bubbles:true}));
+                    return true;
+                """)
+                let tokyo = ".wx-result[aria-label^=\"Tokyo,\"][aria-label*=\"Japan\"]"
+                try await waitFor("document.querySelector('\(tokyo)')")
+                try await capture("WeatherSearch")
+                try await tap(tokyo)
+                try await waitFor("document.querySelector('.wx-city-list [aria-label=\"Tokyo\"]')")
+                try await tap("[data-wx=done]")
+                let celsius = try await forecast("Tokyo")
+                try await capture("WeatherTokyo")
+
+                try await check("""
+                    PhoneUI.home();
+                    document.querySelector('#app').getAnimations().forEach(a => a.finish());
+                    return true;
+                """)
+                try await waitFor("document.querySelector('#app').hidden")
+                try await check("PhoneUI.launch('weather'); return true;")
+                _ = try await forecast("Tokyo")
+                try await tap(".wx-info")
+                try await waitFor("document.querySelector('[data-wx=celsius]')?.getAttribute('aria-pressed') === 'true'")
+                try await check("""
+                    return document.querySelectorAll('.wx-city-list [aria-label="Tokyo"]').length === 1;
+                """)
+                try await capture("WeatherSavedCities")
+                try await tap("[data-wx=fahrenheit]")
+                try await tap("[data-wx=done]")
+                let fahrenheit = try await forecast("Tokyo")
+                // The displayed readings are independently rounded to whole degrees.
+                guard abs(fahrenheit - (celsius * 1.8 + 32)) <= 1.5 else {
+                    throw Failure("Temperature did not convert between Celsius and Fahrenheit.")
+                }
+                try await capture("WeatherFahrenheit")
+                try await check("""
+                    const card = document.querySelector('.wx-board');
+                    return getComputedStyle(card).visibility === 'visible' &&
+                        card.contains(document.elementFromPoint(100,210)) &&
+                        [...card.querySelectorAll('img')].every(image => image.naturalWidth > 0);
+                """)
+                try await tap(".wx-current")
+                try await capture("WeatherDetails")
+                try await tap(".wx-details")
+                weather.failNextForecast = true
+                try await tap(".wx-update")
+                try await waitFor("document.querySelector('.wx-front[data-status=error] .wx-update')?.textContent.includes('Retry')")
+                try await check("return document.querySelectorAll('.wx-day').length === 6;")
+                try await tap(".wx-update")
+                _ = try await forecast("Tokyo")
+
+                try await check("""
+                    const pointer = (type,x,y,target=document) => target.dispatchEvent(
+                        new PointerEvent(type,{bubbles:true,clientX:x,clientY:y}));
+                    pointer('pointerdown',160,5,document.querySelector('#status'));
+                    pointer('pointermove',160,310); pointer('pointerup',160,310);
+                    return document.querySelector('#forecast strong').textContent === 'Tokyo';
+                """)
+                try await capture("WeatherWidget")
+                try await check("""
+                    const widget = document.querySelector('#forecast');
+                    for (const [type,x] of [['pointerdown',250],['pointerup',60]]) {
+                        widget.dispatchEvent(new PointerEvent(type,{bubbles:true,clientX:x,clientY:40}));
+                    }
+                    return widget.querySelectorAll('img').length === 6;
+                """)
+                try await capture("WeatherWeek")
+                try await check("PhoneUI.home(); return true;")
+                try await tap(".wx-info")
+                try await waitFor("document.querySelector('.wx-settings')")
+                // The verification host supplies a denial and a fixed public test location.
+                let request = """
+                    const target = document.querySelector('[data-wx=local]');
+                    document.querySelector('.wx-settings').onclick({target,isTrusted:true});
+                    return true;
+                """
+                try await check(request)
+                try await waitFor("document.querySelector('.wx-notice').textContent.includes('Location Services')")
+                try await check(request)
+                try await waitFor("document.querySelector('[data-wx=local]').getAttribute('aria-checked') === 'true'")
+                try await tap("[data-wx=done]")
+                _ = try await forecast("Local Weather")
+                try await capture("WeatherLocalTest")
+                try await check("""
+                    return document.querySelector('.wx-title small').textContent === 'Hong Kong' &&
+                        !JSON.parse(localStorage.getItem('ios5.forecasts')).some(report=>report.id === 'local');
+                """)
+                print("Verified six-day and hourly forecasts, city search, units, offline retry, both widget views and simulated local weather.")
                 exit(0)
             }
             if CommandLine.arguments.contains("--live-maps") {

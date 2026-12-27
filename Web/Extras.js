@@ -1,4 +1,4 @@
-// Weather, Stocks and Compass use local sample data. Safari uses a native web view.
+// Stocks and Compass use local sample data. Safari uses a native web view.
 (() => {
   'use strict';
   const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
@@ -23,83 +23,6 @@
       const item = event.target.closest('button[data-key]');
       if (item) action(item.dataset.key);
     };
-  }
-
-  // Weather
-  const cities = [
-    { name: 'Cupertino', now: 73, days: [
-      ['sun', 76, 56], ['sun', 77, 55], ['partial', 74, 54], ['sun', 75, 57], ['sun', 78, 55], ['partial', 73, 53]
-    ] },
-    { name: 'New York', now: 62, days: [
-      ['partial', 65, 53], ['rain', 61, 49], ['cloud', 64, 50], ['sun', 69, 54], ['partial', 67, 51], ['sun', 70, 56]
-    ] },
-    { name: 'Hong Kong', now: 79, days: [
-      ['rain', 82, 72], ['rain', 81, 72], ['partial', 84, 75], ['partial', 83, 73], ['cloud', 81, 72], ['sun', 85, 77]
-    ] }
-  ];
-  function weatherSymbol(type) {
-    return `<span class="ex-sky ${type}">
-      ${['sun','partial'].includes(type) ? '<i></i>' : ''}
-      ${type !== 'sun' ? '<b></b>' : ''}
-      ${type === 'rain' ? '<em></em>' : ''}
-    </span>`;
-  }
-  function weather(root) {
-    let city = settings.get('weatherCity', 0), metric = settings.get('metric', false);
-    let selecting = false, hourly = false, start;
-    const temp = f => Math.round(metric ? (f - 32) * 5 / 9 : f);
-    const day = offset => {
-      const date = new Date();
-      date.setDate(date.getDate() + offset);
-      return date.toLocaleDateString('en-US', { weekday:'short' }).toUpperCase();
-    };
-    function paint() {
-      const { name, now, days } = cities[city];
-      const [type, high, low] = days[0];
-      root.innerHTML = `<div class="ex-weather-card ${type}">
-        <button data-key="info" class="ex-current">
-          <strong>${name}</strong><b>H:${temp(high)}° &nbsp; L:${temp(low)}°</b>
-          <div>${weatherSymbol(type)}<span>${temp(now)}°</span></div>
-        </button>
-        ${button('hourly', `<b>${day(0)}</b> Today <span>Hourly ${hourly ? '▴' : '▾'}</span>`, '', 'ex-today')}
-        <div class="ex-days">
-        ${repeat(5, i => {
-          const [symbol, hi, lo] = days[i+1];
-          const h = (new Date().getHours()+1+i) % 24;
-          return hourly
-            ? `<div><b>${h%12 || 12} ${h<12 ? 'AM' : 'PM'}</b>${weatherSymbol(type)}<b>${temp(now-i)}°</b></div>`
-            : `<div><b>${day(i+1)}</b>${weatherSymbol(symbol)}<b>${temp(hi)}°</b><b>${temp(lo)}°</b></div>`;
-        })}
-        </div>
-      </div>
-      <div class="ex-weather-foot">
-        ${button('unit', metric ? '°C / °F' : '°F / °C', 'Change temperature unit')}
-        <div>${repeat(3, i => button(i, '●', cities[i].name, i === city ? 'on' : ''))}</div>
-        ${info}
-      </div>
-      ${selecting ? `<div class="ex-cities"><strong>Weather</strong>
-        ${cities.map(({name, now}, i) => button(i, name + '<span>' + temp(now) + '°</span>')).join('')}
-        <div>${button('unit', metric ? 'Use Fahrenheit' : 'Use Celsius')}${button('info', 'Done')}</div>
-        <small>Sample forecast</small></div>` : ''}`;
-    }
-    function select(i) {
-      city = (i + cities.length) % cities.length;
-      selecting = false;
-      settings.put('weatherCity', city);
-      paint();
-    }
-    clicks(root, key => {
-      if (key === 'info') selecting = !selecting;
-      else if (key === 'unit') { metric = !metric; settings.put('metric', metric); }
-      else if (key === 'hourly') hourly = !hourly;
-      else { select(Number(key)); return; }
-      paint();
-    });
-    root.onpointerdown = e => { start = e.clientX; };
-    root.onpointerup = e => {
-      if (!selecting && Math.abs(e.clientX-start) > 45) select(city + Math.sign(start-e.clientX));
-    };
-    paint();
   }
 
   // Stocks
@@ -211,6 +134,7 @@
 
   // The native browser owns page content and navigation history. The local
   // shell keeps its toolbar, tab chooser and bookmarks outside that web view.
+  let pendingLink;
   function safari(root) {
     const icons = {
       back:glyph('M18 3v18L4 12z'), forward:glyph('M6 3v18l14-9z'),
@@ -612,7 +536,9 @@
       if (changed) carousel?.update();
     };
     refresh();
-    send('open');
+    const incoming = pendingLink;
+    pendingLink = null;
+    send('open',incoming ? {url:incoming} : {});
     return () => {
       disposed=true;
       delete window.browserState;
@@ -621,12 +547,18 @@
     };
   }
 
-  const apps = { weather, stocks, compass };
+  const apps = { stocks, compass };
   window.ExtraApps = {
+    browse(url) {
+      if (!/^https:\/\//.test(url)) return;
+      pendingLink = url;
+      PhoneUI.launch('safari');
+    },
     open(id, container) {
       const root = document.createElement('div');
       root.className = 'extras ' + id;
       container.replaceChildren(root);
+      if (id === 'weather') return window.ClassicWeather.open(root);
       if (id === 'maps') return window.openClassicMaps(root);
       if (id === 'safari') return safari(root);
       apps[id](root);

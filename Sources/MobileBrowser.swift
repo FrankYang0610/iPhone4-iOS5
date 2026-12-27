@@ -210,7 +210,12 @@ final class MobileBrowser: NSObject, WKScriptMessageHandlerWithReply, WKNavigati
         }
         defer { notify() }
         switch action {
-        case "open": break
+        case "open":
+            // A link from another built-in app can reuse a blank page.
+            if let link = body["url"] as? String, let url = Self.destination(link), url.scheme == "https" {
+                if tab.url != "about:blank" { newTab() }
+                load(URLRequest(url: url))
+            }
         case "home": hide()
         case "cover": covered = body["value"] as? Bool ?? false
         case "suspend": suspended = body["value"] as? Bool ?? false

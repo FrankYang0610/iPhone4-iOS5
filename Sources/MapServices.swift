@@ -73,7 +73,7 @@ final class MapServices: NSObject, WKScriptMessageHandlerWithReply {
                                              URLQueryItem(name:"limit", value:"8")]
                     guard let url = components.url else { return reply(nil,"Invalid query.") }
                     var request = URLRequest(url:url, timeoutInterval:14)
-                    request.setValue("iPhone4-iOS5/0.2 (+https://github.com/FrankYang0610/iPhone4-iOS5)",
+                    request.setValue("iPhone4-iOS5/0.3 (+https://github.com/FrankYang0610/iPhone4-iOS5)",
                                      forHTTPHeaderField:"User-Agent")
                     let (data, response) = try await session.data(for:request)
                     try Task.checkCancellation()

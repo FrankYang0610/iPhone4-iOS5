@@ -12,61 +12,8 @@
 .extras input { min-width:0; -webkit-user-select:text; user-select:text; cursor:text }
 .extras .ex-info { border-radius:50%; width:21px; height:21px; border:1px solid #888; box-shadow:inset 0 1px #fffa; text-shadow:0 -1px #222; color:#fff; font:italic bold 16px Georgia; background:linear-gradient(#aaa,#6c6c6c 48%,#383838 50%,#494949) }
 
-/* A single sky card and the forecast table */
-.extras.weather { background:linear-gradient(#000 85%,#171717) }
-.extras .ex-weather-card {
-  margin:10px 10px 0; height:401px; border:1px solid #59749b; border-radius:11px;
-  overflow:hidden; background:linear-gradient(#2164ad,#4893cf 23%,#b7e5fc 49%,#155690 50%,#173d6f);
-  box-shadow:inset 0 1px #fff9; text-shadow:0 1px 2px #0008;
-}
-.extras .ex-weather-card.rain { background:linear-gradient(#2a4460,#7294b1 25%,#b3c4d1 49%,#43556a 50%,#1d2d42) }
-.extras .ex-current { display:block; width:100%; height:161px; padding:12px 14px 0; text-align:left }
-.extras .ex-current strong { font-size:24px; font-weight:500; letter-spacing:-.7px }
-.extras .ex-current > b { float:right; margin-top:6px; font-size:15px }
-.extras .ex-current > div { display:flex; align-items:center; justify-content:space-around; height:120px }
-.extras .ex-current span:last-child { font-weight:300; font-size:85px; letter-spacing:-5px; text-shadow:0 2px 4px #0004 }
-.extras .ex-sky { position:relative; display:inline-block; width:51px; height:34px }
-.extras .ex-current .ex-sky { transform:scale(2.55); margin-left:15px }
-.extras .ex-sky i {
-  position:absolute; border-radius:50%; width:25px; height:25px; left:12px; top:4px;
-  background:radial-gradient(circle at 54% 60%,#fff955 6%,#ffdf00 38%,#ffba00 67%,#ffe287 71%);
-  box-shadow:0 0 1px #fff,0 0 5px #ffce4a,0 0 11px #fff7c49c;
-}
-.extras .ex-current .ex-sky i:after { content:''; position:absolute; inset:-12px; background:repeating-conic-gradient(#fff0 0deg 15deg,#fff6 17deg 18deg,#fff0 20deg 21deg); mask:radial-gradient(transparent 39%,black 40%,transparent 69%) }
-.extras .ex-sky.partial i { left:23px; top:1px; width:20px; height:20px }
-.extras .ex-sky b,.extras .ex-sky b:before,.extras .ex-sky b:after {
-  display:block; position:absolute; width:36px; height:13px; border-radius:12px; left:6px; top:16px;
-  background:linear-gradient(#fefeff,#c9d8ea 50%,#8299b2); box-shadow:0 1px 2px #21375299;
-}
-.extras .ex-sky b:before,.extras .ex-sky b:after {
-  content:''; border-radius:50%; width:20px; height:20px; left:5px; top:-9px;
-  background:radial-gradient(circle at 40% 23%,white,#e0e9f2 53%,#c5d5e4 64%,transparent 80%); box-shadow:none;
-}
-.extras .ex-sky b:after { left:18px; top:-5px; width:15px; height:15px }
-.extras .ex-sky.rain b { top:11px; filter:brightness(.86) }
-.extras .ex-sky em { position:absolute; top:26px; left:12px; width:24px; height:7px; transform:skew(-25deg); background:repeating-linear-gradient(90deg,#8cdcff 0 2px,transparent 2px 6px) }
-.extras .ex-today { width:100%; height:33px; padding:0 14px; text-align:left; color:white; background:linear-gradient(transparent,#21548e6e); font-size:16px }
-.extras .ex-today b { margin-right:5px }
-.extras .ex-today span { float:right; font-size:14px; font-weight:bold; margin-top:1px }
-.extras .ex-days { border-top:1px solid #0004; background:linear-gradient(#194b82dd,#0a2e5cbd); height:205px }
-.extras .rain .ex-days { background:#29364a }
-.extras .ex-days > div { display:grid; grid-template-columns:90px 71px 57px 51px; padding:0 14px; height:41px; align-items:center; box-shadow:inset 0 1px #fff3,inset 0 -1px #0004; font-size:18px }
-.extras .ex-days > div:nth-child(odd) { background:#ffffff12 }
-.extras .ex-days > div > b:not(:first-child) { text-align:right; font-size:22px }
-.extras .ex-days > div > b:nth-child(4) { opacity:.58 }
-.extras .ex-weather-foot { display:flex; align-items:center; justify-content:space-between; margin:0 14px; height:46px; color:#aaa; font-weight:bold; font-size:13px }
-.extras .ex-weather-foot > div { position:absolute; left:50%; transform:translateX(-50%) }
-.extras .ex-weather-foot > div button { width:20px; height:38px; color:#676767 }
-.extras .ex-weather-foot > div button.on { color:white }
-.extras .ex-cities { position:absolute; inset:9px 10px 49px; padding:12px; border-radius:11px; background:linear-gradient(#454749,#111); text-align:center; box-shadow:inset 0 1px 2px #fffa; font-weight:bold; font-size:21px }
-.extras .ex-cities strong { display:block; margin:7px 0 24px }
-.extras .ex-cities button,.extras .ex-stock-foot button { margin:0; padding:0 12px; font-size:17px; font-weight:bold; text-shadow:0 -1px #000; background:linear-gradient(#57595e,#353639 49%,#232428 51%,#17181a); box-shadow:inset 0 1px #fff5,0 1px 1px #000; border-radius:7px; height:42px }
-.extras .ex-cities > button { width:100%; text-align:left; margin:3px 0 }
-.extras .ex-cities button span { float:right; color:#c7d9ec }
-.extras .ex-cities > div { display:flex; margin:28px 0; justify-content:space-between }
-.extras .ex-cities small { color:#aaa; font-size:12px }
-
 /* Equities list and graph */
+.extras .ex-stock-foot button { margin:0; padding:0 12px; font-size:17px; font-weight:bold; text-shadow:0 -1px #000; background:linear-gradient(#57595e,#353639 49%,#232428 51%,#17181a); box-shadow:inset 0 1px #fff5,0 1px 1px #000; border-radius:7px; height:42px }
 .extras .ex-stock-row { display:flex; align-items:center; height:40px; border-bottom:1px solid #424242; text-shadow:0 -1px #141414; font-size:21px }
 .extras .ex-stock-row.on { background:linear-gradient(#0086ff,#0553db); border-color:#003d98 }
 .extras .ex-stock-row button:first-child { flex:1; text-align:right; padding:0 12px; height:100% }
