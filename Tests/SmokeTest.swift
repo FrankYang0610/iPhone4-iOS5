@@ -258,6 +258,39 @@ enum SmokeTest {
                 print("Verified six-day and hourly forecasts, city search, units, offline retry, both widget views and simulated local weather.")
                 exit(0)
             }
+            if CommandLine.arguments.contains("--comms") {
+                // Phone & Contacts
+                try await check("PhoneUI.launch('phone'); return !!document.querySelector('.ph-app');")
+                try await check("for (const d of ['4','1','5','5','5','5','0','1','2','4']) document.querySelector('[data-ph=digit][data-arg=\"'+d+'\"]').click(); return document.querySelector('.ph-digits').textContent === '(415) 555-0124';")
+                try await capture("PhoneKeypad")
+                try await check("document.querySelector('[data-ph=callDialed]').click(); return !!document.querySelector('.ph-incall');")
+                try await capture("PhoneInCall")
+                try await check("document.querySelector('[data-ph=endCall]').click(); document.querySelector('[data-ph=tab][data-arg=contacts]').click(); return document.querySelectorAll('.ph-crow').length === 4;")
+                try await capture("PhoneContacts")
+                try await check("document.querySelector('.ph-crow').click(); return document.querySelector('.ph-nav strong').textContent === 'Info';")
+                try await capture("PhoneContactInfo")
+                // Messages
+                try await check("PhoneUI.launch('messages'); return document.querySelectorAll('.ms-thread').length === 2;")
+                try await capture("MessagesList")
+                try await check("document.querySelector('.ms-thread').click(); return !!document.querySelector('.ms-chat');")
+                try await capture("MessagesChat")
+                try await check("""
+                    const inp = document.querySelector('#ms-input');
+                    inp.value = 'On my way!';
+                    inp.dispatchEvent(new Event('input', {bubbles:true}));
+                    document.querySelector('[data-ms=send]').click();
+                    return document.querySelectorAll('.ms-bubble').length === 4;
+                """)
+                // Mail
+                try await check("PhoneUI.launch('mail'); return document.querySelectorAll('.ml-row').length === 3;")
+                try await capture("MailInbox")
+                try await check("document.querySelector('.ml-row').click(); return !!document.querySelector('.ml-reader');")
+                try await capture("MailRead")
+                try await check("document.querySelector('[data-ml=backList]').click(); document.querySelector('[data-ml=boxes]').click(); return document.querySelector('.ml-nav strong').textContent === 'Mailboxes';")
+                try await capture("MailBoxes")
+                print("Verified iOS 5 Phone, Contacts, Messages and Mail.")
+                exit(0)
+            }
             if CommandLine.arguments.contains("--trio") {
                 // Reminders
                 try await check("PhoneUI.launch('reminders'); return !!document.querySelector('.rm-app');")
@@ -314,7 +347,7 @@ enum SmokeTest {
                 try await check("""
                     document.querySelector('[data-nt=share]').click();
                     document.querySelector('[data-nt=emailNote]').click();
-                    return !!document.querySelector('.ca-mail, .ca-to') &&
+                    return !!document.querySelector('.ml-app') &&
                         document.querySelector('[name=subject]')?.value === 'Guitar Specs';
                 """)
                 try await check("""
