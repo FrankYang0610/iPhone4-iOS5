@@ -1,0 +1,276 @@
+/* iOS 5.1 Calendar: 1:1 recreation matching Apple's iPhone User Guide (Ch. 10) */
+.cl-app {
+  position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#fff; color:#111; font:16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  text-align:left; text-shadow:none; -webkit-user-select:none; user-select:none;
+}
+.cl-app * { box-sizing:border-box; flex-shrink:0 }
+.cl-app :where(button,input,textarea,select) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; -webkit-appearance:none }
+.cl-app button { cursor:pointer }
+.cl-app :where(input,textarea) { min-width:0; -webkit-user-select:text; user-select:text; cursor:text }
+.cl-app svg { display:block; pointer-events:none }
+
+/* Brushed silver metallic Calendar navigation bar (exact p. 85) */
+.cl-nav {
+  position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between;
+  height:44px; padding:0 6px; color:#3d4652;
+  background:linear-gradient(#f2f4f6,#d3d8df 49%,#c2c9d3 50%,#b4bdc9);
+  box-shadow:inset 0 1px #ffffffcc,inset 0 -1px #7d8793;
+  text-shadow:0 1px #ffffffc4;
+}
+.cl-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:166px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 20px/24px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.35px;
+}
+.cl-nav > div { position:relative; z-index:1; display:flex; align-items:center }
+
+.cl-sbtn {
+  min-width:34px; height:30px; padding:0 9px; border-radius:5px;
+  border:1px solid #7d8794; color:#3b4450; font:700 12px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  background:linear-gradient(#f4f6f8,#d0d6de 49%,#bcc4ce 50%,#c5ccd5);
+  box-shadow:inset 0 1px #ffffffbb,0 1px #ffffff88; text-shadow:0 1px #ffffffbb;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.cl-sbtn:active { filter:brightness(.88) }
+.cl-sbtn.plus { width:34px; padding:0; font-size:21px; line-height:26px }
+.cl-sbtn.tray { width:34px; padding:0 }
+.cl-sbtn.tray svg { width:18px; height:16px }
+
+/* Classic blue-steel modal/detail nav bar */
+.cl-bnav {
+  position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between;
+  height:44px; padding:0 6px; color:#fff;
+  background:linear-gradient(#b5c3d6,#899fb9 49%,#7792b0 50%,#6d88aa);
+  box-shadow:inset 0 1px #ffffff87,inset 0 -1px #334f71; text-shadow:0 -1px #0006;
+}
+.cl-bnav strong {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:170px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 20px/24px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.3px;
+}
+.cl-bnav > div { position:relative; z-index:1 }
+.cl-bbtn {
+  min-width:34px; height:30px; padding:0 10px; border-radius:5px;
+  border:1px solid #375274; color:#fff; font:700 12px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  background:linear-gradient(#9daec4,#617fa4 48%,#4f719b 50%,#597ca6);
+  box-shadow:inset 0 1px 1px #0003,0 1px 1px #ffffff5c; text-shadow:0 -1px #0007;
+}
+.cl-bbtn.done {
+  border-color:#1b4d9e;
+  background:linear-gradient(#6aa6f7,#3a7ee4 49%,#1b65d6 51%,#2a73e3);
+}
+.cl-bbtn.back {
+  position:relative; margin-left:4px; padding-left:14px; border-left:0;
+  clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
+}
+.cl-bbtn.back:before {
+  content:''; position:absolute; left:3px; top:4px; width:16px; height:20px;
+  transform:rotate(45deg) skew(10deg,10deg); border-left:1px solid #0006; border-bottom:1px solid #0006;
+}
+
+/* Bottom silver toolbar with Today + List|Day|Month + Inbox (exact p. 85) */
+.cl-toolbar {
+  display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 7px; z-index:3;
+  background:linear-gradient(#e0e5eb,#bac3ce 49%,#a8b3c0 50%,#9ea9b8);
+  box-shadow:inset 0 1px #ffffff99,inset 0 2px #7a859420,0 -1px #7c8693;
+}
+.cl-seg {
+  display:flex; height:30px; border-radius:5px; overflow:hidden;
+  border:1px solid #75808d; box-shadow:0 1px #ffffff77;
+}
+.cl-seg button {
+  width:58px; height:28px; font:700 12.5px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#3c4552; text-shadow:0 1px #ffffffbb; border-right:1px solid #7f8a98;
+  background:linear-gradient(#eef1f4,#cad1da 49%,#b6bfc9 50%,#c0c8d2);
+}
+.cl-seg button:last-child { border-right:0 }
+.cl-seg button.active {
+  color:#fff; text-shadow:0 -1px #0007;
+  background:linear-gradient(#677586,#7c8a9b 48%,#6d7b8c 52%,#7a889a);
+  box-shadow:inset 0 2px 5px #0007;
+}
+
+/* Main view body */
+.cl-body { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; background:#fff }
+.cl-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain }
+
+/* Month View (exact p. 85 carved silver tiles) */
+.cl-mhead {
+  display:flex; align-items:center; justify-content:space-between; height:32px;
+  background:linear-gradient(#ebedf0,#d6dbe1); color:#364252; text-shadow:0 1px #fff;
+  font:700 20px/32px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.4px;
+}
+.cl-mhead button { width:44px; height:32px; display:grid; place-items:center; color:#455365 }
+.cl-mhead svg { width:12px; height:12px }
+.cl-week {
+  display:grid; grid-template-columns:repeat(7,1fr); height:18px;
+  background:#d6dbe1; border-bottom:1px solid #969ea8;
+  font:700 10px/17px 'Helvetica Neue',Helvetica,sans-serif; color:#44505f; text-align:center;
+  text-shadow:0 1px #fff;
+}
+.cl-grid {
+  display:grid; grid-template-columns:repeat(7,1fr);
+  box-shadow:0 2px 5px #0003; position:relative; z-index:1;
+}
+.cl-day {
+  position:relative; height:38px; padding-bottom:4px;
+  font:700 21px/34px 'Helvetica Neue',Helvetica,sans-serif; color:#313e4f;
+  text-shadow:0 1px #fff;
+  background:linear-gradient(#e7eaee,#cdd3dc);
+  box-shadow:inset 1px 1px #ffffffdd,inset -1px -1px #9ca5b0;
+}
+.cl-day.ghost { color:#9ca5af; background:linear-gradient(#e2e5e9,#cfd5dd) }
+.cl-day.today {
+  background:linear-gradient(#566b85,#768ba6); color:#fff; text-shadow:0 -1px #0008;
+  box-shadow:inset 0 2px 6px #00122b99,inset -1px -1px #4c5d73;
+}
+.cl-day.selected {
+  background:linear-gradient(#69b9fc,#156ce3); color:#fff; text-shadow:0 -1px #17468c;
+  box-shadow:inset 0 0 0 1px #1b5fb0,inset 0 1px 4px #0005;
+}
+.cl-day i {
+  position:absolute; bottom:4px; left:calc(50% - 2px); width:4px; height:4px; border-radius:50%;
+  background:currentColor;
+}
+
+/* Month bottom events list & List View rows */
+.cl-ev-row {
+  display:flex; align-items:center; width:100%; min-height:44px; padding:7px 12px;
+  border-bottom:1px solid #d5d7dc; background:#fff; text-align:left; gap:9px;
+}
+.cl-ev-row:active { background:linear-gradient(#1b88f9,#0156e4); color:#fff }
+.cl-ev-row:active * { color:#fff }
+.cl-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; box-shadow:inset 0 1px #ffffff66 }
+.cl-ev-time {
+  width:64px; font:700 12px/15px 'Helvetica Neue',Helvetica,sans-serif; color:#4f5a68;
+  text-align:right; flex-shrink:0;
+}
+.cl-ev-info { flex:1; min-width:0 }
+.cl-ev-title {
+  font:700 15px/18px 'Helvetica Neue',Helvetica,sans-serif; color:#111;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.cl-ev-loc {
+  margin-top:1px; font:400 12px/15px 'Helvetica Neue',Helvetica,sans-serif; color:#6d727a;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.cl-ev-chev { width:8px; height:8px; border:solid #989ea6; border-width:2.5px 2.5px 0 0; transform:rotate(45deg) }
+.cl-empty {
+  display:grid; place-items:center; height:100%; min-height:110px;
+  font:700 16px/20px 'Helvetica Neue',Helvetica,sans-serif; color:#8d929a;
+}
+
+/* List View sticky date section headers (exact p. 85) */
+.cl-sec-head {
+  position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between;
+  height:23px; padding:0 11px; color:#fff; text-shadow:0 -1px #0005;
+  font:700 13px/23px 'Helvetica Neue',Helvetica,sans-serif;
+  background:linear-gradient(#a4b0bc,#8d9aa8); border-top:1px solid #b8c2cc; border-bottom:1px solid #76828f;
+}
+.cl-sec-head.today { background:linear-gradient(#5396e6,#2a6dc4); border-color:#225ca8 }
+
+/* Day View 24-hour timeline (exact p. 86) */
+.cl-dhead {
+  display:flex; align-items:center; justify-content:space-between; height:34px;
+  background:linear-gradient(#ebedf0,#d3d9e0); border-bottom:1px solid #969ea8;
+  color:#364252; text-shadow:0 1px #fff; font:700 16px/34px 'Helvetica Neue',Helvetica,sans-serif;
+}
+.cl-dhead button { width:40px; height:34px; display:grid; place-items:center; color:#455365 }
+.cl-dhead svg { width:12px; height:12px }
+.cl-allday-bar {
+  display:flex; align-items:center; gap:8px; padding:5px 10px;
+  background:#f4f6f9; border-bottom:1px solid #b8c0ca; flex-wrap:wrap;
+}
+.cl-allday-bar > span { font:700 11px/14px 'Helvetica Neue',Helvetica,sans-serif; color:#6d7580; width:44px; text-align:right }
+.cl-allday-pill {
+  padding:3px 9px; border-radius:10px; font:700 12px/15px 'Helvetica Neue',Helvetica,sans-serif; color:#fff;
+  text-shadow:0 -1px #0004; box-shadow:inset 0 1px #ffffff55;
+}
+.cl-timeline { position:relative; height:1056px; background:#fff }
+.cl-hour-slot {
+  position:relative; height:44px; display:flex; align-items:flex-start; width:100%; text-align:left;
+}
+.cl-hour-lbl {
+  width:52px; padding-right:7px; text-align:right; transform:translateY(-6px);
+  font:700 11px/12px 'Helvetica Neue',Helvetica,sans-serif; color:#6d747e;
+}
+.cl-hour-line {
+  flex:1; height:44px; border-top:1px solid #d5d8de; position:relative;
+}
+.cl-hour-line:after {
+  content:''; position:absolute; left:0; right:0; top:22px; border-top:1px dashed #eceef2;
+}
+.cl-event-block {
+  position:absolute; left:54px; right:8px; z-index:2; padding:5px 8px; border-radius:6px;
+  display:flex; flex-direction:column; justify-content:flex-start; text-align:left; overflow:hidden;
+  box-shadow:inset 0 1px #ffffff66,0 1px 2px #0002;
+}
+.cl-event-block b { display:block; font:700 13px/15px 'Helvetica Neue',Helvetica,sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.cl-event-block small { display:block; font:400 11px/14px 'Helvetica Neue',Helvetica,sans-serif; opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.cl-now-line {
+  position:absolute; left:48px; right:0; z-index:4; height:2px; background:#d6221c; pointer-events:none;
+}
+.cl-now-line:before {
+  content:''; position:absolute; left:-4px; top:-3px; width:8px; height:8px; border-radius:50%; background:#d6221c;
+}
+
+/* Modal sheets (Calendars, Event Details, Add/Edit Event, Invitations) */
+.cl-modal {
+  position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; background:#fff;
+  animation:clSlide .2s cubic-bezier(.22,.8,.32,1);
+}
+@keyframes clSlide { from { transform:translateY(100%) } to { transform:translateY(0) } }
+.cl-stripes {
+  flex:1; min-height:0; overflow-y:auto; padding:14px 10px 18px;
+  background:repeating-linear-gradient(90deg,#c5ccd4 0 1px,#cbd2da 1px 4px);
+}
+.cl-group {
+  border:1px solid #9fa5ad; border-radius:10px; background:#fff; overflow:hidden;
+  box-shadow:0 1px #fffb; margin-bottom:14px;
+}
+.cl-grow {
+  display:flex; align-items:center; width:100%; min-height:44px; padding:0 12px;
+  border-bottom:1px solid #d2d5da; font:700 16px/20px 'Helvetica Neue',Helvetica,sans-serif; color:#111;
+  text-align:left; background:#fff;
+}
+.cl-grow:last-child { border-bottom:0 }
+.cl-grow input[type=text], .cl-grow input[type=date], .cl-grow input[type=time] {
+  flex:1; height:42px; font:400 16px 'Helvetica Neue',Helvetica,sans-serif; color:#2b4166;
+}
+.cl-grow input[type=date], .cl-grow input[type=time] { text-align:right; max-width:165px; margin-left:auto }
+.cl-grow textarea {
+  width:100%; height:70px; padding:9px 0; resize:none;
+  font:400 15px/20px 'Helvetica Neue',Helvetica,sans-serif; color:#2b4166;
+}
+.cl-grow select { margin-left:auto; font:400 15px 'Helvetica Neue',Helvetica,sans-serif; color:#385487; direction:rtl }
+.cl-val { margin-left:auto; font-weight:400; color:#385487; font-size:15px }
+.cl-check {
+  margin-left:auto; width:13px; height:7px; border:solid #2f5b9e; border-width:0 0 3px 3px;
+  transform:rotate(-45deg) translateY(-2px);
+}
+.cl-detail-head { padding:12px 14px }
+.cl-detail-head h3 { margin:0 0 4px; font:700 19px/23px 'Helvetica Neue',Helvetica,sans-serif; color:#111 }
+.cl-detail-head p { margin:2px 0; font:400 14px/18px 'Helvetica Neue',Helvetica,sans-serif; color:#4f5866 }
+.cl-switch {
+  position:relative; margin-left:auto; width:77px; height:27px; border-radius:14px; overflow:hidden;
+  background:linear-gradient(#c6c8cc,#eceeef 48%,#fbfbfb); box-shadow:inset 0 1px 3px #0008,0 1px #fff;
+}
+.cl-switch span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:700 14px/27px 'Helvetica Neue',Helvetica,sans-serif }
+.cl-switch .on { padding-right:25px; color:#fff; text-shadow:0 -1px #1d4e96; opacity:0 }
+.cl-switch .off { padding-left:25px; color:#74777c; text-shadow:0 1px #fff; opacity:1 }
+.cl-switch i {
+  position:absolute; top:0; left:0; width:27px; height:27px; border-radius:50%;
+  background:linear-gradient(#d8d8d8,#fff 55%,#f0f0f0); border:1px solid #8a8d91;
+  box-shadow:0 1px 3px #0006; transition:transform .16s ease;
+}
+.cl-switch[aria-checked=true] { background:linear-gradient(#0a4eb5,#2c82f2 49%,#479bff 51%,#6cb4ff) }
+.cl-switch[aria-checked=true] .on { opacity:1 }
+.cl-switch[aria-checked=true] .off { opacity:0 }
+.cl-switch[aria-checked=true] i { transform:translateX(50px); border-color:#3a6aa8 }
+.cl-red-wide {
+  width:100%; height:44px; border-radius:9px; border:1px solid #6b0c0a; color:#fff;
+  font:700 19px/42px 'Helvetica Neue',Helvetica,sans-serif; text-shadow:0 -1px #0007;
+  background:linear-gradient(#f08484,#cc3838 49%,#bf1212 50%,#c92626);
+  box-shadow:inset 0 1px #ffffff66,0 1px #fff8;
+}

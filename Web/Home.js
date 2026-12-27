@@ -161,7 +161,7 @@
         device.classList.toggle('notifications',open);
         shade.style.transition = '';
         shade.style.transform = open ? 'translateY(0)' : '';
-        device.classList.toggle('darkBar',open || ['camera','photos','videos','music','weather','stocks'].includes(active));
+        device.classList.toggle('darkBar',open || ['camera','photos','videos','music','weather','stocks','reminders','calculator'].includes(active));
     }
     function toggleSwitcher(show) {
         if (show) suspendLocation();
@@ -196,7 +196,7 @@
         active = id;
         app.hidden = false;
         device.classList.add('inApp');
-        device.classList.toggle('darkBar',['camera','photos','videos','music','weather','stocks'].includes(id));
+        device.classList.toggle('darkBar',['camera','photos','videos','music','weather','stocks','reminders','calculator'].includes(id));
         const core = ['phone','messages','contacts','mail','notes','reminders','calculator','calendar','clock'];
         const extras = ['stocks','weather','maps','safari','compass'];
         const media = ['camera','photos','music','videos','voicememos'];

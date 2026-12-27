@@ -258,6 +258,38 @@ enum SmokeTest {
                 print("Verified six-day and hourly forecasts, city search, units, offline retry, both widget views and simulated local weather.")
                 exit(0)
             }
+            if CommandLine.arguments.contains("--trio") {
+                // Reminders
+                try await check("PhoneUI.launch('reminders'); return !!document.querySelector('.rm-app');")
+                try await capture("RemindersList")
+                try await check("document.querySelector('[data-rm=mode][data-arg=date]').click(); return !!document.querySelector('.rm-date-cal');")
+                try await capture("RemindersDate")
+                try await check("document.querySelector('[data-rm=mode][data-arg=list]').click(); document.querySelector('[data-rm=detail]').click(); return !!document.querySelector('.rm-blue-nav');")
+                try await capture("RemindersDetails")
+                try await check("document.querySelector('[data-rm=closeModal]').click(); document.querySelector('[data-rm=startInline]').click(); const i = document.querySelector('#rm-inline-input'); i.value = 'Buy coffee beans'; document.querySelector('[data-rm=commitInline]').click(); return document.querySelectorAll('.rm-item-wrap').length === 2;")
+                // Calculator
+                try await check("PhoneUI.launch('calculator'); return !!document.querySelector('.cc-app');")
+                try await capture("CalcHome")
+                try await check("""
+                    for (const k of ['1','2','3','4','m+','+']) document.querySelector('#app [data-arg="'+k+'"]').click();
+                    return document.querySelector('#app output').textContent === '1,234' &&
+                        document.querySelector('#app [data-arg="mr"]').classList.contains('ring') &&
+                        document.querySelector('#app [data-arg="+"]').classList.contains('ring');
+                """)
+                try await capture("CalcActive")
+                try await check("document.querySelector('#app [data-arg=\"5\"]').click(); document.querySelector('#app [data-arg=\"=\"]').click(); return document.querySelector('#app output').textContent === '1,239';")
+                // Calendar
+                try await check("PhoneUI.launch('calendar'); return !!document.querySelector('.cl-app');")
+                try await capture("CalendarMonth")
+                try await check("document.querySelector('[data-cl=mode][data-arg=Day]').click(); return !!document.querySelector('.cl-timeline');")
+                try await capture("CalendarDay")
+                try await check("document.querySelector('[data-cl=mode][data-arg=List]').click(); return document.querySelectorAll('.cl-sec-head').length >= 2;")
+                try await capture("CalendarList")
+                try await check("document.querySelector('[data-cl=detail]').click(); return document.querySelector('.cl-bnav strong').textContent === 'Event Details';")
+                try await capture("CalendarDetail")
+                print("Verified iOS 5 Reminders, Calculator and Calendar.")
+                exit(0)
+            }
             if CommandLine.arguments.contains("--notes") {
                 try await check("PhoneUI.launch('notes'); return !!document.querySelector('.nt-app');")
                 try await waitFor("document.querySelectorAll('.nt-row').length === 2")
