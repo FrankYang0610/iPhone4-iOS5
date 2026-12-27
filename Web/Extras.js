@@ -555,6 +555,8 @@
       PhoneUI.launch('safari');
     },
     open(id, container) {
+      if (id === 'stocks') return window.ClassicStocks.open(container);
+      if (id === 'compass') return window.ClassicCompass.open(container);
       const root = document.createElement('div');
       root.className = 'extras ' + id;
       container.replaceChildren(root);

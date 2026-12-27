@@ -9,7 +9,8 @@ img, a { -webkit-user-drag:none }
 #device,#wallpaper,#lock,#folder,#sleep { position:absolute; inset:0; overflow:hidden }
 #device { isolation:isolate; z-index:1; background:black; transition:transform .27s ease-out }
 #device.lifted { transform:translateY(-96px); pointer-events:none }
-#wallpaper,#lock { background:var(--wallpaper) center/cover no-repeat; color:white }
+#wallpaper { background:var(--wallpaper) center/cover no-repeat; color:white }
+#lock { background:var(--lockWallpaper,var(--wallpaper)) center/cover no-repeat; color:white }
 #wallpaper { isolation:isolate }
 #status { position:absolute; inset:0 0 auto; display:flex; align-items:center; gap:3px; height:20px; padding:0 5px 1px 4px; background:rgba(0,0,0,.74); color:#f1f2f2; font:700 12px "Helvetica Neue",Helvetica,sans-serif; text-shadow:0 -1px 1px #222; white-space:nowrap }
 #status time { position:absolute; text-align:center; width:100%; left:0; font-size:13px }

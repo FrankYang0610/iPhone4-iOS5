@@ -1,0 +1,199 @@
+/* iOS 5.1 Voice Memos: 1:1 recreation matching Apple's iPhone User Guide (pp. 133-135) */
+.vm-app {
+  position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#1c1e21; color:#fff; font:16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  text-align:left; text-shadow:none; -webkit-user-select:none; user-select:none;
+}
+.vm-app * { box-sizing:border-box; flex-shrink:0 }
+.vm-app :where(button,input) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; -webkit-appearance:none }
+.vm-app button { cursor:pointer }
+.vm-app button:disabled { opacity:.4; cursor:default }
+.vm-app input { min-width:0; -webkit-user-select:text; user-select:text; cursor:text }
+.vm-app svg { display:block; pointer-events:none }
+
+/* Studio Recorder Screen (exact p. 133) */
+.vm-studio {
+  position:relative; flex:1; min-height:0; display:flex; flex-direction:column; align-items:center;
+  background:
+    radial-gradient(ellipse at 50% 42%,#575c63 0%,#2b2e33 52%,#141619 100%);
+  overflow:hidden;
+}
+.vm-studio:before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(#00000044 1px,transparent 1.2px) 0 0/4px 4px;
+}
+.vm-lcd {
+  position:relative; z-index:2; width:100%; height:54px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  background:linear-gradient(#26292d,#15171a 55%,#0e0f11);
+  border-bottom:1px solid #000; box-shadow:0 1px #ffffff24,inset 0 -1px #ffffff14;
+}
+.vm-lcd-time {
+  display:flex; align-items:center; gap:8px;
+  font:700 26px/28px 'Helvetica Neue',Helvetica,sans-serif; color:#f4f6f9;
+  font-variant-numeric:tabular-nums; text-shadow:0 -1px #000;
+}
+.vm-rec-dot {
+  width:10px; height:10px; border-radius:50%; background:#e6221c;
+  box-shadow:0 0 8px #ff332b; animation:vmPulse 1s ease-in-out infinite alternate;
+}
+@keyframes vmPulse { from { opacity:.35 } to { opacity:1 } }
+.vm-lcd small { font:400 11px/14px 'Helvetica Neue',Helvetica,sans-serif; color:#9ba3ae }
+
+/* Hero Studio Condenser Microphone SVG */
+.vm-mic-stage {
+  position:relative; z-index:2; flex:1; width:100%; display:grid; place-items:center;
+}
+.vm-mic-svg { width:166px; height:228px; filter:drop-shadow(0 8px 14px #000a) }
+.vm-mic-glow {
+  position:absolute; width:110px; height:110px; border-radius:50%; top:34px;
+  background:radial-gradient(#ff4d4244,transparent 70%); pointer-events:none;
+  opacity:0; transition:opacity .12s;
+}
+
+/* Lower Deck: Analog Backlit VU Meter + Record / Stop / List controls (exact p. 133) */
+.vm-deck {
+  position:relative; z-index:3; padding:10px 12px 12px;
+  background:
+    repeating-linear-gradient(90deg,#1a1b1d 0 1px,#222428 1px 3px),
+    linear-gradient(#383b40,#1c1e22 40%,#111214);
+  border-top:1px solid #595e66; box-shadow:inset 0 1px #ffffff2a,0 -4px 12px #0008;
+}
+.vm-vu-bezel {
+  height:56px; border-radius:6px; padding:3px; margin-bottom:10px;
+  background:linear-gradient(#121316,#3f434a); border:1px solid #000;
+  box-shadow:0 1px #ffffff2a;
+}
+.vm-vu-face {
+  position:relative; width:100%; height:100%; border-radius:4px; overflow:hidden;
+  background:linear-gradient(180deg,#ded9c7 0%,#f5f2e4 32%,#f9f7ec 72%,#e2ddcc 100%);
+  box-shadow:inset 0 3px 6px #0008,inset 0 -1px 2px #0003;
+}
+.vm-vu-face:after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,#ffffff66 0%,#ffffff1a 46%,transparent 47%);
+}
+.vm-vu-svg { width:100%; height:100% }
+.vm-vu-needle {
+  position:absolute; left:50%; bottom:-14px; width:2px; height:58px; margin-left:-1px;
+  background:linear-gradient(#d41d17 0 60%,#222 60%); transform-origin:bottom center;
+  transform:rotate(-42deg); transition:transform .08s ease-out;
+  box-shadow:1px 0 2px #0004;
+}
+.vm-vu-pivot {
+  position:absolute; left:50%; bottom:-6px; width:14px; height:14px; margin-left:-7px;
+  border-radius:50%; background:radial-gradient(circle at 40% 35%,#777,#111);
+  border:1px solid #000;
+}
+.vm-controls {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.vm-deck-btn {
+  height:42px; flex:1; border-radius:8px; border:1px solid #000;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(#565a62,#2e3137 49%,#1b1d21 50%,#26292e);
+  box-shadow:inset 0 1px #ffffff44,0 1px #ffffff24; color:#eef1f6;
+  font:700 15px/20px 'Helvetica Neue',Helvetica,sans-serif; text-shadow:0 -1px #000;
+}
+.vm-deck-btn:active { filter:brightness(.8) }
+.vm-deck-btn.rec-dot i {
+  display:block; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff9a96,#e01d16 55%,#9c0905);
+  box-shadow:0 0 4px #ff2d2488,inset 0 1px #ffffff99;
+}
+.vm-deck-btn.stop-sq i {
+  display:block; width:15px; height:15px; border-radius:2px; background:#e5e8ee;
+  box-shadow:0 1px #0008;
+}
+.vm-deck-btn.list-ic svg { width:20px; height:16px }
+
+/* Saved Memos List & Info / Trim Screens (exact pp. 134-135) */
+.vm-light { position:absolute; inset:0; display:flex; flex-direction:column; background:#fff; color:#111 }
+.vm-nav {
+  position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between;
+  height:44px; padding:0 6px; color:#fff;
+  background:linear-gradient(#b5c3d6,#899fb9 49%,#7792b0 50%,#6d88aa);
+  box-shadow:inset 0 1px #ffffff87,inset 0 -1px #334f71; text-shadow:0 -1px #0006;
+}
+.vm-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%);
+  font:700 19px/24px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.3px;
+}
+.vm-nav > div { position:relative; z-index:1; display:flex; align-items:center }
+.vm-nbtn {
+  min-width:34px; height:30px; padding:0 9px; border-radius:5px; border:1px solid #375274;
+  color:#fff; font:700 12px/28px 'Helvetica Neue',Helvetica,sans-serif; text-shadow:0 -1px #0007;
+  background:linear-gradient(#9daec4,#617fa4 48%,#4f719b 50%,#597ca6);
+  box-shadow:inset 0 1px 1px #0003,0 1px 1px #ffffff5c;
+}
+.vm-nbtn.blue { border-color:#1b4d9e; background:linear-gradient(#6aa6f7,#3a7ee4 49%,#1b65d6 51%,#2a73e3) }
+.vm-nbtn.back {
+  position:relative; margin-left:4px; padding-left:14px; border-left:0;
+  clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
+}
+.vm-nbtn.back:before {
+  content:''; position:absolute; left:3px; top:4px; width:16px; height:20px;
+  transform:rotate(45deg) skew(10deg,10deg); border-left:1px solid #0006; border-bottom:1px solid #0006;
+}
+.vm-scrubber {
+  display:flex; align-items:center; gap:8px; height:42px; padding:0 12px;
+  background:linear-gradient(#dfe4eb,#c3cbd5); border-bottom:1px solid #8c96a4;
+  font:700 12px/16px 'Helvetica Neue',Helvetica,sans-serif; color:#364252; font-variant-numeric:tabular-nums;
+}
+.vm-scrubber input { flex:1; -webkit-appearance:auto; accent-color:#2673e3 }
+.vm-scroll { flex:1; min-height:0; overflow-y:auto; background:#fff }
+.vm-row {
+  display:flex; align-items:center; min-height:52px; padding:6px 12px; gap:10px;
+  border-bottom:1px solid #d5d7dc; background:#fff;
+}
+.vm-row.active { background:#ebf3ff }
+.vm-play-btn {
+  width:28px; height:28px; border-radius:50%; background:linear-gradient(#6ea8f7,#246cd9);
+  color:#fff; font-size:12px; display:grid; place-items:center; flex-shrink:0;
+}
+.vm-row-info { flex:1; min-width:0; text-align:left }
+.vm-row-info b { display:block; font:700 16px/19px 'Helvetica Neue',Helvetica,sans-serif; color:#111; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.vm-row-info small { display:block; font:400 12.5px/15px 'Helvetica Neue',Helvetica,sans-serif; color:#717780 }
+.vm-row-dur { font:700 13px/16px 'Helvetica Neue',Helvetica,sans-serif; color:#385487; font-variant-numeric:tabular-nums }
+.vm-detail-btn {
+  width:27px; height:27px; border-radius:50%; border:2px solid #fff;
+  background:linear-gradient(#8cc4ff,#3184ef 49%,#1468dc 51%,#277beb);
+  box-shadow:0 1px 3px #0005; display:grid; place-items:center;
+}
+.vm-detail-btn:after { content:''; width:7px; height:7px; margin-right:2px; border:solid #fff; border-width:2.5px 2.5px 0 0; transform:rotate(45deg) }
+.vm-foot {
+  display:flex; gap:12px; padding:8px 12px; height:52px;
+  background:linear-gradient(#dce1e8,#b5bec9); border-top:1px solid #8b95a3;
+}
+.vm-foot button {
+  flex:1; height:36px; border-radius:7px; font:700 15px/34px 'Helvetica Neue',Helvetica,sans-serif;
+  border:1px solid #6b7684; color:#2b3440; text-shadow:0 1px #fff;
+  background:linear-gradient(#f8f9fa,#d5dbe2 49%,#c3cbd4 50%,#cfd6de);
+}
+.vm-foot button.red {
+  color:#fff; text-shadow:0 -1px #0007; border-color:#690d0b;
+  background:linear-gradient(#f08484,#cc3838 49%,#bf1212 50%,#c92626);
+}
+.vm-stripes {
+  flex:1; min-height:0; overflow-y:auto; padding:14px 10px 18px;
+  background:repeating-linear-gradient(90deg,#c5ccd4 0 1px,#cbd2da 1px 4px);
+}
+.vm-group { border:1px solid #9fa5ad; border-radius:10px; background:#fff; overflow:hidden; box-shadow:0 1px #fffb; margin-bottom:14px }
+.vm-grow {
+  display:flex; align-items:center; width:100%; min-height:44px; padding:0 12px;
+  border-bottom:1px solid #d2d5da; font:700 16px/20px 'Helvetica Neue',Helvetica,sans-serif; color:#111; text-align:left;
+}
+.vm-grow:last-child { border-bottom:0 }
+.vm-grow span { margin-left:auto; font-weight:400; color:#385487; font-size:15px }
+.vm-trim-bar {
+  padding:14px 12px; background:#fff;
+}
+.vm-trim-box {
+  height:36px; border-radius:6px; border:3px solid #f0b61a; background:linear-gradient(#5396eb,#286cd1);
+  display:flex; align-items:center; justify-content:center; color:#fff; font:700 13px Helvetica; margin-bottom:10px;
+}
+.vm-trim-btn {
+  width:100%; height:42px; border-radius:9px; border:1px solid #8a6204; color:#3b2600;
+  font:700 17px/40px Helvetica; text-shadow:0 1px #fff8;
+  background:linear-gradient(#ffe680,#f7c325 49%,#e8ad09 50%,#f5be1c);
+}

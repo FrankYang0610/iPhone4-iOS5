@@ -29,10 +29,10 @@
     if (!Array.isArray(order) || order.length !== defaults.length ||
         !defaults.every(id => order.includes(id))) order = defaults.slice();
     const settings = Object.assign({ wifi:true, airplane:false, percent:false, clock24:false, wallpaper:0,
-        muted:false, volume:10, brightness:1 }, storage.get('settings', {}));
+        lockWallpaper:null, muted:false, volume:10, brightness:1 }, storage.get('settings', {}));
     const original = makeWallpaper();
-    const backgrounds = ['url(' + original + ')',
-        'radial-gradient(ellipse at 20% 100%,#8dd2f7,#1461b8 50%,#001a48)', 'linear-gradient(#191a1c,black)'];
+    window.Wallpapers.setPrimary('url(' + original + ')');
+    const backgrounds = Array.from({length: window.Wallpapers.count}, (_, i) => i === 0 ? 'url(' + original + ')' : '');
     let page = 1, active = null, cleanup, launchOrigin, recent = [];
     let gesture, holdTimer, drag, suppressTap = false, shadeOpen = false, volumeTimer, wheelTimer;
     let lastDay = null;
@@ -43,8 +43,11 @@
     let customArt = {};
     function setArtwork(images) {
         customArt = images;
-        backgrounds[0] = 'url(' + (images.wallpaper || original) + ')';
-        device.style.setProperty('--wallpaper', backgrounds[settings.wallpaper]);
+        const primary = 'url(' + (images.wallpaper || original) + ')';
+        backgrounds[0] = primary;
+        window.Wallpapers.setPrimary(primary);
+        device.style.setProperty('--wallpaper', window.Wallpapers.get(settings.wallpaper));
+        device.style.setProperty('--lockWallpaper', window.Wallpapers.get(settings.lockWallpaper ?? settings.wallpaper));
         render();
         if (device.classList.contains('lifted')) toggleSwitcher(true);
         if (page === 0) search();
@@ -90,7 +93,8 @@
     }
     function configure(changes) {
         if (changes) { Object.assign(settings,changes); storage.set('settings',settings); }
-        device.style.setProperty('--wallpaper', backgrounds[settings.wallpaper]);
+        device.style.setProperty('--wallpaper', window.Wallpapers.get(settings.wallpaper));
+        device.style.setProperty('--lockWallpaper', window.Wallpapers.get(settings.lockWallpaper ?? settings.wallpaper));
         document.body.style.filter = settings.brightness < 1 ? 'brightness(' + settings.brightness + ')' : '';
         $('#wifi').style.display = settings.wifi ? '' : 'none';
         $('#carrier').textContent = settings.airplane ? '✈︎' : 'AT&T';
@@ -161,7 +165,7 @@
         device.classList.toggle('notifications',open);
         shade.style.transition = '';
         shade.style.transform = open ? 'translateY(0)' : '';
-        device.classList.toggle('darkBar',open || ['camera','photos','videos','music','weather','stocks','reminders','calculator'].includes(active));
+        device.classList.toggle('darkBar',open || ['camera','photos','videos','music','weather','stocks','reminders','calculator','compass','voicememos'].includes(active));
     }
     function toggleSwitcher(show) {
         if (show) suspendLocation();
@@ -196,7 +200,7 @@
         active = id;
         app.hidden = false;
         device.classList.add('inApp');
-        device.classList.toggle('darkBar',['camera','photos','videos','music','weather','stocks','reminders','calculator'].includes(id));
+        device.classList.toggle('darkBar',['camera','photos','videos','music','weather','stocks','reminders','calculator','compass','voicememos'].includes(id));
         const core = ['phone','messages','contacts','mail','notes','reminders','calculator','calendar','clock'];
         const extras = ['stocks','weather','maps','safari','compass'];
         const media = ['camera','photos','music','videos','voicememos'];

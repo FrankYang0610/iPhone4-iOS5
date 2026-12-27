@@ -123,11 +123,12 @@
             '<p>No Games</p></div>';
     }
     function open(id,container) {
+        if (id === 'settings') return window.ClassicSettings.open(container);
         const ui = window.PhoneUI;
         const root = document.createElement('div');
         root.className = 'library lb-'+id;
         container.replaceChildren(root);
-        const run = {settings,newsstand,appstore:store,gamecenter}[id];
+        const run = {newsstand,appstore:store,gamecenter}[id];
         if (run) run(root,ui);
         else {
             const video = id === 'youtube';

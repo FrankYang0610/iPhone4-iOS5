@@ -258,6 +258,34 @@ enum SmokeTest {
                 print("Verified six-day and hourly forecasts, city search, units, offline retry, both widget views and simulated local weather.")
                 exit(0)
             }
+            if CommandLine.arguments.contains("--utils") {
+                // Settings
+                try await check("PhoneUI.launch('settings'); return !!document.querySelector('.st-app');")
+                try await capture("SettingsRoot")
+                try await check("document.querySelector('[data-action=\"push:sounds\"]').click(); return document.querySelector('.st-nav strong').textContent === 'Sounds';")
+                try await capture("SettingsSounds")
+                try await check("document.querySelector('[data-action=back]').click(); document.querySelector('[data-action=\"push:wallpaper\"]').click(); return !!document.querySelector('.st-wall-preview');")
+                try await capture("SettingsWallpaper")
+                // Stocks
+                try await check("PhoneUI.launch('stocks'); return document.querySelectorAll('.sk-row').length === 6;")
+                try await capture("StocksChart")
+                try await check("document.querySelector('[data-sk=cycleMetric]').click(); document.querySelector('[data-sk=page][data-arg=\"0\"]').click(); return !!document.querySelector('.sk-summary');")
+                try await capture("StocksSummary")
+                try await check("document.querySelector('[data-sk=flip]').click(); return !!document.querySelector('.sk-back');")
+                try await capture("StocksBack")
+                // Voice Memos
+                try await check("PhoneUI.launch('voicememos'); return !!document.querySelector('.vm-mic-svg');")
+                try await capture("VoiceMemosStudio")
+                try await check("document.querySelector('[data-vm=openList]').click(); return document.querySelectorAll('.vm-row').length === 2;")
+                try await capture("VoiceMemosList")
+                // Compass
+                try await check("PhoneUI.launch('compass'); return !!document.querySelector('.cp-brass');")
+                try await capture("CompassFront")
+                try await check("document.querySelector('[data-cp=flip]').click(); return !!document.querySelector('.cp-back');")
+                try await capture("CompassBack")
+                print("Verified iOS 5 Settings, Stocks, Voice Memos and Compass.")
+                exit(0)
+            }
             if CommandLine.arguments.contains("--comms") {
                 // Phone & Contacts
                 try await check("PhoneUI.launch('phone'); return !!document.querySelector('.ph-app');")

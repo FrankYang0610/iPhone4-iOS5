@@ -360,6 +360,7 @@
   }
 
   function open(id,container) {
+    if (id === 'voicememos') return window.ClassicVoiceMemos.open(container);
     const root=document.createElement('div');
     root.className='media-app me-'+id;
     container.replaceChildren(root);

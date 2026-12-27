@@ -1,0 +1,132 @@
+/* iOS 5.1 Compass: 1:1 recreation matching Apple's iPhone User Guide (p. 131) */
+.cp-app {
+  position:absolute; inset:0; overflow:hidden; color:#f7ecd6;
+  font:16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  text-align:center; text-shadow:none; -webkit-user-select:none; user-select:none;
+}
+.cp-app * { box-sizing:border-box; flex-shrink:0 }
+.cp-app :where(button) { font:inherit; color:inherit; border:0; margin:0; padding:0; outline:none; cursor:pointer; background:transparent; -webkit-appearance:none }
+.cp-app svg { display:block; pointer-events:none }
+
+/* Rich mahogany dashboard woodgrain (exact p. 131) */
+.cp-front {
+  position:absolute; inset:0; padding-top:24px;
+  background:
+    radial-gradient(ellipse at 50% 42%,#3618051a 44%,#090200d9 100%),
+    repeating-linear-gradient(92deg,#1a060228 0 1px,transparent 2px 5px,#ffbd940f 6px,transparent 9px),
+    repeating-linear-gradient(88deg,transparent 0 4px,#0b040026 5px 6px,transparent 9px 14px),
+    linear-gradient(90deg,#8f4722,#58230e 16%,#7a3817 30%,#491b09 44%,#834121 58%,#5a280e 74%,#864623 88%,#5d2911);
+}
+
+/* Polished brushed brass outer bezel */
+.cp-brass {
+  position:relative; width:296px; height:296px; margin:0 auto; padding:14px; border-radius:50%;
+  background:conic-gradient(#7d5122,#fae094,#825a24,#fff2b8,#b98838,#5e4316,#dcba6d,#6d3e13,#f4da89,#98662a,#ffe49c,#7d5122);
+  box-shadow:0 4px 12px 2px #000c,0 0 0 2px #2c1a08,inset 0 1px 2px #fff6cf;
+}
+.cp-brass:before {
+  content:''; position:absolute; inset:4px; border-radius:50%;
+  border:1px solid #633510; box-shadow:0 1px #fffaa8,inset 0 1px 3px #4d2805;
+}
+/* Fixed crimson lubber triangle at 12 o'clock */
+.cp-brass:after {
+  content:''; position:absolute; top:5px; left:calc(50% - 9px); z-index:4;
+  border:9px solid transparent; border-top:16px solid #cc1f15;
+  filter:drop-shadow(0 1px 1px #000a);
+}
+
+/* Rotating ivory compass card + curved glass glare */
+.cp-glass-wrap {
+  position:relative; width:100%; height:100%; border-radius:50%; overflow:hidden;
+  box-shadow:0 0 0 2px #583a18,0 0 0 3px #ffe09b,inset 0 0 12px 4px #2a1200c4;
+}
+.cp-glass-wrap:after {
+  content:''; position:absolute; inset:0; border-radius:50%; pointer-events:none; z-index:3;
+  background:radial-gradient(ellipse at 35% 18%,#ffffff42 0%,#ffffff14 38%,transparent 52%);
+}
+.cp-dial {
+  width:100%; height:100%; border-radius:50%; cursor:grab; touch-action:none; outline:0;
+  background:radial-gradient(#fff6dc 0%,#f0d9a7 58%,#e7d3a0 88%,#bfa16a 100%);
+  will-change:transform;
+}
+.cp-dial:active { cursor:grabbing }
+.cp-dial svg { width:100%; height:100% }
+.cp-pin {
+  position:absolute; left:calc(50% - 7px); top:calc(50% - 7px); width:14px; height:14px;
+  border-radius:50%; z-index:4; pointer-events:none;
+  border:1px solid #442b0a; background:radial-gradient(circle at 32% 28%,#fffcc2,#b47e2e 58%,#4a2c07);
+  box-shadow:0 2px 4px #0009;
+}
+
+/* Recessed heading readout & coordinates */
+.cp-heading {
+  display:inline-block; min-width:148px; margin:22px auto 14px; padding:4px 14px; border-radius:9px;
+  font:700 27px/32px Georgia,serif; letter-spacing:.5px; color:#ffe3a6;
+  background:#180902ad; border:1px solid #080200;
+  box-shadow:0 1px #f6c68966,inset 0 2px 5px #000c;
+  text-shadow:0 -1px 2px #000;
+}
+.cp-coords {
+  font:700 13.5px/17px 'Helvetica Neue',Helvetica,sans-serif; color:#f7ebd3;
+  text-shadow:0 1px 2px #000;
+}
+.cp-place {
+  margin-top:2px; font:400 12.5px/16px 'Helvetica Neue',Helvetica,sans-serif; color:#d9c4a0;
+  text-shadow:0 1px 2px #000;
+}
+
+/* Bottom corners: Location arrow & (i) flip button */
+.cp-loc {
+  position:absolute; left:10px; bottom:14px; width:34px; height:34px;
+  display:grid; place-items:center; color:#f2e6cf; filter:drop-shadow(0 1px 2px #000b);
+}
+.cp-loc svg { width:22px; height:22px }
+.cp-info {
+  position:absolute; right:12px; bottom:18px; width:22px; height:22px; border-radius:50%;
+  border:1px solid #96989e; box-shadow:inset 0 1px #fffa,0 1px 2px #0008;
+  background:linear-gradient(#aaa,#6c6c6c 48%,#383838 50%,#494949);
+  color:#fff; font:italic 700 15px/19px Georgia,serif; text-shadow:0 -1px #111;
+}
+
+/* Back Settings View: True North vs Magnetic North (exact p. 131) */
+.cp-back {
+  position:absolute; inset:0; display:flex; flex-direction:column; text-align:left;
+  background:repeating-linear-gradient(90deg,#25272b 0 1px,#2c2e33 1px 4px);
+}
+.cp-nav {
+  position:relative; display:flex; align-items:center; justify-content:space-between;
+  height:44px; padding:0 8px; color:#fff;
+  background:linear-gradient(#585b62,#2e3035 49%,#141518 50%,#0a0b0d);
+  box-shadow:inset 0 1px #ffffff44,inset 0 -1px #000; text-shadow:0 -1px #000;
+}
+.cp-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%);
+  font:700 19px/24px 'Helvetica Neue',Helvetica,sans-serif;
+}
+.cp-done {
+  height:30px; padding:0 10px; border-radius:5px; border:1px solid #0e336e; color:#fff;
+  font:700 12px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  background:linear-gradient(#6ea8f7,#347be0 49%,#1a61cf 50%,#2970dd);
+}
+.cp-back-body { padding:18px 12px }
+.cp-back-body h4 {
+  margin:0 0 8px 8px; font:700 15px/18px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#d0d5de; text-shadow:0 -1px #000;
+}
+.cp-bgroup {
+  border:1px solid #0e1014; border-radius:10px; background:#fff; color:#111; overflow:hidden;
+  box-shadow:0 1px #ffffff30;
+}
+.cp-brow {
+  display:flex; align-items:center; width:100%; height:44px; padding:0 14px;
+  border-bottom:1px solid #d4d7dc; font:700 16px/44px 'Helvetica Neue',Helvetica,sans-serif; text-align:left;
+}
+.cp-brow:last-child { border-bottom:0 }
+.cp-check {
+  margin-left:auto; width:13px; height:7px; border:solid #2f5b9e; border-width:0 0 3px 3px;
+  transform:rotate(-45deg) translateY(-2px);
+}
+.cp-back-note {
+  margin:12px 10px 0; font:400 13px/18px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#adb4c0; text-align:center; text-shadow:0 -1px #000;
+}
