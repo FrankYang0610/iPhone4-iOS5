@@ -65,6 +65,7 @@
   const lookup = number => contacts().find(c => digits(c.number) === digits(number) && digits(number))?.name || number;
   let nextConversation = '';
   let nextCall = '';
+  let nextMailDraft = null;
 
   function phone(ctx) {
     const standalone = ctx.id === 'contacts';
@@ -303,52 +304,15 @@
         }
       }
     };
-    list();
-  }
-
-  function notes(ctx) {
-    const notes = read('notes', [
-      {text:'Weekend packing list\n\nFilm camera\nTwo rolls of 35 mm film\nSunglasses\nPicnic blanket\nFerry tickets', date:Date.now()},
-      {text:'Lemonade\n\n4 lemons\n4 cups cold water\n½ cup sugar\nFresh mint and ice', date:Date.now()-86400000}
-    ]);
-    let current;
-    const title = n => n.text.trim().split('\n')[0] || 'New Note';
-    function list() {
-      current = null;
-      ctx.paint(nav('Notes ('+notes.length+')','',plus()) + '<div class="ca-scroll ca-paper">' +
-        notes.map((n,i)=>row('open',`<small>${day(new Date(n.date))}</small>${esc(title(n))}`,i,'ca-more')).join('') + '</div>');
-    }
-    function edit(n) {
-      current = n;
-      ctx.paint(nav(title(n), back('Notes'), done()) +
-        `<div class="ca-note-date">${fullDay(new Date(n.date))}  ${time(new Date(n.date))}</div>
-        <textarea name="note" class="ca-paper" aria-label="Note">${esc(n.text)}</textarea>
-        <div class="ca-tools">${btn('prev',icon('prev',18))}${btn('remove',icon('trash'))}${btn('add',icon('compose'))}${btn('next',icon('next',18))}</div>`);
-      ctx.focus('note');
-    }
-    ctx.input = target => {
-      current.text = target.value;
-      current.date = Date.now();
-      ctx.$('.ca-nav strong').textContent = title(current);
-      const i = notes.indexOf(current);
-      if (current.text.trim() && i < 0) notes.unshift(current);
-      if (!current.text.trim() && i >= 0) notes.splice(i,1);
-      save('notes',notes);
-    };
-    ctx.action = (key,arg) => {
-      if (key==='open') edit(notes[arg]);
-      if (key==='add') edit({text:'',date:Date.now()});
-      if (key==='remove') {
-        if (notes.includes(current)) notes.splice(notes.indexOf(current),1);
-        save('notes',notes); list();
-      }
-      if (key==='prev'||key==='next') {
-        const i = notes.indexOf(current);
-        if (notes.length) edit(notes[(i+(key==='prev'?-1:1)+notes.length)%notes.length]);
-      }
-      if (key==='back' || key==='done') list();
-    };
-    list();
+    if (nextMailDraft) {
+      const draft = nextMailDraft;
+      nextMailDraft = null;
+      ctx.paint(nav('New Message', btn('cancel', 'Cancel'), done('Send')) +
+        '<div class="ca-to">To:' + field('to', 'Email address', draft.to || '') +
+        '</div><div class="ca-to">Subject:' + field('subject', '', draft.subject || '') +
+        '</div><textarea name="body" placeholder="Sent messages stay on this iPhone.">' + esc(draft.body || '') + '</textarea>');
+      ctx.focus('to');
+    } else list();
   }
 
   function reminders(ctx) {
@@ -499,114 +463,10 @@
     render();
   }
 
-  function clock(ctx) {
-    const labels = {world:'World Clock',alarm:'Alarm',stopwatch:'Stopwatch',timer:'Timer'};
-    const zones = {
-      'Cupertino':'America/Los_Angeles', 'New York':'America/New_York', 'London':'Europe/London',
-      'Paris':'Europe/Paris', 'Berlin':'Europe/Berlin', 'Taipei':'Asia/Taipei', 'Hong Kong':'Asia/Hong_Kong',
-      'Singapore':'Asia/Singapore', 'Tokyo':'Asia/Tokyo', 'Sydney':'Australia/Sydney', 'Toronto':'America/Toronto',
-      'Chicago':'America/Chicago', 'Dubai':'Asia/Dubai', 'Seoul':'Asia/Seoul', 'Rome':'Europe/Rome'
-    };
-    const cities = read('cities', ['Cupertino','New York','London','Tokyo']);
-    const alarms = read('alarms', [{time:'07:00',on:false}]);
-    const watch = read('stopwatch', {started:0, elapsed:0, laps:[]});
-    let tab='world', editing=false, timerEnd=read('timer',0), lastSecond=-1;
-    const elapsed = () => watch.elapsed + (watch.started ? Date.now()-watch.started : 0);
-    const format = ms => pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+'.'+Math.floor(ms/100)%10;
-    function cityRow(name,i) {
-      const now = new Date();
-      const local = now.toLocaleTimeString('en-GB',{timeZone:zones[name],hourCycle:'h23'});
-      const [h,m,s] = local.split(':').map(Number);
-      const displayTime = clock24() ? pad(h)+':'+pad(m) : (h%12||12)+':'+pad(m)+' <small>'+(h<12?'AM':'PM')+'</small>';
-      const dark = h < 6 || h >= 18 ? 'dark' : '';
-      const hour = (h%12)*30+m/2;
-      return `<div class="ca-city">${editing?btn('remove','−','ca-minus',i):''}
-        <b>${esc(name)}</b><div class="ca-face ${dark}"><i style="transform:rotate(${hour}deg)"></i>
-        <i style="transform:rotate(${m*6}deg)"></i><i style="transform:rotate(${s*6}deg)"></i></div>
-        <strong>${displayTime}</strong></div>`;
-    }
-    function render() {
-      const edit = btn('edit',editing?'Done':'Edit');
-      let html;
-      if (tab==='world') {
-        html=nav('World Clock',edit,plus()) + '<div class="ca-scroll ca-cities">'+cities.map(cityRow).join('')+'</div>';
-      } else if (tab==='alarm') {
-        html=nav('Alarm',edit,plus()) + '<div class="ca-scroll">' + alarms.map((a,i)=>
-          row(editing?'remove':'alarm',`<span class="${a.on?'on':''}">${editing?'Delete':a.on?'ON':'OFF'}</span>${esc(a.time)}`,i,'ca-alarm')).join('') + '</div>';
-      } else if (tab==='stopwatch') {
-        const start = watch.started ? btn('stop','Stop','ca-red') : btn('start','Start','ca-green');
-        const lap = watch.started ? btn('lap','Lap') : btn('reset','Reset');
-        html=`<div class="ca-elapsed">${format(elapsed())}</div><div class="ca-controls">${start}${lap}</div>
-          <div class="ca-scroll">${watch.laps.map((t,i)=>'<div class="ca-row"><small>Lap '+(i+1)+'</small>'+format(t-(watch.laps[i-1]||0))+'</div>').reverse().join('')}</div>`;
-      } else {
-        html=nav('Timer')+'<div class="ca-stripes">' + (timerEnd ?
-          '<div class="ca-elapsed"></div>' + btn('cancel','Cancel Timer','ca-wide ca-red') :
-          '<div class="ca-duration">'+field('min','Minutes','5','number')+' min '+field('sec','Seconds','0','number')+' sec</div>'+btn('count','Start','ca-wide ca-green'))+'</div>';
-      }
-      ctx.paint(html+tabs(labels,tab));
-      refresh();
-    }
-    function refresh() {
-      if (tab==='stopwatch') ctx.$('.ca-elapsed').textContent=format(elapsed());
-      const now = new Date();
-      if (now.getSeconds()===lastSecond && tab!=='timer') return;
-      lastSecond=now.getSeconds();
-      if (tab==='world' && !editing) ctx.$('.ca-cities').innerHTML=cities.map(cityRow).join('');
-      const due=alarms.find(a=>a.on && a.time===pad(now.getHours())+':'+pad(now.getMinutes()));
-      if (due || timerEnd && Date.now()>=timerEnd) {
-        if (due) { due.on=false; save('alarms',alarms); }
-        else { timerEnd=0; save('timer',0); }
-        tab='alert';
-        ctx.paint('<div class="ca-stripes"><h2>'+(due?'Alarm':'Timer Done')+'</h2>'+btn('dismiss','OK','ca-wide ca-red')+'</div>');
-      }
-      if (tab==='timer' && timerEnd) {
-        const left=Math.ceil((timerEnd-Date.now())/1000);
-        ctx.$('.ca-elapsed').textContent=pad(Math.floor(left/60))+':'+pad(left%60);
-      }
-    }
-    ctx.action = (key,arg) => {
-      if (key==='tab') { tab=arg; editing=false; }
-      if (key==='edit') editing=!editing;
-      if (key==='add') {
-        const isWorld=tab==='world';
-        tab=isWorld?'addCity':'addAlarm'; editing=false;
-        ctx.paint(nav(isWorld?'Choose a City':'Add Alarm',btn('back','Cancel'),isWorld?'':done())+
-          (isWorld?'<div class="ca-scroll">'+(Object.keys(zones).filter(n=>!cities.includes(n)).sort().map(n=>row('city',esc(n),n)).join('') || empty('All Cities Added'))+'</div>':
-            '<div class="ca-stripes"><div class="ca-group">'+field('alarm','Time','07:00','time')+'</div></div>'));
-        return;
-      }
-      if (key==='back') tab=tab==='addCity'?'world':'alarm';
-      if (key==='dismiss') tab='world';
-      if (key==='city') { cities.push(arg); save('cities',cities); tab='world'; }
-      if (key==='done') {
-        const time=ctx.value('alarm').slice(0,5);
-        if (!time) return;
-        alarms.push({time,on:true}); save('alarms',alarms); tab='alarm';
-      }
-      if (key==='remove') {
-        if (tab==='world') { cities.splice(+arg,1); save('cities',cities); }
-        else { alarms.splice(+arg,1); save('alarms',alarms); }
-      }
-      if (key==='alarm') { alarms[arg].on=!alarms[arg].on; save('alarms',alarms); }
-      if (key==='start') watch.started=Date.now();
-      if (key==='stop') { watch.elapsed=elapsed(); watch.started=0; }
-      if (key==='lap') watch.laps.push(elapsed());
-      if (key==='reset') { watch.elapsed=0; watch.laps=[]; }
-      if (key==='count') {
-        const seconds=Math.floor(Number(ctx.value('min'))*60+Number(ctx.value('sec')));
-        if (!(seconds>0 && seconds<86400)) return ctx.focus('min');
-        timerEnd=Date.now()+seconds*1000; save('timer',timerEnd);
-      }
-      if (key==='cancel') { timerEnd=0; save('timer',0); }
-      if (tab==='stopwatch') save('stopwatch',watch);
-      render();
-    };
-    ctx.tick(refresh,100);
-    render();
-  }
-
   function open(id, container) {
-    const mount = {phone, messages, contacts:phone, mail, notes, reminders, calculator, calendar, clock}[id];
+    if (id === 'clock') return window.ClassicClock.open(container);
+    if (id === 'notes') return window.ClassicNotes.open(container);
+    const mount = {phone, messages, contacts:phone, mail, reminders, calculator, calendar}[id];
     if (!mount) return;
     const node = document.createElement('div');
     node.className = 'classic-app ca-' + id;
@@ -639,5 +499,11 @@
     };
   }
 
-  window.CoreApps = {open};
+  window.CoreApps = {
+    open,
+    composeMail(draft) {
+      nextMailDraft = draft || {};
+      window.PhoneUI.launch('mail');
+    }
+  };
 })();

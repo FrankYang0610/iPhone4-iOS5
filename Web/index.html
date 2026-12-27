@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="Vendor/maplibre-gl.css">
 <link rel="stylesheet" href="Home.css">
 <link rel="stylesheet" href="Apps.css">
+<link rel="stylesheet" href="Clock.css">
+<link rel="stylesheet" href="Notes.css">
 <link rel="stylesheet" href="Extras.css">
 <link rel="stylesheet" href="Maps.css">
 <link rel="stylesheet" href="Weather.css">
@@ -16,6 +18,8 @@
 <link rel="stylesheet" href="Library.css">
 <script defer src="Wallpaper.js"></script>
 <script defer src="Apps.js"></script>
+<script defer src="Clock.js"></script>
+<script defer src="Notes.js"></script>
 <script defer src="ClassicMapStyle.js"></script>
 <script defer src="Maps.js"></script>
 <script defer src="WeatherArt.js"></script>
@@ -65,7 +69,12 @@
         <svg id="wifi" viewBox="0 0 20 14"><path d="M0 4Q10-3 20 4L18 6.5Q10 1 2 6.5ZM3.2 8Q10 3 16.8 8L14.7 10.4Q10 7 5.3 10.4ZM6.7 12Q10 9.1 13.3 12L10 15Z"/></svg>
         <time></time>
         <svg class="padlock" viewBox="0 0 10 13"><rect width="10" height="8" y="5" rx="1"/><path d="M2 6V4a3 3 0 0 1 6 0v2" stroke="white" stroke-width="1.8" fill="none"/></svg>
-        <span id="percent" hidden>100%</span><div id="battery"></div>
+        <div id="statusRight">
+            <svg id="alarmIcon" hidden viewBox="0 0 12 12" aria-label="Alarm enabled">
+                <path fill-rule="evenodd" d="M6 1a5 5 0 1 0 .01 0ZM5.3 2.5h1.4v3.4h2.5v1.3H5.3Z"/>
+            </svg>
+            <span id="percent" hidden>100%</span>
+        </div><div id="battery"></div>
     </header>
     <div id="hud" hidden><strong></strong>
         <svg viewBox="0 0 100 80"><path d="M10 29H25L44 12V68L25 51H10Z" fill="white"/><g stroke="white" stroke-width="6" fill="none" stroke-linecap="round">

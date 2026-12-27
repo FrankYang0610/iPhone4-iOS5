@@ -115,10 +115,14 @@
     function search() {
         const term = query.value.trim().toLowerCase();
         const results = $('#results');
-        results.innerHTML = term ? initial.filter(id => names[id].toLowerCase().includes(term))
-            .map(id => '<button data-id="' + id + '">' + artwork(id) + names[id] + '</button>').join('') : '';
-        if (term && !results.children.length) results.innerHTML = '<p>No Results</p>';
-        $('#dots').style.visibility = term ? 'hidden' : '';
+        if (!term) { results.innerHTML = ''; $('#dots').style.visibility = ''; return; }
+        const appHits = initial.filter(id => names[id].toLowerCase().includes(term))
+            .map(id => '<button data-id="' + id + '">' + artwork(id) + names[id] + '</button>');
+        const noteHits = (window.ClassicNotes?.search?.(term) || [])
+            .map(n => '<button data-note="' + n.id.replace(/"/g, '&quot;') + '">' + artwork('notes') +
+                n.title.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])) + '</button>');
+        results.innerHTML = appHits.concat(noteHits).join('') || '<p>No Results</p>';
+        $('#dots').style.visibility = 'hidden';
         tick(true);
     }
     query.addEventListener('input',search);
@@ -282,6 +286,8 @@
     $('#quickCamera').onclick = () => unlock(true);
     document.addEventListener('click',e => {
         if (suppressTap && e.detail !== 0) return;
+        const noteBtn = e.target.closest('[data-note]');
+        if (noteBtn && !active) { window.ClassicNotes?.openNoteById?.(noteBtn.dataset.note); return; }
         const sender = e.target.closest('[data-id]');
         if (sender && !active && !wallpaper.classList.contains('jiggle')) launch(sender.dataset.id,sender);
         else if (sender?.closest('#switcher')) launch(sender.dataset.id,sender);

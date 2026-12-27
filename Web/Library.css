@@ -23,6 +23,7 @@ button.lb-row:active,.lb-catalog button:active { color:#fff; background:linear-g
 .lb-logo.gray { background:linear-gradient(#adadad,#666 49%,#333 50%,#aaa) }
 .lb-logo.wall { background:var(--wallpaper) center/110px 165px }
 .lb-logo.general { background:url(Icons/settings.svg) center/cover }
+.lb-logo.notes { background:url(Icons/notes.svg) center/cover }
 .lb-content p,.lb-content h4 { color:#444f65; text-shadow:0 1px white; text-align:center; font-size:14px }
 .lb-content h4 { text-align:left; margin:0 0 6px 9px; font-size:16px }
 .lb-row input { flex:1; margin:0 12px }

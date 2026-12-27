@@ -41,11 +41,17 @@
                 content = group([toggle('Silent Mode','muted')]) +
                     '<h4>Ringer and Alerts</h4>'+group(['<label class="lb-row">−<input aria-label="Volume" type="range" min="0" max="16" value="'+s.volume+'">+</label>']);
                 break;
+            case 'Notes': {
+                const chosen = window.ClassicNotes?.getFontName?.() || 'Marker Felt';
+                content = '<h4>Font</h4>' + group((window.ClassicNotes?.fonts || ['Marker Felt','Noteworthy','Helvetica']).map(f =>
+                    '<button class="lb-row" data-action="font:'+f+'">'+f+(f === chosen ? '<span>✓</span>' : '')+'</button>'));
+                break;
+            }
             default:
                 content = group([toggle('Airplane Mode','airplane',logo('orange','✈︎')),row('Wi-Fi',s.wifi?'Simulator':'Off','Wi-Fi',logo('blue','<svg viewBox="0 0 20 14"><path fill="white" d="M0 4Q10-3 20 4L18 6.5Q10 1 2 6.5ZM3.2 8Q10 3 16.8 8L14.7 10.4Q10 7 5.3 10.4ZM6.7 12Q10 9.1 13.3 12L10 15Z"/></svg>'))]) +
                     group([row('Sounds','','Sounds',logo('red','♫')),row('Brightness','','Brightness',logo('gray','☀︎')),
                         row('Wallpaper','','Wallpaper',logo('wall',''))]) +
-                    group([row('General','','General',logo('general',''))]);
+                    group([row('General','','General',logo('general','')),row('Notes','','Notes',logo('notes',''))]);
             }
             root.innerHTML = header(page || 'Settings', page ? back : '')+'<div class="lb-content">'+content+'</div>';
             root.querySelectorAll('.lb-walls button').forEach((b,i) => b.style.backgroundImage = ui.backgrounds[i]);
@@ -63,6 +69,7 @@
                 if (field === 'airplane') update.wifi = s.airplane;
                 ui.configure(update);
             } else if (key.startsWith('wall:')) ui.configure({wallpaper:Number(key.slice(5))});
+            else if (key.startsWith('font:')) window.ClassicNotes?.setFontName?.(key.slice(5));
             else if (key === 'back') page = ['Reset','About'].includes(page)?'General':'';
             else if (key === 'reset') { ui.resetLayout(); page = ''; }
             else page = key;

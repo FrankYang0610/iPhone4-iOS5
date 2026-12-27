@@ -87,7 +87,7 @@ enum SmokeTest {
                 guard let remote = browser.visiblePage, remote.title == "Example Domain",
                       remote.url?.host == "example.org" else { throw Failure("External page failed to load") }
                 let hasBridge = try await remote.evaluateJavaScript(
-                    "['maps', 'browser', 'weather'].some(name => !!window.webkit?.messageHandlers?.[name])")
+                    "['maps', 'browser', 'weather', 'sound'].some(name => !!window.webkit?.messageHandlers?.[name])")
                 guard hasBridge as? Bool == false else { throw Failure("Simulator bridge leaked into Safari") }
                 try await capture("SafariLive")
                 func tap(_ key:String) async throws {
@@ -258,6 +258,109 @@ enum SmokeTest {
                 print("Verified six-day and hourly forecasts, city search, units, offline retry, both widget views and simulated local weather.")
                 exit(0)
             }
+            if CommandLine.arguments.contains("--notes") {
+                try await check("PhoneUI.launch('notes'); return !!document.querySelector('.nt-app');")
+                try await waitFor("document.querySelectorAll('.nt-row').length === 2")
+                try await capture("NotesList")
+                try await check("document.querySelector('.nt-row').click(); return !!document.querySelector('#nt-text');")
+                try await capture("NotesDetail")
+                try await check("document.querySelector('[data-nt=share]').click(); return !!document.querySelector('.nt-sheet');")
+                try await capture("NotesShare")
+                try await check("document.querySelector('[data-nt=closeSheet]').click(); return !document.querySelector('.nt-sheet');")
+                try await check("document.querySelector('[data-nt=askDelete]').click(); return !!document.querySelector('.nt-sheet .danger');")
+                try await capture("NotesDelete")
+                try await check("document.querySelector('[data-nt=closeSheet]').click(); return !document.querySelector('.nt-sheet');")
+                try await check("""
+                    document.querySelector('[data-nt=new]').click();
+                    const ta = document.querySelector('#nt-text');
+                    ta.value = 'Guitar Specs\\n\\nnut width: 1.75\\nscale length: 25.5\\nfingerboard: ebony\\ntop: Italian spruce\\nb & s: sinker mahogany';
+                    ta.dispatchEvent(new Event('input', {bubbles:true}));
+                    document.querySelector('[data-nt=doneEdit]').click();
+                    return document.querySelector('.nt-nav strong').textContent === 'Guitar Specs';
+                """)
+                try await capture("NotesGuitar")
+                try await check("""
+                    document.querySelector('[data-nt=share]').click();
+                    document.querySelector('[data-nt=emailNote]').click();
+                    return !!document.querySelector('.ca-mail, .ca-to') &&
+                        document.querySelector('[name=subject]')?.value === 'Guitar Specs';
+                """)
+                try await check("""
+                    PhoneUI.launch('notes');
+                    document.querySelector('[data-nt=list]')?.click();
+                    const s = document.querySelector('#nt-search');
+                    s.value = 'lemon';
+                    s.dispatchEvent(new Event('input', {bubbles:true}));
+                    return document.querySelectorAll('.nt-row').length === 1;
+                """)
+                try await check("document.querySelector('[data-nt=cancelSearch]').click(); return document.querySelectorAll('.nt-row').length === 3;")
+                print("Verified iOS 5 Notes: list, search, legal pad editor, action sheets and Mail handoff.")
+                exit(0)
+            }
+            if CommandLine.arguments.contains("--clock") {
+                try await check("PhoneUI.launch('clock'); return !!document.querySelector('.ck-app');")
+                try await waitFor("document.querySelectorAll('.ck-city').length === 4")
+                try await capture("ClockWorld")
+                try await check("document.querySelector('[data-ck=addCity]').click(); return !!document.querySelector('#ck-city-search');")
+                try await check("""
+                    const s = document.querySelector('#ck-city-search');
+                    s.value = 'Paris';
+                    s.dispatchEvent(new Event('input', {bubbles:true}));
+                    return document.querySelectorAll('.ck-city-result').length === 1;
+                """)
+                try await check("document.querySelector('.ck-city-result').click(); return document.querySelectorAll('.ck-city').length === 5;")
+                try await check("document.querySelector('[data-ck=tab][data-arg=alarm]').click(); return document.querySelectorAll('.ck-alarm-row').length === 1;")
+                try await check("""
+                    document.querySelector('[data-ck=toggleAlarm]').click();
+                    return !document.querySelector('#alarmIcon').hasAttribute('hidden');
+                """)
+                try await capture("ClockAlarm")
+                try await check("document.querySelector('[data-ck=addAlarm]').click(); return !!document.querySelector('#ck-alarm-picker');")
+                try await capture("ClockAddAlarm")
+                try await check("""
+                    // Step the hour wheel down by one so the test alarm does not fire mid-verification.
+                    document.querySelector('#ck-alarm-picker [data-col="0"]').dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowDown', bubbles:true}));
+                    document.querySelector('[data-ck=alarmSub][data-arg=repeat]').click();
+                    document.querySelector('[data-ck=toggleDay][data-arg="1"]').click();
+                    document.querySelector('[data-ck=toggleDay][data-arg="2"]').click();
+                    document.querySelector('[data-ck=alarmSubBack]').click();
+                    document.querySelector('[data-ck=saveAlarm]').click();
+                    return document.querySelectorAll('.ck-alarm-row').length === 2;
+                """)
+                try await check("""
+                    document.querySelector('[data-ck=tab][data-arg=stopwatch]').click();
+                    document.querySelector('[data-ck=swStart]').click();
+                    return true;
+                """)
+                try await pause(280)
+                try await check("document.querySelector('[data-ck=swLap]').click(); return document.querySelectorAll('.ck-lap-row').length === 1;")
+                try await pause(160)
+                try await capture("ClockStopwatch")
+                try await check("""
+                    document.querySelector('[data-ck=swStop]').click();
+                    document.querySelector('[data-ck=swReset]').click();
+                    return document.querySelectorAll('.ck-lap-row').length === 0;
+                """)
+                try await check("document.querySelector('[data-ck=tab][data-arg=timer]').click(); return !!document.querySelector('#ck-timer-picker');")
+                try await capture("ClockTimer")
+                try await check("""
+                    document.querySelector('[data-ck=timerStart]').click();
+                    return !!document.querySelector('.ck-timer-readout');
+                """)
+                try await capture("ClockTimerRunning")
+                try await check("document.querySelector('[data-ck=timerCancel]').click(); return !!document.querySelector('#ck-timer-picker');")
+                let validTone = try await webView.callAsyncJavaScript(
+                    "return await window.webkit.messageHandlers.sound.postMessage({action:'play',kind:'ringtone',name:'Marimba',volume:0.7});",
+                    arguments: [:], contentWorld: .page) as? Bool
+                let badTone = try await webView.callAsyncJavaScript(
+                    "return await window.webkit.messageHandlers.sound.postMessage({action:'play',kind:'ringtone',name:'../Secret',volume:0.7});",
+                    arguments: [:], contentWorld: .page) as? Bool
+                guard validTone == true, badTone == false else {
+                    throw Failure("SoundServices validation failed.")
+                }
+                print("Verified iOS 5 Clock: World Clock, Alarm, Stopwatch, Timer, status bar icon and native ringtones.")
+                exit(0)
+            }
             if CommandLine.arguments.contains("--live-maps") {
                 try await check("PhoneUI.launch('maps'); return !!document.querySelector('.map-bed');")
                 try await waitFor("document.querySelector('.maps').dataset.map === 'ready'")
@@ -368,6 +471,15 @@ enum SmokeTest {
                         const off = document.querySelector('#wifi').style.display === 'none';
                         document.querySelector('#app [data-action="toggle:airplane"]').click();
                         return off && !PhoneUI.settings.airplane && PhoneUI.settings.wifi;
+                    """)
+                }
+                if id == "notes" {
+                    try await check("return document.querySelectorAll('#app .nt-row').length === 2;")
+                }
+                if id == "clock" {
+                    try await check("""
+                        return document.querySelectorAll('#app .ck-city').length === 4 &&
+                            document.querySelectorAll('#app .ck-clock-svg').length === 4;
                     """)
                 }
                 if id == "camera" {
