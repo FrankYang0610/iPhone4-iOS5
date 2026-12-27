@@ -103,6 +103,8 @@
     container.replaceChildren(root);
 
     let view = 'list'; // 'boxes' | 'list' | 'read' | 'compose'
+    let navAnim = '';
+    let refreshing = false;
     let folder = 'Inbox';
     let current = null;
     let showDetails = false;
@@ -187,7 +189,7 @@
               </div>
               <i class="ml-chev"></i>
             </button>
-            ${swipedId === l.id ? `<button type="button" class="ml-del" data-ml="delOne" data-arg="${esc(l.id)}">Delete</button>` : ''}
+            ${swipedId === l.id ? `<button type="button" class="ml-del ios5-del-in" data-ml="delOne" data-arg="${esc(l.id)}">Delete</button>` : ''}
           </div>`;
         }).join('') || '<div class="ml-empty">No Mail</div>'}</div>
         ${listEditing
@@ -196,7 +198,7 @@
               <button type="button" class="ml-btn" style="flex:1" data-ml="markSel" ${selectedIds.size ? '' : 'disabled'}>Mark Unread</button>
             </div>`
           : `<div class="ml-tools">
-              <button type="button" class="ml-tool-btn" data-ml="refresh" aria-label="Check Mail">${ICONS.refresh}</button>
+              <button type="button" class="ml-tool-btn ${refreshing ? 'ios5-spin' : ''}" data-ml="refresh" aria-label="Check Mail">${ICONS.refresh}</button>
               <div class="ml-tool-status">${esc(statusMsg)}<small>${unread ? unread + ' Unread' : rows.length + ' Messages'}</small></div>
               <button type="button" class="ml-tool-btn" data-ml="compose" aria-label="Compose">${ICONS.compose}</button>
             </div>`}`;
@@ -255,14 +257,14 @@
     function renderSheet() {
       if (!sheet) return '';
       if (sheet === 'reply') {
-        return `<div class="ml-sheet-bg" data-ml="closeSheet"><div class="ml-sheet">
+        return `<div class="ml-sheet-bg ios5-backdrop-in" data-ml="closeSheet"><div class="ml-sheet ios5-modal-up">
           <button type="button" data-ml="doReply">Reply</button>
           <button type="button" data-ml="doForward">Forward</button>
           <button type="button" class="cancel" data-ml="closeSheet">Cancel</button>
         </div></div>`;
       }
       if (sheet === 'move') {
-        return `<div class="ml-sheet-bg" data-ml="closeSheet"><div class="ml-sheet">
+        return `<div class="ml-sheet-bg ios5-backdrop-in" data-ml="closeSheet"><div class="ml-sheet ios5-modal-up">
           <button type="button" data-ml="moveTo" data-arg="Inbox">Move to Inbox</button>
           <button type="button" data-ml="moveTo" data-arg="Trash">Move to Trash</button>
           <button type="button" class="cancel" data-ml="closeSheet">Cancel</button>
@@ -276,7 +278,8 @@
         : view === 'read' ? renderRead()
         : view === 'compose' ? renderCompose()
         : renderList();
-      root.innerHTML = main + renderSheet();
+      root.innerHTML = `<div class="${navAnim}" style="display:flex;flex-direction:column;height:100%;width:100%">${main}</div>` + renderSheet();
+      navAnim = '';
       if (focusSel) {
         const el = root.querySelector(focusSel);
         if (el) { el.focus(); el.setSelectionRange?.(el.value.length, el.value.length); }
@@ -286,6 +289,7 @@
     function startCompose({ to = '', subject = '', body = '\n\nSent from my iPhone', title = 'New Message' } = {}) {
       draft = { to, subject, body, title };
       sheet = '';
+      navAnim = 'ios5-modal-up';
       view = 'compose';
       render(to ? '#ml-body' : '#ml-to');
     }
@@ -325,9 +329,9 @@
       const arg = target.dataset.arg;
 
       switch (act) {
-        case 'boxes': view = 'boxes'; listEditing = false; swipedId = ''; searchQuery = ''; render(); break;
-        case 'folder': folder = arg; view = 'list'; listEditing = false; swipedId = ''; render(); break;
-        case 'backList': view = 'list'; showDetails = false; render(); break;
+        case 'boxes': navAnim = 'ios5-pop'; view = 'boxes'; listEditing = false; swipedId = ''; searchQuery = ''; render(); break;
+        case 'folder': navAnim = 'ios5-push'; folder = arg; view = 'list'; listEditing = false; swipedId = ''; render(); break;
+        case 'backList': navAnim = 'ios5-pop'; view = 'list'; showDetails = false; render(); break;
         case 'listEdit': listEditing = !listEditing; selectedIds.clear(); swipedId = ''; render(); break;
         case 'sel':
           if (selectedIds.has(arg)) selectedIds.delete(arg); else selectedIds.add(arg);
@@ -350,6 +354,7 @@
           const found = letters.find(l => l.id === arg);
           if (!found) break;
           found.unread = false; persist();
+          navAnim = 'ios5-push';
           current = found; showDetails = false; view = 'read'; render(); break;
         }
         case 'prevMsg':
@@ -357,7 +362,11 @@
           const list = inFolder(folder);
           const idx = list.findIndex(l => l.id === current.id);
           const next = list[idx + (act === 'prevMsg' ? -1 : 1)];
-          if (next) { next.unread = false; persist(); current = next; showDetails = false; render(); }
+          if (next) {
+            next.unread = false; persist();
+            navAnim = act === 'nextMsg' ? 'ios5-step-next' : 'ios5-step-prev';
+            current = next; showDetails = false; render();
+          }
           break;
         }
         case 'toggleDetails': showDetails = !showDetails; render(); break;
@@ -393,8 +402,8 @@
           render(); break;
         }
         case 'refresh':
-          statusMsg = 'Checking for Mail…'; render();
-          setTimeout(() => { statusMsg = 'Updated Just Now'; render(); }, 650);
+          refreshing = true; statusMsg = 'Checking for Mail…'; render();
+          setTimeout(() => { refreshing = false; statusMsg = 'Updated Just Now'; render(); }, 650);
           break;
       }
     });

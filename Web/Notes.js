@@ -149,6 +149,7 @@
     let swipedId = '';
     let sheet = ''; // '' | 'share' | 'delete' | 'print'
     let slideDir = '';
+    let navAnim = '';
 
     const visibleNotes = () => {
       const q = searchQuery.trim().toLowerCase();
@@ -200,7 +201,7 @@
                 <span class="nt-row-date">${esc(listDate(n.date))}</span>
                 <i class="nt-row-chev"></i>
               </button>
-              ${swipedId === n.id ? `<button type="button" class="nt-row-del" data-nt="swipeDelete" data-arg="${esc(n.id)}">Delete</button>` : ''}
+              ${swipedId === n.id ? `<button type="button" class="nt-row-del ios5-del-in" data-nt="swipeDelete" data-arg="${esc(n.id)}">Delete</button>` : ''}
             </div>`).join('') || `<div class="nt-empty">${searchQuery ? 'No Matching Notes' : 'No Notes'}</div>`}
           </div>
         </div>`;
@@ -214,8 +215,9 @@
       const rightBtn = editingText
         ? '<button type="button" class="nt-btn" data-nt="doneEdit">Done</button>'
         : '<button type="button" class="nt-btn plus" data-nt="new" aria-label="New Note">+</button>';
-      const animCls = slideDir ? ` nt-slide-${slideDir}` : '';
+      const animCls = slideDir ? ` nt-slide-${slideDir}` : navAnim ? ` ${navAnim}` : '';
       slideDir = '';
+      navAnim = '';
       return `<div class="nt-nav">
           <div><button type="button" class="nt-btn back" data-nt="list">Notes</button></div>
           <strong>${esc(noteTitle(current))}</strong>
@@ -383,11 +385,13 @@
           swipedId = '';
           searchQuery = '';
           searchFocused = false;
+          navAnim = 'ios5-pop';
           view = 'accounts';
           render();
           break;
         case 'account':
           account = arg;
+          navAnim = 'ios5-push';
           view = 'list';
           render();
           break;
@@ -395,13 +399,14 @@
           commitCurrent();
           editingText = false;
           current = null;
+          navAnim = 'ios5-pop';
           view = 'list';
           render();
           break;
         case 'open': {
           if (swipedId) { swipedId = ''; render(); break; }
           const found = notes.find(n => n.id === arg);
-          if (found) openNote(found, false);
+          if (found) { navAnim = 'ios5-push'; openNote(found, false); }
           break;
         }
         case 'new':

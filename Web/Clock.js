@@ -487,11 +487,14 @@
       wheel.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
         wheel.setPointerCapture(e.pointerId);
-        drag = { y: e.clientY, startIdx: values[ci], moved: false };
+        drag = { y: e.clientY, lastY: e.clientY, lastT: performance.now(), vy: 0, startIdx: values[ci], moved: false };
         track.style.transition = 'none';
       });
       wheel.addEventListener('pointermove', e => {
         if (!drag) return;
+        const now = performance.now(), dt = Math.max(8, now - drag.lastT);
+        drag.vy = (e.clientY - drag.lastY) / dt;
+        drag.lastY = e.clientY; drag.lastT = now;
         const dy = e.clientY - drag.y;
         if (Math.abs(dy) > 4) drag.moved = true;
         const raw = drag.startIdx - dy / ROW;
@@ -503,9 +506,10 @@
         const dy = e.clientY - drag.y;
         const wasMoved = drag.moved;
         const startIdx = drag.startIdx;
+        const momentum = Math.max(-6, Math.min(6, drag.vy * 140 / ROW));
         drag = null;
         if (wasMoved) {
-          setCol(ci, startIdx - dy / ROW, true, true);
+          setCol(ci, startIdx - dy / ROW - momentum, true, true);
         } else {
           const item = e.target.closest('.ck-wheel-item');
           if (item) setCol(ci, Number(item.dataset.idx), true, true);
@@ -579,7 +583,7 @@
             <div class="ck-city-time">${esc(t.main)}${t.suffix ? `<small>${t.suffix}</small>` : ''}</div>
             <div class="ck-city-day">${esc(z.dayLabel)}</div>
           </div>
-          ${armed ? `<button type="button" class="ck-delete" data-ck="delCity" data-arg="${i}">Delete</button>` :
+          ${armed ? `<button type="button" class="ck-delete ios5-del-in" data-ck="delCity" data-arg="${i}">Delete</button>` :
             editing ? `<div class="ck-grip" data-grip="${i}" aria-label="Reorder ${esc(c.name)}"><i></i><i></i><i></i></div>` : ''}
         </div>`;
       }).join('');
@@ -600,7 +604,7 @@
             <div class="ck-alarm-time">${esc(t.main)}${t.suffix ? `<small>${t.suffix}</small>` : ''}</div>
             <div class="ck-alarm-meta"><b>${esc(a.label)}</b>${esc(rep)}</div>
           </div>
-          ${armed ? `<button type="button" class="ck-delete" data-ck="delAlarm" data-arg="${i}">Delete</button>` :
+          ${armed ? `<button type="button" class="ck-delete ios5-del-in" data-ck="delAlarm" data-arg="${i}">Delete</button>` :
             editing ? `<button type="button" class="ck-detail-btn" data-ck="editAlarm" data-arg="${i}" aria-label="Edit ${esc(a.label)}"></button>` :
             `<button type="button" class="ck-switch" role="switch" aria-checked="${a.on}" aria-label="Toggle ${esc(a.label)}" data-ck="toggleAlarm" data-arg="${i}">
               <span class="on-lbl">ON</span><span class="off-lbl">OFF</span><i></i>

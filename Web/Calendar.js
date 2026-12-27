@@ -113,6 +113,7 @@
     container.replaceChildren(root);
 
     let mode = 'Month'; // 'List' | 'Day' | 'Month'
+    let stepAnim = '';
     let selected = new Date();
     let modal = null; // null | { type:'calendars' } | { type:'inbox' } | { type:'detail', id } | { type:'edit', draft, isNew }
 
@@ -339,7 +340,7 @@
           <strong>Calendar</strong>
           <div><button type="button" class="cl-sbtn plus" data-cl="add" aria-label="Add Event">+</button></div>
         </div>
-        <div class="cl-body">${body}</div>
+        <div class="cl-body ${stepAnim}">${body}</div>
         <div class="cl-toolbar">
           <button type="button" class="cl-sbtn" data-cl="today">Today</button>
           <div class="cl-seg" role="tablist">
@@ -350,6 +351,7 @@
           <button type="button" class="cl-sbtn tray" data-cl="inbox" aria-label="Invitations">${TRAY_SVG}</button>
         </div>${renderModal()}`;
 
+      stepAnim = '';
       if (scrollDay && mode === 'Day') {
         const sc = root.querySelector('#cl-day-scroll');
         if (sc) sc.scrollTop = 8 * 44; // 8:00 AM classic iOS default scroll
@@ -405,6 +407,7 @@
         case 'prev':
         case 'next': {
           const step = act === 'prev' ? -1 : 1;
+          stepAnim = step > 0 ? 'ios5-step-next' : 'ios5-step-prev';
           if (mode === 'Month') selected = new Date(selected.getFullYear(), selected.getMonth() + step, 1);
           else selected = new Date(selected.getFullYear(), selected.getMonth(), selected.getDate() + step);
           render(mode === 'Day'); break;

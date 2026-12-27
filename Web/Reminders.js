@@ -84,6 +84,7 @@
     // Pages in List mode: index 0 = 'Completed', index 1..N = lists[0..N-1]
     let mode = 'list'; // 'list' | 'date'
     let pageIdx = 1; // default to 'Reminders'
+    let cardAnim = '';
     let selectedDate = new Date();
     let inlineAdding = false;
     let swipedId = '';
@@ -113,7 +114,7 @@
           <div class="rm-item-title ${it.checked ? 'done' : ''}">${marks}${esc(it.text)}</div>
           ${due.text ? `<div class="rm-item-sub ${due.overdue ? 'overdue' : ''}">${esc(due.text)}</div>` : ''}
         </button>
-        ${swipedId === it.id ? `<button type="button" class="rm-item-del" data-rm="swipeDel" data-arg="${esc(it.id)}">Delete</button>` : ''}
+        ${swipedId === it.id ? `<button type="button" class="rm-item-del ios5-del-in" data-rm="swipeDel" data-arg="${esc(it.id)}">Delete</button>` : ''}
       </div>`;
     }
 
@@ -255,7 +256,7 @@
           <div>${rightBtn}</div>
         </div>
         <div class="rm-stage">
-          <div class="rm-card">
+          <div class="rm-card ${cardAnim}">
             ${mode === 'date' ? renderDateCalendar() : ''}
             <div class="rm-card-head ${isCompleted ? 'completed' : ''}">
               <h2>${esc(heading)}</h2><span>${rows.length}</span>
@@ -277,6 +278,7 @@
         </div>${renderModal()}`;
 
       if (focusInline) root.querySelector('#rm-inline-input')?.focus();
+      cardAnim = '';
       if (modal?.type === 'lists' && modal.query) {
         const inp = root.querySelector('#rm-drawer-q');
         if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
@@ -323,7 +325,10 @@
         render();
       } else if (mode === 'list') {
         const next = Math.max(0, Math.min(pages().length - 1, pageIdx + (dx < 0 ? 1 : -1)));
-        if (next !== pageIdx) { pageIdx = next; inlineAdding = false; swipedId = ''; render(); }
+        if (next !== pageIdx) {
+          cardAnim = next > pageIdx ? 'ios5-step-next' : 'ios5-step-prev';
+          pageIdx = next; inlineAdding = false; swipedId = ''; render();
+        }
       }
     });
     root.addEventListener('pointerup', () => { swipe = null; });
@@ -389,11 +394,14 @@
           persist();
           render(); break;
         }
-        case 'jumpPage':
+        case 'jumpPage': {
+          const next = Number(arg);
+          if (mode === 'list' && next !== pageIdx) cardAnim = next > pageIdx ? 'ios5-step-next' : 'ios5-step-prev';
           mode = 'list';
-          pageIdx = Number(arg);
+          pageIdx = next;
           modal = null; inlineAdding = false; swipedId = '';
           render(); break;
+        }
         case 'startInline':
           if (mode === 'list' && currentPageName() === 'Completed') pageIdx = 1;
           inlineAdding = true; swipedId = '';

@@ -115,6 +115,8 @@
     container.replaceChildren(root);
 
     let view = 'list'; // 'list' | 'chat' | 'new'
+    let navAnim = '';
+    let justSentId = '';
     let current = null;
     let listEditing = false;
     let swipedId = '';
@@ -149,7 +151,7 @@
               </div>
               <i class="ms-chev"></i>
             </button>
-            ${swipedId === t.id ? `<button type="button" class="ms-del" data-ms="delThread" data-arg="${esc(t.id)}">Delete</button>` : ''}
+            ${swipedId === t.id ? `<button type="button" class="ms-del ios5-del-in" data-ms="delThread" data-arg="${esc(t.id)}">Delete</button>` : ''}
           </div>`;
         }).join('') || '<div class="ms-empty">No Messages</div>'}</div>`;
     }
@@ -185,7 +187,7 @@
           ${current && current.items.length ? `<div class="ms-stamp">${esc(fmtFull(current.date))}</div>` +
             current.items.map((m, idx) => {
               const sel = selectedMsgs.has(m.id);
-              const bubbleCls = `ms-bubble ${m.mine ? 'mine ' + mode : ''} ${m.photo ? 'photo' : ''}`;
+              const bubbleCls = `ms-bubble ${m.mine ? 'mine ' + mode : ''} ${m.photo ? 'photo' : ''} ${m.id === justSentId ? 'ios5-bubble-in' : ''}`;
               const content = m.photo ? `<img src="${m.photo}" alt="Photo">` : esc(m.text);
               return `<div class="ms-msg-row ${m.mine ? 'mine' : ''}">
                 ${chatEditing ? `<button type="button" class="ms-sel-check ${sel ? 'on' : ''}" data-ms="selMsg" data-arg="${esc(m.id)}">${sel ? '✓' : ''}</button>` : ''}
@@ -206,7 +208,9 @@
     }
 
     function render(focusTarget = '') {
-      root.innerHTML = view === 'list' ? renderList() : renderChat();
+      root.innerHTML = `<div class="${navAnim}" style="display:flex;flex-direction:column;height:100%;width:100%">${view === 'list' ? renderList() : renderChat()}</div>`;
+      navAnim = '';
+      justSentId = '';
       const sc = root.querySelector('#ms-chat-scroll');
       if (sc) sc.scrollTop = sc.scrollHeight;
       if (focusTarget) {
@@ -226,7 +230,9 @@
         threads.splice(threads.indexOf(target), 1);
         threads.unshift(target);
       }
-      target.items.push({ id: 'm-' + Date.now(), text, photo, mine: true, date: Date.now() });
+      const msgId = 'm-' + Date.now();
+      target.items.push({ id: msgId, text, photo, mine: true, date: Date.now() });
+      justSentId = msgId;
       target.date = Date.now();
       target.unread = false;
       persist();
@@ -290,15 +296,18 @@
           const t = threads.find(x => x.id === arg);
           if (!t) break;
           t.unread = false; persist();
+          navAnim = 'ios5-push';
           current = t; view = 'chat'; chatEditing = false; selectedMsgs.clear(); draftText = '';
           render(); break;
         }
         case 'new':
+          navAnim = 'ios5-modal-up';
           current = null; view = 'new'; draftTo = ''; draftText = ''; listEditing = false; swipedId = '';
           render('#ms-to'); break;
         case 'pickTo':
           draftTo = arg; render('#ms-input'); break;
         case 'back':
+          navAnim = 'ios5-pop';
           current = null; view = 'list'; chatEditing = false; selectedMsgs.clear(); draftText = '';
           render(); break;
         case 'chatEdit':

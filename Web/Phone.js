@@ -159,6 +159,7 @@
     let searchQuery = '';
     let dialed = '';
     let detailId = '';
+    let navAnim = '';
     let formDraft = null; // null | { isNew, contact }
     let activeCall = null; // null | { number, started, connected, mute, speaker, padOpen, dtmf }
     let activeVmId = '';
@@ -327,7 +328,7 @@
       if (!activeCall) return '';
       const sec = activeCall.connected ? Math.floor((Date.now() - activeCall.connected) / 1000) : -1;
       const status = sec < 0 ? 'calling…' : `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
-      return `<div class="ph-incall">
+      return `<div class="ph-incall ios5-modal-up">
         <div class="ph-incall-top">
           <h2>${esc(activeCall.dtmf || lookupName(activeCall.number))}</h2>
           <p id="ph-call-status">${status}</p>
@@ -376,7 +377,8 @@
         ).join('')}
       </nav>`;
 
-      root.innerHTML = `<div class="ph-body">${body}</div>${tabs}${renderInCall()}`;
+      root.innerHTML = `<div class="ph-body ${navAnim}">${body}</div>${tabs}${renderInCall()}`;
+      navAnim = '';
       document.getElementById('device')?.classList.toggle('darkBar', !!activeCall);
       if (focusSearch) {
         const inp = root.querySelector('#ph-csearch');
@@ -491,8 +493,10 @@
           render(); break;
         }
         case 'detail':
+          navAnim = 'ios5-push';
           detailId = arg; render(); break;
         case 'closeDetail':
+          navAnim = 'ios5-pop';
           detailId = ''; render(); break;
         case 'jumpSec': {
           const el = root.querySelector(`.ph-sec[data-sec="${arg}"]`);

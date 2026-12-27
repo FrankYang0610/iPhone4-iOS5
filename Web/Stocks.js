@@ -131,12 +131,21 @@
 
     let selectedSym = savedSyms[0] || 'AAPL';
     let cardPage = 1; // 0 = Summary, 1 = Chart, 2 = News
+    let cardAnim = '';
     let period = 0;
     let scrubIdx = -1;
     let backOpen = false;
     let adding = false;
     let addQuery = '';
     let armedSym = '';
+
+    root.innerHTML = `<div class="ios5-flip-stage"><div class="ios5-flip-card">
+      <div class="ios5-flip-face front"></div>
+      <div class="ios5-flip-face back"></div>
+    </div></div>`;
+    const flipCard = root.querySelector('.ios5-flip-card');
+    const frontFace = root.querySelector('.ios5-flip-face.front');
+    const backFace = root.querySelector('.ios5-flip-face.back');
 
     function pillLabel(q) {
       if (metric === 'cap') return q.cap;
@@ -196,7 +205,7 @@
         <div class="sk-panel-wrap">
           <div class="sk-panel" id="sk-panel">
             <div class="sk-panel-head">${esc(q.name)}</div>
-            ${cardBody}
+            <div class="${cardAnim}" style="flex:1;min-height:0;display:flex;flex-direction:column">${cardBody}</div>
           </div>
           <div class="sk-foot">
             <button type="button" class="sk-yahoo" data-sk="yahoo" aria-label="Yahoo Finance">Y!</button>
@@ -243,7 +252,7 @@
                 ${savedSyms.length > 1 ? `<button type="button" class="sk-minus" data-sk="armDel" data-arg="${esc(sym)}" aria-label="Remove ${esc(sym)}"></button>` : ''}
                 <div class="sk-brow-info"><b>${esc(item.sym)}</b><small>${esc(item.name)}</small></div>
                 ${armedSym === sym
-                  ? `<button type="button" class="sk-del" data-sk="delSym" data-arg="${esc(sym)}">Delete</button>`
+                  ? `<button type="button" class="sk-del ios5-del-in" data-sk="delSym" data-arg="${esc(sym)}">Delete</button>`
                   : `<div class="sk-grip" data-sk-grip="${i}"><i></i><i></i><i></i></div>`}
               </div>`;
             }).join('')}
@@ -258,7 +267,10 @@
     }
 
     function render(focusAdd = false) {
-      root.innerHTML = backOpen ? renderBack() : renderFront();
+      if (backOpen) backFace.innerHTML = renderBack();
+      else frontFace.innerHTML = renderFront();
+      cardAnim = '';
+      flipCard.classList.toggle('flipped', backOpen);
       if (focusAdd) {
         const inp = root.querySelector('#sk-add-q');
         if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
@@ -289,10 +301,14 @@
       if (panelSwipe) {
         const dx = e.clientX - panelSwipe.x, dy = e.clientY - panelSwipe.y;
         if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-          cardPage = Math.max(0, Math.min(2, cardPage + (dx < 0 ? 1 : -1)));
-          scrubIdx = -1;
+          const next = Math.max(0, Math.min(2, cardPage + (dx < 0 ? 1 : -1)));
+          if (next !== cardPage) {
+            cardAnim = next > cardPage ? 'ios5-step-next' : 'ios5-step-prev';
+            cardPage = next;
+            scrubIdx = -1;
+            render();
+          }
           panelSwipe = null;
-          render();
         }
       }
     });
@@ -321,8 +337,17 @@
         case 'setMetric':
           metric = arg; persist(); render(); break;
         case 'period': period = Number(arg); scrubIdx = -1; render(); break;
-        case 'page': cardPage = Number(arg); scrubIdx = -1; render(); break;
-        case 'flip': backOpen = !backOpen; adding = false; armedSym = ''; render(); break;
+        case 'page': {
+          const next = Number(arg);
+          if (next !== cardPage) cardAnim = next > cardPage ? 'ios5-step-next' : 'ios5-step-prev';
+          cardPage = next; scrubIdx = -1; render(); break;
+        }
+        case 'flip':
+          backOpen = !backOpen; adding = false; armedSym = '';
+          if (backOpen) backFace.innerHTML = renderBack();
+          else frontFace.innerHTML = renderFront();
+          flipCard.classList.toggle('flipped', backOpen);
+          break;
         case 'openAdd': adding = true; addQuery = ''; armedSym = ''; render(true); break;
         case 'cancelAdd': adding = false; render(); break;
         case 'pickSym':

@@ -70,10 +70,16 @@
       });
     }
 
+    function blinkLcd() {
+      out.classList.remove('ios5-lcd-blink');
+      void out.offsetWidth;
+      out.classList.add('ios5-lcd-blink');
+    }
     function press(k) {
       menuOpen = false;
       menu.hidden = true;
       if (k === 'C') {
+        blinkLcd();
         if (value !== '0' || !fresh) {
           value = '0';
           fresh = true;
@@ -109,11 +115,13 @@
         value = formatResult(memory);
         fresh = false;
       } else if (k in ops) {
+        blinkLcd();
         if (op && !fresh) value = formatResult(ops[op](total, Number(value)));
         total = Number(value);
         op = k;
         fresh = true;
       } else if (k === '=' && (op || lastOp)) {
+        blinkLcd();
         if (op) { operand = Number(value); lastOp = op; op = ''; }
         else total = Number(value);
         value = formatResult(ops[lastOp](total, operand));

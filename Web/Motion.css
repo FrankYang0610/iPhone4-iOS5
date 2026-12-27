@@ -1,0 +1,112 @@
+/* Shared iOS 5.1 Core Animation / UIKit transitions and tactile micro-interactions */
+:root {
+  --ios5-ease: cubic-bezier(.22, .84, .32, 1);
+  --ios5-spring: cubic-bezier(.2, 1.18, .34, 1);
+  --ios5-flip: cubic-bezier(.42, .08, .22, 1);
+}
+
+/* UIKit UINavigationController horizontal push / pop */
+.ios5-push { animation: ios5Push .26s var(--ios5-ease) both }
+.ios5-pop { animation: ios5Pop .24s var(--ios5-ease) both }
+@keyframes ios5Push {
+  from { transform: translateX(48%); opacity: .35 }
+  to { transform: translateX(0); opacity: 1 }
+}
+@keyframes ios5Pop {
+  from { transform: translateX(-34%); opacity: .45 }
+  to { transform: translateX(0); opacity: 1 }
+}
+
+/* Horizontal pager slide (Reminders lists, Calendar months/days, Stocks cards, Notes prev/next) */
+.ios5-step-next { animation: ios5StepNext .24s var(--ios5-ease) both }
+.ios5-step-prev { animation: ios5StepPrev .24s var(--ios5-ease) both }
+@keyframes ios5StepNext {
+  from { transform: translateX(34px); opacity: .4 }
+  to { transform: translateX(0); opacity: 1 }
+}
+@keyframes ios5StepPrev {
+  from { transform: translateX(-34px); opacity: .4 }
+  to { transform: translateX(0); opacity: 1 }
+}
+
+/* Modal sheet & Action Sheet presentation */
+.ios5-modal-up { animation: ios5ModalUp .26s var(--ios5-ease) both }
+@keyframes ios5ModalUp {
+  from { transform: translateY(100%) }
+  to { transform: translateY(0) }
+}
+.ios5-backdrop-in { animation: ios5FadeIn .18s ease-out both }
+@keyframes ios5FadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+/* Authentic iOS 5 3D horizontal card flip (Stocks & Compass info flip) */
+.ios5-flip-stage {
+  position: absolute; inset: 0; perspective: 920px; background: #000;
+}
+.ios5-flip-card {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .58s var(--ios5-flip);
+}
+.ios5-flip-card.flipped { transform: rotateY(180deg) }
+.ios5-flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column;
+}
+.ios5-flip-face.front { transform: rotateY(0deg) translateZ(1px) }
+.ios5-flip-face.back { transform: rotateY(180deg) translateZ(1px) }
+.ios5-flip-card.flipped .ios5-flip-face.front { visibility: hidden; transition: visibility 0s .29s }
+.ios5-flip-card:not(.flipped) .ios5-flip-face.back { visibility: hidden; transition: visibility 0s .29s }
+
+/* Messages glossy speech bubble spring pop-in */
+.ios5-bubble-in { animation: ios5BubbleIn .26s var(--ios5-spring) both }
+@keyframes ios5BubbleIn {
+  from { transform: translateY(14px) scale(.86); opacity: 0 }
+  to { transform: translateY(0) scale(1); opacity: 1 }
+}
+
+/* Delete button horizontal slide reveal (swipe-to-delete / edit minus) */
+.ios5-del-in { animation: ios5DelIn .18s var(--ios5-ease) both; transform-origin: right center }
+@keyframes ios5DelIn {
+  from { transform: translateX(22px) scaleX(.75); opacity: 0 }
+  to { transform: translateX(0) scaleX(1); opacity: 1 }
+}
+
+/* Calculator LCD subtle blink when operator / equals commits */
+.ios5-lcd-blink { animation: ios5LcdBlink .11s ease-out }
+@keyframes ios5LcdBlink {
+  0% { opacity: .28 }
+  100% { opacity: 1 }
+}
+
+/* Mail refresh icon smooth spin */
+.ios5-spin svg { animation: ios5Spin .65s linear infinite }
+@keyframes ios5Spin { to { transform: rotate(360deg) } }
+
+/* SpringBoard unlock outer-to-inner icon fly-in (classic iOS 5) */
+#wallpaper.unlocking .appIcon {
+  animation: ios5IconFly .42s var(--ios5-ease) both;
+}
+@keyframes ios5IconFly {
+  from { transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(1.38); opacity: 0 }
+  to { transform: translate(0, 0) scale(1); opacity: 1 }
+}
+
+/* Notification Center gravity bounce when snapped open */
+#shade.bouncing { animation: ios5ShadeBounce .34s ease-out }
+@keyframes ios5ShadeBounce {
+  0% { transform: translateY(0) }
+  38% { transform: translateY(-16px) }
+  68% { transform: translateY(0) }
+  84% { transform: translateY(-5px) }
+  100% { transform: translateY(0) }
+}
+
+/* Lock Screen quick-camera tap nudge (iOS 5.1 bounce hint) */
+#lock.cam-nudge { animation: ios5CamNudge .38s ease-out }
+@keyframes ios5CamNudge {
+  0% { transform: translateY(0) }
+  35% { transform: translateY(-28px) }
+  68% { transform: translateY(0) }
+  84% { transform: translateY(-9px) }
+  100% { transform: translateY(0) }
+}

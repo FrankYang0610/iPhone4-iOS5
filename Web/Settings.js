@@ -81,6 +81,7 @@
     container.replaceChildren(root);
 
     let stack = ['root']; // navigation stack of page ids
+    let navAnim = '';
     let previewWall = -1;
     let wallSheet = false;
 
@@ -280,13 +281,13 @@
     function render() {
       const page = stack[stack.length - 1];
       const prev = stack.length > 1 ? stack[stack.length - 2] : '';
-      const fullPreview = previewWall >= 0 ? `<div class="st-wall-full" style="background-image:${window.Wallpapers.get(previewWall)}">
+      const fullPreview = previewWall >= 0 ? `<div class="st-wall-full ios5-modal-up" style="background-image:${window.Wallpapers.get(previewWall)}">
           <div class="st-wall-bar">${esc(window.Wallpapers.names[previewWall])}</div>
           <div class="st-wall-foot">
             <button type="button" data-action="closePreview">Cancel</button>
             <button type="button" class="set" data-action="askSetWall">Set</button>
           </div>
-          ${wallSheet ? `<div class="st-sheet-bg" data-action="closeWallSheet"><div class="st-sheet">
+          ${wallSheet ? `<div class="st-sheet-bg ios5-backdrop-in" data-action="closeWallSheet"><div class="st-sheet ios5-modal-up">
             <button type="button" data-action="setWall:lock">Set Lock Screen</button>
             <button type="button" data-action="setWall:home">Set Home Screen</button>
             <button type="button" data-action="setWall:both">Set Both</button>
@@ -298,7 +299,8 @@
           <strong>${esc(TITLES[page] || 'Settings')}</strong>
           <div></div>
         </div>
-        <div class="st-scroll">${pageBody(page)}</div>${fullPreview}`;
+        <div class="st-scroll ${navAnim}">${pageBody(page)}</div>${fullPreview}`;
+      navAnim = '';
     }
 
     root.addEventListener('input', e => {
@@ -313,9 +315,10 @@
 
       if (act === 'back') {
         stopSample();
-        if (stack.length > 1) stack.pop();
+        if (stack.length > 1) { stack.pop(); navAnim = 'ios5-pop'; }
       } else if (act.startsWith('push:')) {
         stack.push(act.slice(5));
+        navAnim = 'ios5-push';
       } else if (act.startsWith('toggle:')) {
         const field = act.slice(7);
         const update = { [field]: !s[field] };

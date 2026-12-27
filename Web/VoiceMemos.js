@@ -101,7 +101,9 @@
     container.replaceChildren(root);
 
     let view = 'studio'; // 'studio' | 'list' | 'info' | 'trim'
+    let viewAnim = '';
     let recStart = 0, recElapsed = 0, recPaused = false;
+    let vuAngle = -42;
     let selectedId = memos[0]?.id || '';
     let playing = false, playPos = 0, speaker = true;
     let trimTarget = 100;
@@ -142,7 +144,7 @@
     function renderList() {
       const sel = memos.find(m => m.id === selectedId) || memos[0] || null;
       if (sel) selectedId = sel.id;
-      return `<div class="vm-light">
+      return `<div class="vm-light ${viewAnim}">
         <div class="vm-nav">
           <div><button type="button" class="vm-nbtn ${speaker ? 'blue' : ''}" data-vm="toggleSpeaker">Speaker</button></div>
           <strong>Voice Memos</strong>
@@ -176,7 +178,7 @@
       const m = memos.find(x => x.id === selectedId);
       if (!m) { view = 'list'; return renderList(); }
       const full = new Date(m.date).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-      return `<div class="vm-light">
+      return `<div class="vm-light ${viewAnim}">
         <div class="vm-nav">
           <div><button type="button" class="vm-nbtn back" data-vm="openList">Voice Memos</button></div>
           <strong>Info</strong><div></div>
@@ -202,7 +204,7 @@
       const m = memos.find(x => x.id === selectedId);
       if (!m) { view = 'list'; return renderList(); }
       const nextMs = Math.max(1000, Math.round(m.ms * trimTarget / 100));
-      return `<div class="vm-light">
+      return `<div class="vm-light ${viewAnim}">
         <div class="vm-nav">
           <div><button type="button" class="vm-nbtn" data-vm="openInfo" data-arg="${esc(m.id)}">Cancel</button></div>
           <strong>Trim Memo</strong><div></div>
@@ -222,6 +224,7 @@
         : view === 'list' ? renderList()
         : view === 'info' ? renderInfo()
         : renderTrim();
+      viewAnim = '';
       document.getElementById('device')?.classList.toggle('darkBar', view === 'studio');
     }
 
@@ -236,16 +239,23 @@
     }
 
     const timer = setInterval(() => {
-      if (view === 'studio' && recStart) {
-        const ms = currentRecMs();
-        const t = root.querySelector('#vm-rec-time');
-        if (t) t.textContent = fmtDur(ms);
-        const level = Math.abs(Math.sin(ms / 130) * 0.65 + Math.sin(ms / 47) * 0.35);
-        const deg = -42 + level * 82;
+      if (view === 'studio') {
         const needle = root.querySelector('#vm-needle');
-        if (needle) needle.style.transform = `rotate(${deg.toFixed(1)}deg)`;
         const glow = root.querySelector('#vm-glow');
-        if (glow) glow.style.opacity = (level * 0.85).toFixed(2);
+        if (recStart) {
+          const ms = currentRecMs();
+          const t = root.querySelector('#vm-rec-time');
+          if (t) t.textContent = fmtDur(ms);
+          const level = Math.abs(Math.sin(ms / 130) * 0.65 + Math.sin(ms / 47) * 0.35);
+          const target = -42 + level * 82;
+          vuAngle += (target - vuAngle) * (target > vuAngle ? 0.42 : 0.18);
+          if (needle) needle.style.transform = `rotate(${vuAngle.toFixed(1)}deg)`;
+          if (glow) glow.style.opacity = (level * 0.85).toFixed(2);
+        } else if (vuAngle > -41.6) {
+          vuAngle += (-42 - vuAngle) * 0.22;
+          if (needle) needle.style.transform = `rotate(${vuAngle.toFixed(1)}deg)`;
+          if (glow) glow.style.opacity = '0';
+        }
       } else if (view === 'list' && playing) {
         const sel = memos.find(m => m.id === selectedId);
         if (!sel) { playing = false; return; }
@@ -296,6 +306,7 @@
           finishRecording(); render(); break;
         case 'openList':
           if (recStart || recPaused) finishRecording();
+          viewAnim = view === 'studio' ? 'ios5-modal-up' : 'ios5-pop';
           playing = false; playPos = 0; view = 'list'; render(); break;
         case 'toStudio':
           playing = false; playPos = 0; view = 'studio'; render(); break;
@@ -308,6 +319,7 @@
           else { selectedId = arg; playPos = 0; playing = true; }
           render(); break;
         case 'openInfo':
+          viewAnim = view === 'trim' ? 'ios5-pop' : 'ios5-push';
           selectedId = arg; playing = false; view = 'info'; render(); break;
         case 'setLabel': {
           const m = memos.find(x => x.id === selectedId);
@@ -315,6 +327,7 @@
           render(); break;
         }
         case 'openTrim':
+          viewAnim = 'ios5-push';
           trimTarget = 75; view = 'trim'; render(); break;
         case 'applyTrim': {
           const m = memos.find(x => x.id === selectedId);

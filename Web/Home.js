@@ -156,15 +156,27 @@
         if (active === 'maps') document.dispatchEvent(new Event('mapsuspend'));
         if (active === 'weather') ClassicWeather.suspend();
     }
+    function closeFolder() {
+        if (folder.hidden) return;
+        folder.dataset.closing = '1';
+        const panel = $('#folder>div');
+        const anim = animate(panel, [{transform:'scaleY(1)',opacity:1,transformOrigin:'top'},{transform:'scaleY(0)',opacity:0,transformOrigin:'top'}], 190);
+        anim.finished.then(() => { delete folder.dataset.closing; folder.hidden = true; }, () => { delete folder.dataset.closing; folder.hidden = true; });
+    }
     function openShade(open) {
+        const wasOpen = shadeOpen;
         if (open) suspendLocation();
         if (open) document.activeElement.blur();
         if (open && !shadeOpen) ClassicWeather.refreshWidget();
         shadeOpen = open;
         suspendBrowser(false);
         device.classList.toggle('notifications',open);
+        shade.classList.remove('bouncing');
         shade.style.transition = '';
         shade.style.transform = open ? 'translateY(0)' : '';
+        if (open && !wasOpen) {
+            setTimeout(() => { if (shadeOpen) shade.classList.add('bouncing'); }, 230);
+        }
         device.classList.toggle('darkBar',open || ['camera','photos','videos','music','weather','stocks','reminders','calculator','compass','voicememos'].includes(active));
     }
     function toggleSwitcher(show) {
@@ -227,12 +239,17 @@
         }, () => {}); // A rapid relaunch cancels the close.
     }
     function home() {
-        if (!sleep.hidden) { sleep.hidden = true; return; }
+        if (!sleep.hidden) {
+            sleep.hidden = true;
+            animate(sleep, [{opacity:1},{opacity:0}], 180);
+            return;
+        }
         if (!lock.hidden) return;
         if (shadeOpen) return openShade(false);
         if (device.classList.contains('lifted')) return toggleSwitcher(false);
         if (wallpaper.classList.contains('jiggle')) return editing(false);
-        if (!folder.hidden) { folder.hidden = true; return; }
+        if (!folder.hidden && !folder.dataset.closing) { closeFolder(); return; }
+        if (folder.dataset.closing) { $('#folder>div').getAnimations().forEach(a => a.cancel()); delete folder.dataset.closing; folder.hidden = true; }
         if (active) return leaveApp();
         go(page === 1 ? 0 : 1);
     }
@@ -251,13 +268,26 @@
     }
     function unlock(camera = false) {
         slider.style.transform = '';
+        lock.style.transform = '';
+        lock.classList.remove('dragging');
         $('#track span').style.opacity = '';
         lock.hidden = true;
         suspendBrowser(false);
         device.classList.remove('locked');
         tick();
         if (camera) launch('camera');
-        else if (!active) animate(wallpaper,[{transform:'scale(1.33)',opacity:.2},{transform:'scale(1)',opacity:1}],360);
+        else if (!active) {
+            all('#first .appIcon, #second .appIcon').forEach((el, i) => {
+                const col = i % 4, row = Math.floor((i % 16) / 4);
+                const dx = (col - 1.5) * 44, dy = (row - 1.5) * 46;
+                el.style.setProperty('--fx', dx + 'px');
+                el.style.setProperty('--fy', dy + 'px');
+            });
+            wallpaper.classList.remove('unlocking');
+            wallpaper.getBoundingClientRect();
+            wallpaper.classList.add('unlocking');
+            setTimeout(() => wallpaper.classList.remove('unlocking'), 460);
+        }
     }
     function volume(event) {
         if (event === 'mute') configure({muted:!settings.muted});
@@ -295,7 +325,7 @@
         const sender = e.target.closest('[data-id]');
         if (sender && !active && !wallpaper.classList.contains('jiggle')) launch(sender.dataset.id,sender);
         else if (sender?.closest('#switcher')) launch(sender.dataset.id,sender);
-        else if (e.target === folder) folder.hidden = true;
+        else if (e.target === folder) closeFolder();
         else if (device.classList.contains('lifted')) toggleSwitcher(false);
     });
 
@@ -329,6 +359,7 @@
         let type = '';
         if (shadeOpen && e.target.closest('#forecast')) return;
         if (e.target.closest('#slider')) type = 'unlock';
+        else if (!lock.hidden && e.target.closest('#quickCamera')) type = 'camCurtain';
         else if (!lock.hidden) return;
         else if (shadeOpen || e.target.closest('#status')) type = 'shade';
         else if (!active && folder.hidden && !e.target.closest('input')) type = 'page';
@@ -359,6 +390,9 @@
             suspendBrowser(true);
             shade.style.transition = 'none';
             shade.style.transform = 'translateY(' + Math.min(0,(shadeOpen ? 0 : -460)+dy) + 'px)';
+        } else if (gesture.type === 'camCurtain') {
+            lock.classList.add('dragging');
+            lock.style.transform = 'translateY(' + Math.min(0, dy) + 'px)';
         } else {
             slider.style.transform = 'translateX(' + Math.max(0,Math.min(175,dx)) + 'px)';
             $('#track span').style.opacity = Math.max(0,1-dx/54);
@@ -376,6 +410,10 @@
             go(page+(!cancelled && Math.abs(dx)>(quick?20:66) ? -Math.sign(dx) : 0));
         } else if (gesture.type === 'shade') {
             openShade(cancelled ? shadeOpen : shadeOpen ? dy > -40 : dy > (quick?28:100));
+        } else if (gesture.type === 'camCurtain') {
+            lock.classList.remove('dragging');
+            if (!cancelled && dy < -95) unlock(true);
+            else lock.style.transform = '';
         } else if (gesture.type === 'unlock') {
             if (!cancelled && dx>145) unlock();
             slider.style.transform = '';
