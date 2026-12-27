@@ -1,0 +1,63 @@
+.library { width:100%; height:100%; background:repeating-linear-gradient(90deg,#c7cbd5 0 1px,#cdd2dd 1px 7px); color:#000; font:17px Helvetica }
+.lb-bar { height:44px; position:relative; line-height:43px; background:linear-gradient(#b2c0d3,#8197b3 49%,#718aa9 51%,#6e85a2); text-shadow:0 -1px 1px #29466b; font-size:20px; font-weight:bold; color:white; box-shadow:inset 0 1px #fff9,inset 0 -1px #304962,0 1px 3px #0005; text-align:center }
+.lb-back { position:absolute; height:30px; left:5px; top:7px; padding:0 8px 0 13px; background:linear-gradient(#93aaca,#5c789e 49%,#45658d 51%,#4a6c98); border-radius:5px; font-size:12px; line-height:28px; text-shadow:inherit; border:1px solid #3c577c; clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%) }
+.lb-content { height:416px; overflow:auto; padding:17px 9px }
+.lb-group { margin-bottom:30px; overflow:hidden; background:white; box-shadow:0 1px #fff8,inset 0 1px 2px #0002; border:1px solid #9598a1; border-radius:10px }
+.lb-row { height:44px; width:100%; display:flex; align-items:center; padding:0 10px; font-weight:bold; border-bottom:1px solid #bcbec4 }
+.lb-row:last-child { border:none }
+.lb-row span { margin-left:auto; color:#415577; font-weight:normal }
+.lb-row i { font: bold 27px/25px Helvetica; color:#7d8796; margin-left:9px }
+button.lb-row:active,.lb-catalog button:active { color:#fff; background:linear-gradient(#4995fa,#005ada) }
+.lb-toggle { display:flex; position:relative; width:79px; height:28px; overflow:hidden; border-radius:15px; background:linear-gradient(#ccc,white); box-shadow:inset 0 1px 3px #0009,0 1px white; text-shadow:0 1px white; font-size:15px; line-height:28px; color:#7d7e80 }
+.lb-toggle em { font-style:normal; width:52px; margin-left:26px }
+.lb-toggle:after { content:""; position:absolute; width:26px; height:26px; left:0; background:linear-gradient(#ccc,#fff); box-shadow:0 1px 3px #0005; border:1px solid #929292; border-radius:50% }
+.lb-toggle.enabled { background:linear-gradient(#0a51bf,#3092fb); text-shadow:0 -1px #486181; color:white }
+.lb-toggle.enabled:after { left:auto; right:0 }
+.lb-toggle.enabled em { margin-left:0 }
+.lb-toggle:not(.enabled) em:first-child,.lb-toggle.enabled em:last-child { display:none }
+.lb-logo { width:29px; height:29px; display:grid; place-items:center; font:20px Helvetica; margin-right:9px; border-radius:6px; color:white; box-shadow:0 1px 1px #0004,inset 0 1px #fff9; text-shadow:0 -1px #5559 }
+.lb-logo.orange { background:linear-gradient(#ffd991,#ff9d0a 49%,#f18800 50%,#ffc033) }
+.lb-logo.blue { background:linear-gradient(#8dbdf6,#206ddd 49%,#125bba 50%,#48acee) }
+.lb-logo svg { width:20px }
+.lb-logo.red { background:linear-gradient(#f89496,#cf0810 49%,#990008 50%,#ff6f63) }
+.lb-logo.gray { background:linear-gradient(#adadad,#666 49%,#333 50%,#aaa) }
+.lb-logo.wall { background:var(--wallpaper) center/110px 165px }
+.lb-logo.general { background:url(Icons/settings.svg) center/cover }
+.lb-content p,.lb-content h4 { color:#444f65; text-shadow:0 1px white; text-align:center; font-size:14px }
+.lb-content h4 { text-align:left; margin:0 0 6px 9px; font-size:16px }
+.lb-row input { flex:1; margin:0 12px }
+.lb-row strong { font-size:27px }
+.lb-walls { display:flex; gap:6px }
+.lb-walls button { height:143px; flex:1; background-size:cover; border:2px solid white; box-shadow:0 1px 2px #0006 }
+.lb-walls .selected { border:3px solid #007bef }
+.lb-danger { color:#a50000; justify-content:center }
+.lb-books { height:416px; background:repeating-linear-gradient(#48220988,#0000 30px,#fff1 124px,#ffe4ba 125px,#ac6d39 127px,#5c2e14 137px,#412209 138px),repeating-linear-gradient(91deg,#b87639,#cc9259 2px,#ad6830 3px,#d49257 6px); display:flex; gap:15px; padding:18px 19px; align-items:flex-start; box-shadow:inset 0 2px 10px #432103 }
+.lb-books button { width:84px; height:107px; background:linear-gradient(#feeccd 32%,#5c8588 33%,#2c4040 99%); box-shadow:1px 2px 4px #381a04; border-left:3px solid #0003; display:flex; flex-direction:column; justify-content:space-between; padding:7px 3px; color:#292621 }
+.lb-books button:nth-child(2) { background:radial-gradient(circle at 23% 50%,#fff 7%,transparent 8%),linear-gradient(#153b71,#04091f); color:white }
+.lb-books button:last-child { background:linear-gradient(150deg,#b02718,#d77140 50%,#351914); color:white }
+.lb-books b { font: bold 15px Georgia; margin:auto auto 0; margin-top:0 }
+.lb-books span { font:12px Georgia; color:white }
+.library article { height:416px; padding:17px; background:#fff9e9; font:17px/1.45 Georgia; overflow:auto }
+.library article h2 { margin:0 }
+.lb-appstore { background:white }
+.lb-appstore nav { display:flex; justify-content:center; padding:6px; background:#d2d8de; border-bottom:1px solid #afb4b9 }
+.lb-appstore nav button { height:28px; width:94px; background:linear-gradient(#fff,#ced2d5); border:1px solid #87919c; font:bold 13px Helvetica; color:#46586b; text-shadow:0 1px white }
+.lb-appstore nav button:first-child { border-radius:6px 0 0 6px }
+.lb-appstore nav button:last-child { border-radius:0 6px 6px 0 }
+.lb-appstore nav .chosen { background:linear-gradient(#8196af,#4d6b91); color:white; text-shadow:0 -1px #364960 }
+.lb-catalog { height:375px; overflow:auto }
+.lb-catalog button { width:100%; display:flex; align-items:center; padding:7px 10px; border-bottom:1px solid #ccc; gap:12px; font-weight:bold; text-align:left }
+.lb-catalog .art { zoom:.9; text-align:center }
+.lb-catalog small { display:block; font:13px Helvetica; color:#777 }
+.lb-catalog strong,.lb-offline button { padding:6px 10px; color:white; border-radius:6px; font:bold 12px Helvetica; border:1px solid #35567c; background:linear-gradient(#99afd0,#436897 50%,#2e5287 51%,#5174a5); margin-left:auto; text-shadow:0 -1px #263c5c }
+.lb-offline { text-align:center; padding-top:95px; color:#3f4c66; font-size:17px; text-shadow:0 1px white }
+.lb-offline .art { margin:0 auto 19px }
+.lb-offline p { font-size:15px }
+.lb-leather { height:52px; color:#f6e8c9; text-shadow:0 -2px 2px #321606; text-align:center; background:linear-gradient(#7c4320,#432009); outline:1px dashed #d0a679; outline-offset:-5px; font:bold 24px/52px Georgia }
+.lb-felt { height:408px; padding:24px 14px; background:repeating-linear-gradient(15deg,#0001,transparent 2px),radial-gradient(#4b905c,#154526); box-shadow:inset 0 4px 12px #0009; color:white; text-shadow:0 1px 2px #000 }
+.lb-profile,.lb-score { padding:13px; box-shadow:inset 0 1px 4px #0008,0 1px #fff4; background:#0002; border-radius:8px; overflow:auto }
+.lb-profile img { width:74px; border-radius:15px; margin-right:16px; float:left }
+.lb-profile b { line-height:42px }
+.lb-felt small { font:14px Helvetica; display:block }
+.lb-score { display:flex; justify-content:space-around; text-align:center; margin-top:16px; font:bold 28px Helvetica }
+.lb-felt p { text-align:center; margin-top:85px; font-size:24px; opacity:.6 }

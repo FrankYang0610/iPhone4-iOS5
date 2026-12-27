@@ -1,0 +1,195 @@
+.extras {
+  position:absolute; inset:0; overflow:hidden; background:black; color:white;
+  font:16px/1.2 'Helvetica Neue',Helvetica,sans-serif; text-align:left; text-shadow:none;
+  -webkit-user-select:none; touch-action:none;
+}
+.extras * { box-sizing:border-box }
+.extras button, .extras input { border:none; outline:0; margin:0; padding:0; font:inherit; color:inherit; text-shadow:inherit; background:transparent; -webkit-appearance:none }
+.extras button { cursor:pointer }
+.extras button:active { filter:brightness(.76) }
+.extras button:disabled { opacity:.38; cursor:default }
+.extras svg { display:block; pointer-events:none }
+.extras input { min-width:0; -webkit-user-select:text; user-select:text; cursor:text }
+.extras .ex-info { border-radius:50%; width:21px; height:21px; border:1px solid #888; box-shadow:inset 0 1px #fffa; text-shadow:0 -1px #222; color:#fff; font:italic bold 16px Georgia; background:linear-gradient(#aaa,#6c6c6c 48%,#383838 50%,#494949) }
+
+/* A single sky card and the forecast table */
+.extras.weather { background:linear-gradient(#000 85%,#171717) }
+.extras .ex-weather-card {
+  margin:10px 10px 0; height:401px; border:1px solid #59749b; border-radius:11px;
+  overflow:hidden; background:linear-gradient(#2164ad,#4893cf 23%,#b7e5fc 49%,#155690 50%,#173d6f);
+  box-shadow:inset 0 1px #fff9; text-shadow:0 1px 2px #0008;
+}
+.extras .ex-weather-card.rain { background:linear-gradient(#2a4460,#7294b1 25%,#b3c4d1 49%,#43556a 50%,#1d2d42) }
+.extras .ex-current { display:block; width:100%; height:161px; padding:12px 14px 0; text-align:left }
+.extras .ex-current strong { font-size:24px; font-weight:500; letter-spacing:-.7px }
+.extras .ex-current > b { float:right; margin-top:6px; font-size:15px }
+.extras .ex-current > div { display:flex; align-items:center; justify-content:space-around; height:120px }
+.extras .ex-current span:last-child { font-weight:300; font-size:85px; letter-spacing:-5px; text-shadow:0 2px 4px #0004 }
+.extras .ex-sky { position:relative; display:inline-block; width:51px; height:34px }
+.extras .ex-current .ex-sky { transform:scale(2.55); margin-left:15px }
+.extras .ex-sky i {
+  position:absolute; border-radius:50%; width:25px; height:25px; left:12px; top:4px;
+  background:radial-gradient(circle at 54% 60%,#fff955 6%,#ffdf00 38%,#ffba00 67%,#ffe287 71%);
+  box-shadow:0 0 1px #fff,0 0 5px #ffce4a,0 0 11px #fff7c49c;
+}
+.extras .ex-current .ex-sky i:after { content:''; position:absolute; inset:-12px; background:repeating-conic-gradient(#fff0 0deg 15deg,#fff6 17deg 18deg,#fff0 20deg 21deg); mask:radial-gradient(transparent 39%,black 40%,transparent 69%) }
+.extras .ex-sky.partial i { left:23px; top:1px; width:20px; height:20px }
+.extras .ex-sky b,.extras .ex-sky b:before,.extras .ex-sky b:after {
+  display:block; position:absolute; width:36px; height:13px; border-radius:12px; left:6px; top:16px;
+  background:linear-gradient(#fefeff,#c9d8ea 50%,#8299b2); box-shadow:0 1px 2px #21375299;
+}
+.extras .ex-sky b:before,.extras .ex-sky b:after {
+  content:''; border-radius:50%; width:20px; height:20px; left:5px; top:-9px;
+  background:radial-gradient(circle at 40% 23%,white,#e0e9f2 53%,#c5d5e4 64%,transparent 80%); box-shadow:none;
+}
+.extras .ex-sky b:after { left:18px; top:-5px; width:15px; height:15px }
+.extras .ex-sky.rain b { top:11px; filter:brightness(.86) }
+.extras .ex-sky em { position:absolute; top:26px; left:12px; width:24px; height:7px; transform:skew(-25deg); background:repeating-linear-gradient(90deg,#8cdcff 0 2px,transparent 2px 6px) }
+.extras .ex-today { width:100%; height:33px; padding:0 14px; text-align:left; color:white; background:linear-gradient(transparent,#21548e6e); font-size:16px }
+.extras .ex-today b { margin-right:5px }
+.extras .ex-today span { float:right; font-size:14px; font-weight:bold; margin-top:1px }
+.extras .ex-days { border-top:1px solid #0004; background:linear-gradient(#194b82dd,#0a2e5cbd); height:205px }
+.extras .rain .ex-days { background:#29364a }
+.extras .ex-days > div { display:grid; grid-template-columns:90px 71px 57px 51px; padding:0 14px; height:41px; align-items:center; box-shadow:inset 0 1px #fff3,inset 0 -1px #0004; font-size:18px }
+.extras .ex-days > div:nth-child(odd) { background:#ffffff12 }
+.extras .ex-days > div > b:not(:first-child) { text-align:right; font-size:22px }
+.extras .ex-days > div > b:nth-child(4) { opacity:.58 }
+.extras .ex-weather-foot { display:flex; align-items:center; justify-content:space-between; margin:0 14px; height:46px; color:#aaa; font-weight:bold; font-size:13px }
+.extras .ex-weather-foot > div { position:absolute; left:50%; transform:translateX(-50%) }
+.extras .ex-weather-foot > div button { width:20px; height:38px; color:#676767 }
+.extras .ex-weather-foot > div button.on { color:white }
+.extras .ex-cities { position:absolute; inset:9px 10px 49px; padding:12px; border-radius:11px; background:linear-gradient(#454749,#111); text-align:center; box-shadow:inset 0 1px 2px #fffa; font-weight:bold; font-size:21px }
+.extras .ex-cities strong { display:block; margin:7px 0 24px }
+.extras .ex-cities button,.extras .ex-stock-foot button { margin:0; padding:0 12px; font-size:17px; font-weight:bold; text-shadow:0 -1px #000; background:linear-gradient(#57595e,#353639 49%,#232428 51%,#17181a); box-shadow:inset 0 1px #fff5,0 1px 1px #000; border-radius:7px; height:42px }
+.extras .ex-cities > button { width:100%; text-align:left; margin:3px 0 }
+.extras .ex-cities button span { float:right; color:#c7d9ec }
+.extras .ex-cities > div { display:flex; margin:28px 0; justify-content:space-between }
+.extras .ex-cities small { color:#aaa; font-size:12px }
+
+/* Equities list and graph */
+.extras .ex-stock-row { display:flex; align-items:center; height:40px; border-bottom:1px solid #424242; text-shadow:0 -1px #141414; font-size:21px }
+.extras .ex-stock-row.on { background:linear-gradient(#0086ff,#0553db); border-color:#003d98 }
+.extras .ex-stock-row button:first-child { flex:1; text-align:right; padding:0 12px; height:100% }
+.extras .ex-stock-row b { float:left; font-size:20px }
+.extras .ex-stock-row button:last-child { width:87px; font-size:17px; height:31px; font-weight:bold; border-radius:5px; margin-right:7px; box-shadow:inset 0 1px 1px #fff6,0 1px 2px #0007 }
+.extras .ex-stock-row .gain { background:linear-gradient(#86d466,#53a732 49%,#349116 50%,#368a1e) }
+.extras .ex-stock-row .loss { background:linear-gradient(#ed8880,#d1382a 49%,#bc2115 50%,#cb3521) }
+.extras .ex-stock-panel { height:170px; margin:8px 7px 0; background:linear-gradient(#444,#1f1f1f 40%,#242424); border-radius:10px; border:1px solid #585858; text-align:center; box-shadow:inset 0 1px #ffffff4d; padding:3px }
+.extras .ex-stock-panel strong { display:block; font-size:15px; line-height:26px; text-shadow:0 -1px #000 }
+.extras .ex-stock-panel button { width:39px; height:22px; margin:2px 1px 7px; color:#ccc; font:bold 13px Helvetica }
+.extras .ex-stock-panel button.on { background:linear-gradient(#707070,#454545); color:#fff; box-shadow:inset 0 1px #fffb,0 1px 2px #000; border-radius:5px }
+.extras .ex-stock-panel svg { width:100%; display:block }
+.extras .ex-stock-summary > div { display:flex; justify-content:space-between; color:#ccc; padding:6px 14px; border-top:1px solid #ffffff20; font-size:15px }
+.extras .ex-stock-summary b { color:#fff }
+.extras .ex-stock-foot { margin:7px 9px; color:#aaa; font-size:12px; font-weight:bold; line-height:27px }
+.extras .ex-stock-foot button { float:right; color:white; font-size:12px; height:27px }
+
+/* The classic blue navigation bars and search wells */
+.extras .ex-bar {
+  display:flex; height:44px; padding:0 6px; justify-content:space-between; align-items:center;
+  color:#fff; text-shadow:0 -1px #0006; font-weight:bold;
+  background:linear-gradient(#b5c3d7,#8fa5bf 49%,#7d95b2 50%,#6986a6);
+  box-shadow:inset 0 1px #ffffff80,inset 0 -1px #3c5676;
+}
+.extras .ex-bar button > svg { margin:auto; filter:drop-shadow(0 -1px 1px #24456f) }
+.extras .ex-bar .ex-blue {
+  padding:0 10px; height:30px; font-size:12px; border:1px solid #435d81; border-radius:5px;
+  background:linear-gradient(#92a6bf,#5e7ea4 49%,#486893 50%,#57779f);
+  box-shadow:0 1px #ffffff61,inset 0 1px #364d6b44;
+}
+.extras .ex-search input {
+  height:30px; padding:1px 9px 0; border-radius:16px; background:white; color:#151515;
+  box-shadow:inset 0 1px 3px #0009,0 1px #fffa; font-weight:400; text-shadow:none;
+}
+.extras .ex-search input:placeholder-shown {
+  padding-left:28px;
+  background:radial-gradient(circle at 13px 12.5px,white 4px,#8e9398 4.5px 6px,transparent 6.5px),
+             linear-gradient(45deg,transparent 42%,#8e9398 43% 63%,transparent 64%) left 16px top 15px/7px 7px no-repeat,white;
+}
+
+/* Cartography */
+.extras.maps input { width:240px }
+.extras .ex-map { width:320px; height:372px; position:relative; overflow:hidden; cursor:grab; background:#e8e6db }
+.extras .ex-map:active { cursor:grabbing }
+.extras .ex-map small { position:absolute; left:5px; bottom:4px; color:#6d6d67; text-shadow:0 1px 1px white; font:bold 10px Helvetica }
+.extras .ex-streets { position:absolute; transform-origin:0 0 }
+.extras .ex-pin { position:absolute; filter:drop-shadow(1px 1px 1px #0005) }
+.extras .ex-pin button { position:absolute; bottom:0; left:-10px; width:20px; height:36px; background:linear-gradient(90deg,#585858,#fff 50%,#686868) center/3px 100% no-repeat }
+.extras .ex-pin button:before { content:''; position:absolute; top:-1px; left:0; border-radius:50%; width:19px; height:19px; border:1px solid #880f08; background:radial-gradient(circle at 35% 20%,white,#f85043 17%,#c11211 53%,#790300 80%,#bb4335) }
+.extras .ex-pin span { position:absolute; bottom:46px; width:max-content; transform:translateX(-50%); padding:7px 10px; border:1px solid #171717; border-radius:7px; box-shadow:inset 0 1px #fff5; background:linear-gradient(#696969,#424242 48%,#222 51%,#282828); font-size:14px; font-weight:bold; text-shadow:0 -1px #000 }
+.extras .ex-pin span:after { content:''; position:absolute; top:100%; left:calc(50% - 7px); border:7px solid transparent; border-top-color:#242424 }
+.extras .ex-mapbar { display:grid; grid-template-columns:1fr 52px 52px 1fr; padding:0 12px; box-shadow:inset 0 1px #3b5172,inset 0 2px #fffa }
+.extras .ex-mapbar button:first-child { width:40px }
+.extras .ex-mapbar button:last-child { justify-self:end }
+.extras .ex-mapbar button:nth-child(2),.extras .ex-mapbar button:nth-child(3) { font-size:20px; width:52px }
+.extras .ex-mapbar button:nth-child(2) { border-radius:6px 0 0 6px }
+.extras .ex-mapbar button:nth-child(3) { border-radius:0 6px 6px 0 }
+.extras .ex-places { position:absolute; inset:44px 0 44px; background:#fff; color:#222 }
+.extras .ex-places p { text-align:center; color:#777 }
+.extras .ex-places button { display:block; text-align:left; width:100%; border-bottom:1px solid #ccc; height:44px; padding:0 12px; font-size:17px; font-weight:bold }
+.extras .ex-places button:active { background:#0673ee; color:white }
+
+/* Wood dashboard and a brushed brass compass */
+.extras .ex-compass {
+  height:460px; padding-top:26px; text-align:center;
+  background:radial-gradient(ellipse,#32190022 47%,#0d0402be),
+    repeating-linear-gradient(93deg,#1c060324 0 1px,transparent 2px 4px,#fdb49112 6px,transparent 8px),
+    repeating-linear-gradient(88deg,transparent 0 4px,#0b060022 5px 6px,transparent 9px 14px),
+    linear-gradient(90deg,#a2582b,#642b13,#803d19 23%,#4c1d0a 35%,#894a29 55%,#633011,#8f502b,#683315);
+  text-shadow:0 1px 2px #000;
+}
+.extras .ex-brass {
+  width:303px; height:303px; position:relative; border-radius:50%; margin:auto; padding:14px;
+  background:conic-gradient(#815525,#fbe299,#835b26,#fff3ba,#bc8b3a,#634819,#debd70,#704014,#f5db8b,#9b692d,#ffe6a0,#815525);
+  box-shadow:0 2px 7px 2px #000,0 0 0 2px #33200b,inset 0 1px 1px 1px #fff4c4;
+}
+.extras .ex-brass:before { content:''; position:absolute; inset:4px; border-radius:50%; border:1px solid #6a3a12; box-shadow:0 1px #fffb, inset 0 1px 3px #5a3107 }
+.extras .ex-brass:after { content:''; position:absolute; top:6px; left:142px; border:10px solid transparent; border-top:18px solid #cc2117; filter:drop-shadow(0 1px 1px #000a) }
+.extras .ex-dial { display:grid; place-items:center; border-radius:50%; width:100%; height:100%; cursor:grab; background:radial-gradient(#fff3d4,#efd6a1 54%,#f2e7ba 84%); box-shadow:0 0 0 2px #5e401c, 0 0 0 3px #ffe3a2, inset 0 0 11px 3px #331800bf; outline:0; text-shadow:none }
+.extras .ex-dial:active { cursor:grabbing }
+.extras .ex-dial svg { width:100% }
+.extras .ex-dial:before { content:''; position:absolute; inset:calc(50% - 7px); border:1px solid #442e0e; border-radius:50%; background:radial-gradient(circle at 30% 20%,#fffab5,#ac782c,#4d3108); box-shadow:0 1px 3px #0008 }
+.extras .ex-compass output { display:block; width:150px; margin:24px auto 24px; border-radius:9px; padding:4px; font:bold 27px Georgia; letter-spacing:1px; color:#ffe2a8; background:#190a02a8; box-shadow:0 1px #f6c68988,inset 0 1px 3px 1px #0b0100 }
+.extras .ex-coordinates { color:#f7ecd6; font:bold 14px Helvetica; white-space:pre }
+.extras .ex-compass button { position:absolute; bottom:21px }
+.extras .ex-compass button[data-key="north"] { left:9px; filter:drop-shadow(0 1px 2px #000b) }
+.extras .ex-compass button.ex-info { right:12px }
+
+/* Offline Safari */
+.extras.safari { background:#fff; color:#111 }
+.extras .ex-browser-top { height:60px; position:relative; padding:0 6px; background:linear-gradient(#becddd,#9aacc1 58%,#8197b0); box-shadow:inset 0 1px #ffffffa0,inset 0 -1px #4f6883; color:#33455e }
+.extras .ex-browser-top > div { height:22px; text-align:center; font:bold 14px/22px Helvetica; text-shadow:0 1px #ffffff94 }
+.extras .ex-browser-top input { font-size:15px; vertical-align:top; border-radius:9px; height:31px }
+.extras .ex-browser-top input[type="text"] { width:204px; padding-right:28px }
+.extras .ex-browser-top input[type="search"] { width:96px; border-radius:16px }
+.extras .ex-browser-top input::-webkit-search-cancel-button { display:none }
+.extras .ex-browser-top button { position:absolute; top:22px; left:181px; height:30px; width:29px; font:bold 22px Helvetica; color:#7489a2 }
+.extras .ex-browser-bar { height:44px; padding:0 7px; box-shadow:inset 0 1px #456286,inset 0 2px #ffffff80 }
+.extras .ex-browser-bar button { width:39px; height:40px; display:grid; place-items:center }
+.extras .ex-browser-bar b { display:block; width:19px; height:19px; font:bold 13px/16px Helvetica; border:2px solid white; border-radius:3px; box-shadow:0 -1px 1px #516380; position:relative }
+.extras .ex-browser-bar b:before { content:''; position:absolute; left:-6px; top:-6px; width:15px; height:15px; border-left:2px solid white; border-top:2px solid white; border-radius:3px }
+.extras .ex-page { height:356px; overflow:auto; background:#fff; color:#111; touch-action:pan-y; -webkit-user-select:text }
+.extras .ex-page article { margin:10px 12px 18px; color:#292321; font-family:Georgia,serif }
+.extras .ex-page article header { text-align:center; font:bold 29px Georgia; letter-spacing:-1px; margin-bottom:3px }
+.extras .ex-page article small { display:block; padding:4px 0; border-top:2px solid; border-bottom:1px solid; text-transform:uppercase; text-align:center; letter-spacing:1.5px; font:10px Helvetica }
+.extras .ex-page h2 { font-size:20px; letter-spacing:-.4px; margin:0 0 5px }
+.extras .ex-page p { font-size:14px; line-height:1.28; margin:0 0 7px }
+.extras .ex-scene { height:102px; margin:8px 0 10px; background:radial-gradient(circle at 67% 35%,#fffbe5 7%,transparent 7.4%),linear-gradient(#70a9bd,#dae5c7 62%); position:relative; overflow:hidden }
+.extras .site-1 .ex-scene { filter:hue-rotate(28deg) saturate(.8) }
+.extras .site-2 .ex-scene { background:radial-gradient(circle at 30% 36%,#fff 5%,transparent 5.4%),radial-gradient(circle,#fff 2%,transparent 3%) 0 0/31px 41px,radial-gradient(circle,#fff9 2%,transparent 3%) 0 0/27px 15px,linear-gradient(#09153c,#466184) }
+.extras .ex-scene:before,.extras .ex-scene:after { content:''; position:absolute; inset:0; background:#638a85; clip-path:polygon(0 45%,16% 25%,27% 43%,32% 38%,52% 68%,76% 54%,87% 32%,100% 47%,100% 100%,0 100%) }
+.extras .ex-scene:after { background:#244c4b; clip-path:polygon(0 52%,16% 60%,24% 53%,42% 67%,70% 84%,85% 65%,100% 43%,100% 100%,0 100%) }
+.extras .site-2 .ex-scene:before { background:#273650 }
+.extras .site-2 .ex-scene:after { background:#0c172b }
+.extras .ex-links button { width:100%; min-height:43px; text-align:left; border-bottom:1px solid #d5d5d5; padding:0 12px; font:bold 17px Helvetica }
+.extras .ex-links button:active { background:linear-gradient(#1882fc,#0154da); color:#fff; filter:none }
+.extras .ex-links span { float:right; font:bold 24px/16px Helvetica; color:#8b9096 }
+.extras .ex-page .ex-links button { color:#1b5d98; padding:0 4px; font-size:14px; min-height:31px }
+.extras .ex-page .ex-links button:active { color:white }
+.extras .ex-results { padding:12px }
+.extras .ex-results b { display:block; padding-bottom:14px }
+.extras .ex-sheet { position:absolute; inset:0; background:#fff }
+.extras .ex-sheet .ex-bar b { font-size:20px; margin:auto; padding-left:56px }
+.extras .ex-sheet .ex-links { max-height:416px; overflow:auto }
+.extras .ex-sheet .ex-links div { display:flex }
+.extras .ex-sheet .ex-links div button:last-child { font-size:24px; text-align:center; width:50px; color:#a11 }

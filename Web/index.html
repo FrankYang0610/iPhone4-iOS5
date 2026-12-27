@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=320, initial-scale=1">
+<title>iPhone 4</title>
+<link rel="stylesheet" href="Home.css">
+<link rel="stylesheet" href="Apps.css">
+<link rel="stylesheet" href="Extras.css">
+<link rel="stylesheet" href="Media.css">
+<link rel="stylesheet" href="Library.css">
+<script defer src="Wallpaper.js"></script>
+<script defer src="Apps.js"></script>
+<script defer src="Extras.js"></script>
+<script defer src="Media.js"></script>
+<script defer src="Library.js"></script>
+<script defer src="Home.js"></script>
+</head>
+<body>
+<div id="switcher" class="linen"></div>
+<div id="device">
+    <main id="wallpaper">
+        <div id="pages">
+            <section id="search">
+                <label><span class="lens"></span><input id="query" type="search" aria-label="Search iPhone" placeholder="Search iPhone" autocomplete="off" spellcheck="false"></label>
+                <div id="results"></div>
+            </section>
+            <section class="grid" id="first"></section>
+            <section class="grid" id="second"></section>
+        </div>
+        <nav id="dots" aria-label="Pages">
+            <button aria-label="Spotlight"><span class="lens"></span></button>
+            <button aria-label="Home"></button>
+            <button aria-label="Second page"></button>
+        </nav>
+        <footer id="dock" class="grid"></footer>
+        <aside id="folder" hidden><div class="linen"><strong>Utilities</strong><div class="grid"></div></div></aside>
+    </main>
+    <div id="app" hidden></div>
+    <div id="lock" hidden>
+        <div class="lockTime"><time></time><span></span></div>
+        <div class="unlock"><div id="track"><span>slide to unlock</span>
+            <button id="slider" aria-label="Slide to unlock"><svg viewBox="0 0 30 24"><path d="M1 8H16V1L29 12L16 23V16H1Z"/></svg></button>
+        </div><button id="quickCamera" aria-label="Camera"><svg viewBox="0 0 30 24" fill="#aeb0b4"><path d="M2 6H7L10 2H20L23 6H28V22H2Z"/><circle cx="15" cy="14" r="6.5" fill="#24252a"/><circle cx="15" cy="14" r="4.5"/></svg></button></div>
+    </div>
+    <div id="shade" class="linen">
+        <button id="forecast"><img src="Icons/weather.svg" alt=""><span>Cupertino<small>Sunny</small></span><b>73°</b></button>
+        <button id="ticker">AAPL <em>+1.42</em> &nbsp; GOOG <em>+0.83</em> &nbsp; YHOO <i>−0.13</i></button>
+        <div id="noAlerts">No New Notifications</div>
+        <div class="handle"></div>
+    </div>
+    <header id="status">
+        <svg id="bars" viewBox="0 0 21 12"><path d="M0 12V9H3V12ZM4 12V7H7V12ZM8 12V5H11V12ZM12 12V3H15V12ZM16 12V1H19V12Z"/></svg>
+        <span id="carrier">AT&amp;T</span>
+        <svg id="wifi" viewBox="0 0 20 14"><path d="M0 4Q10-3 20 4L18 6.5Q10 1 2 6.5ZM3.2 8Q10 3 16.8 8L14.7 10.4Q10 7 5.3 10.4ZM6.7 12Q10 9.1 13.3 12L10 15Z"/></svg>
+        <time></time>
+        <svg class="padlock" viewBox="0 0 10 13"><rect width="10" height="8" y="5" rx="1"/><path d="M2 6V4a3 3 0 0 1 6 0v2" stroke="white" stroke-width="1.8" fill="none"/></svg>
+        <span id="percent" hidden>100%</span><div id="battery"></div>
+    </header>
+    <div id="hud" hidden><strong></strong>
+        <svg viewBox="0 0 100 80"><path d="M10 29H25L44 12V68L25 51H10Z" fill="white"/><g stroke="white" stroke-width="6" fill="none" stroke-linecap="round">
+        <path class="waves" d="M56 29Q66 40 56 51M67 20Q86 40 67 60M78 11Q106 40 78 69"/><path class="silent" d="M60 28L84 52M84 28L60 52"/></g></svg>
+        <div id="meter"></div>
+    </div>
+    <div id="sleep" hidden></div>
+</div>
+</body>
+</html>

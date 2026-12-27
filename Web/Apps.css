@@ -1,0 +1,235 @@
+/* The app viewport begins directly under the 20-point status bar. */
+.classic-app {
+  position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column;
+  font:16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif; text-align:left;
+  background:white; color:#090909; text-shadow:none; -webkit-user-select:none;
+}
+.classic-app * { flex-shrink:0; box-sizing:border-box }
+.classic-app :is(button,input,textarea) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; border-radius:0; -webkit-appearance:none }
+.classic-app :is(input,textarea) { min-width:0; user-select:text; -webkit-user-select:text; cursor:text }
+.classic-app textarea { flex:1; padding:10px; resize:none }
+.classic-app button { cursor:pointer }
+.classic-app button:active { filter:brightness(.74) }
+.classic-app svg { display:block; margin:auto; pointer-events:none }
+.classic-app .ca-nav, .classic-app .ca-tools {
+  position:relative; display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 5px;
+  color:#fff; background:linear-gradient(#b5c3d6,#899fb9 49%,#7792b0 50%,#6d88aa);
+  box-shadow:inset 0 1px #ffffff87,inset 0 -1px #334f71; text-shadow:0 -1px 1px #435466;
+}
+.classic-app .ca-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:158px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font-size:20px; text-align:center; letter-spacing:-.5px;
+}
+.classic-app .ca-nav > div { z-index:1 }
+.classic-app .ca-nav button, .classic-app .ca-send button, .classic-app .ca-tools .ca-pill {
+  min-width:32px; max-width:95px; padding:0 8px; height:30px; border:1px solid #375274; border-radius:5px;
+  background:linear-gradient(#9daec4,#617fa4 48%,#4f719b 50%,#597ca6);
+  box-shadow:inset 0 1px 1px #0003,0 1px 1px #ffffff5c; color:white; font-weight:bold; font-size:12px; text-shadow:0 -1px 1px #0007;
+}
+.classic-app .ca-nav .ca-back {
+  margin-left:3px; border-left:0; padding-left:14px; clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
+  box-shadow:inset 0 1px 1px #0005; position:relative;
+}
+.classic-app .ca-back:before {
+  content:''; width:16px; height:20px; position:absolute; left:3px; top:4px;
+  transform:rotate(45deg) skew(10deg,10deg); border-left:1px solid #0006; border-bottom:1px solid #0006;
+}
+.classic-app .ca-nav .ca-blue, .classic-app .ca-send .ca-blue {
+  background:linear-gradient(#6aa6f7,#3a7ee4 49%,#1b65d6 51%,#2a73e3); border-color:#1b4d9e;
+}
+.classic-app .ca-tools { font-size:13px; font-weight:bold; padding:0 12px; box-shadow:inset 0 1px #45617b,inset 0 2px #ffffff70 }
+.classic-app .ca-tools > button { width:40px; height:39px }
+.classic-app .ca-tools svg { filter:drop-shadow(0 -1px 1px #0006) }
+.classic-app .ca-tabs { display:flex; height:49px; background:linear-gradient(#353535,#1b1b1b 49%,#020202 50%,#000); box-shadow:inset 0 1px #000,inset 0 2px #ffffff20 }
+.classic-app .ca-tabs button { flex:1; min-width:0; color:#999; font:bold 10px 'Helvetica Neue'; border-radius:4px; margin:3px 2px 2px 2px }
+.classic-app .ca-tabs .selected { color:#fff; background:#ffffff21 }
+.classic-app .ca-tabs svg { margin:0 auto 1px; color:#999; filter:drop-shadow(0 1px 1px black) }
+.classic-app .ca-tabs .selected svg { color:#59caff; filter:drop-shadow(0 1px 0 #146eec) drop-shadow(0 -1px 0 #b9fbff) }
+.classic-app .ca-scroll { min-height:0; flex:1; overflow:auto; scrollbar-width:none }
+.classic-app .ca-row {
+  position:relative; display:block; width:100%; min-height:44px; padding:10px 13px;
+  text-align:left; font-weight:bold; font-size:18px; background:white; border-bottom:1px solid #d3d3d3;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.classic-app .ca-row:active { color:white; background:linear-gradient(#188af7,#0156e8); filter:none }
+.classic-app .ca-row small { float:right; margin:4px 0 0 4px; font-weight:400; color:#335a92; font-size:14px }
+.classic-app .ca-row em { font:bold 13px Helvetica; display:inline-block; width:70px; text-align:right; margin-right:14px; color:#536e91 }
+.classic-app .ca-row.ca-more { padding-right:30px }
+.classic-app .ca-more:after { content:''; position:absolute; top:50%; right:13px; width:8px; height:8px; border:solid #919191; border-width:3px 3px 0 0; transform:translateY(-50%) rotate(45deg) }
+.classic-app .ca-stripes { flex:1; padding:15px 10px; overflow:auto; background:repeating-linear-gradient(90deg,#c5ccd4 0 1px,#cbd2da 1px 4px) }
+.classic-app .ca-stripes h2 { margin:12px; overflow-wrap:anywhere; text-shadow:0 1px #fffb }
+.classic-app .ca-group { border:1px solid #a9acb0; background:#fff; border-radius:10px; box-shadow:0 1px #fff; overflow:hidden; margin:8px 0 18px }
+.classic-app .ca-group input { width:100%; height:44px; border-bottom:1px solid #ccc; padding:0 12px; font-size:17px; color:#293f60 }
+.classic-app .ca-group > :last-child { border-bottom:none }
+.classic-app .ca-empty { display:grid; height:100%; flex:1; place-items:center; font-weight:bold; color:#959595; font-size:20px; text-shadow:0 1px white }
+.classic-app .ca-wide { display:flex; align-items:center; justify-content:center; width:100%; border:1px solid #0009; height:45px; border-radius:9px; font-size:20px; font-weight:bold; color:#fff; text-shadow:0 -1px #0007; box-shadow:inset 0 1px 2px #fff6,0 1px #fff8 }
+.classic-app .ca-red { background:linear-gradient(#f08484,#cc3838 49%,#bf1212 50%,#c92626) }
+.classic-app .ca-search { padding:7px; background:linear-gradient(#e9ecf0,#bdc6d2); border-bottom:1px solid #8997a5 }
+.classic-app .ca-search input, .classic-app .ca-send input {
+  width:100%; height:29px; border-radius:16px; background:white; box-shadow:inset 0 1px 3px #0008,0 1px #fffb; padding:0 12px;
+}
+.classic-app .ca-digits {
+  height:87px; color:white; font-size:32px; font-weight:bold; text-align:center; line-height:87px;
+  letter-spacing:-.5px; text-shadow:0 -2px #0006; background:linear-gradient(#24385a,#52688d 68%,#6b83a4);
+  box-shadow:inset 0 2px 6px #0009; overflow:hidden;
+}
+.classic-app .ca-keys { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,64px) }
+.classic-app .ca-keys button {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  color:#0a1833; text-shadow:0 1px white; background:linear-gradient(#fcfcfc,#dadada);
+  box-shadow:inset 0 -1px #72767a,inset -1px 0 #777,inset 1px 1px white;
+}
+.classic-app .ca-keys b { font:bold 35px/35px Helvetica }
+.classic-app .ca-keys small { font:bold 13px/15px Helvetica; letter-spacing:1px; color:#6a7181 }
+.classic-app .ca-keys small:empty { display:none }
+.classic-app .ca-callbar { display:flex; align-items:center; background:linear-gradient(#525a69,#161e2c); padding:6px 7px; height:68px; gap:6px }
+.classic-app .ca-callbar button {
+  display:flex; align-items:center; justify-content:center; background:linear-gradient(#8793a4,#535f70 49%,#404e62 50%,#4a5768); border:1px solid #161e2b;
+  box-shadow:inset 0 1px 2px #fff6,0 1px #fff6; border-radius:8px; color:white; height:53px; width:62px; font-size:24px; font-weight:bold; text-shadow:0 -1px #0006;
+}
+.classic-app .ca-callbar .green, .classic-app .ca-green { flex:1; background:linear-gradient(#93d36d,#54b638 48%,#25a002 50%,#3bb51c) }
+.classic-app .ca-callbar .green svg, .classic-app .ca-calling svg { margin:0 8px 0 0 }
+.classic-app .ca-calling { flex:1; background:radial-gradient(ellipse at top,#4d617c,#101c31 73%,#0c0f18); color:white; text-align:center; padding:12px; text-shadow:0 -1px black }
+.classic-app .ca-calling h2 { margin:8px 0; font-size:30px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.classic-app .ca-calling div + div { display:grid; grid-template-columns:repeat(3,1fr); margin:48px 10px 80px; border:1px solid #0009; border-radius:13px; overflow:hidden }
+.classic-app .ca-calling div button { height:85px; font-size:14px; font-weight:bold; background:linear-gradient(#ffffff36,#ffffff12); border:1px solid #ffffff24 }
+.classic-app .ca-calling .selected { background:#286ad3 }
+.classic-app .ca-calling b { display:block; font-size:34px }
+.classic-app .ca-letter { padding-left:21px; height:74px }
+.classic-app .ca-letter.unread:before, .classic-app .ca-letter.ca-remove:before { position:absolute; left:5px; top:32px; width:11px; height:11px; border-radius:50%; background:linear-gradient(#7dcaff,#0d65e2); content:'' }
+.classic-app .ca-letter.ca-remove:before { content:'−'; text-align:center; font:bold 11px/11px Arial; color:white; background:#d52525 }
+.classic-app .ca-letter p { margin:2px 0; color:#787878; font-size:15px; font-weight:400; line-height:17px; white-space:normal; overflow:hidden; max-height:34px }
+.classic-app .ca-letter b { display:block; overflow:hidden; text-overflow:ellipsis }
+.classic-app .ca-letter div { font-weight:400; font-size:15px; overflow:hidden; text-overflow:ellipsis }
+.classic-app.ca-mail .ca-letter { height:90px }
+.classic-app .ca-mail { padding:12px; overflow-wrap:anywhere }
+.classic-app .ca-mail h3 { margin:12px 0 2px }
+.classic-app .ca-mail small, .classic-app .ca-mail div { color:#888 }
+.classic-app .ca-mail strong { color:#1671c5 }
+.classic-app .ca-mail p { white-space:pre-wrap; border-top:1px solid #ccc; padding-top:12px }
+.classic-app .ca-to { display:flex; align-items:center; gap:8px; background:white; padding:0 12px; color:#777; border-bottom:1px solid #ccc; height:42px }
+.classic-app .ca-to input { color:#000; flex:1 }
+.classic-app .ca-bubbles { padding:12px; background:#dbe2ed }
+.classic-app .ca-bubbles small { display:block; text-align:center; font-size:12px; color:#6c798b; text-shadow:0 1px white; font-weight:bold; margin-bottom:12px }
+.classic-app .ca-bubbles p {
+  width:fit-content; max-width:225px; position:relative; color:black; font-size:16px; margin:9px 0; overflow-wrap:anywhere;
+  padding:6px 12px; border-radius:17px; background:linear-gradient(#f7f7f7,#fff 10%,#efefef 28%,#e6e6e6 49%,#eee);
+  border:1px solid #989ca2; box-shadow:inset 0 1px 1px white,0 1px 2px #0004; text-shadow:0 1px #fffa;
+}
+.classic-app .ca-bubbles p:before { content:''; background:inherit; width:11px; height:10px; position:absolute; left:-5px; bottom:2px; transform:skew(-37deg); border-bottom:1px solid #999; border-radius:0 0 7px 0 }
+.classic-app .ca-bubbles p.mine { margin-left:auto; border-color:#7294b3; background:linear-gradient(#bcdeff,#eff9ff 9%,#9bcaff 35%,#79b5f5 58%,#93cdfc) }
+.classic-app .ca-bubbles p.mine:before { left:auto; right:-5px; transform:scaleX(-1) skew(-37deg) }
+.classic-app .ca-send { padding:5px 7px; display:flex; align-items:center; gap:6px; background:linear-gradient(#e6ebf1,#a9b3c0); border-top:1px solid #8391a2 }
+.classic-app .ca-send input { flex:1 }
+.classic-app .ca-send .ca-blue { border-radius:15px; padding:0 13px; font-size:14px }
+
+/* Notes and Reminders have distinct paper and leather treatments. */
+.classic-app.ca-notes { background:#fdf5ac }
+.classic-app.ca-notes .ca-nav, .classic-app.ca-reminders .ca-nav {
+  background:repeating-linear-gradient(118deg,#0001,#fff1 1px,#0001 2px,transparent 4px),linear-gradient(#92715d,#64422b);
+  box-shadow:inset 0 1px #fff5,inset 0 -1px #32180a,0 2px 5px #0005; text-shadow:0 -1px #281b13;
+}
+.classic-app:is(.ca-notes,.ca-reminders) .ca-nav:after {
+  content:''; position:absolute; bottom:3px; left:0; width:100%; border-top:1px dashed #e7c8a698; filter:drop-shadow(0 -1px #0009)
+}
+.classic-app.ca-notes .ca-nav button {
+  background:linear-gradient(#a17f65,#75503d 48%,#603b2a 50%,#76513c); border-color:#462516;
+}
+.classic-app.ca-notes .ca-paper, .classic-app.ca-notes .ca-note-date {
+  background:linear-gradient(90deg,transparent 21px,#e47c7285 21px 22px,transparent 22px 24px,#e47c7285 24px 25px,transparent 25px),
+    repeating-linear-gradient(transparent 0 24px,#96a4a5 24px 25px),linear-gradient(90deg,#fff6ac,#fff7b0 85%,#ffef95);
+}
+.classic-app.ca-notes .ca-row {
+  font:18px 'Noteworthy','Marker Felt',sans-serif; padding:0 34px; height:50px; color:#352512; background:#fff3ac; border-color:#b4ac83;
+}
+.classic-app.ca-notes .ca-row:active { background:#eed889 }
+.classic-app.ca-notes .ca-row small { color:#887559 }
+.classic-app.ca-notes .ca-note-date { color:#856d50; text-align:right; padding:6px 10px; height:25px; font-size:12px; font-weight:500 }
+.classic-app.ca-notes textarea {
+  background-attachment:local; color:#3e2f19; padding:0 9px 0 34px; font:18px/25px 'Noteworthy','Marker Felt',sans-serif; scrollbar-width:none;
+}
+.classic-app.ca-notes .ca-tools {
+  background:linear-gradient(#fff8b3,#fbde7d); color:#674326; box-shadow:inset 0 1px #c6a768,0 -2px 4px #c4ab55aa; padding:0 23px;
+}
+.classic-app.ca-reminders {
+  background:repeating-linear-gradient(70deg,#0001 0 1px,#fff1 1px 2px,transparent 2px 3px),#29282b;
+}
+.classic-app.ca-reminders .ca-nav { background:linear-gradient(#444,#252527) }
+.classic-app.ca-reminders .ca-nav button { background:linear-gradient(#666,#262626 49%,#151515 51%,#343434); border-color:#111 }
+.classic-app .ca-tasks {
+  margin:10px 8px 26px; border-radius:5px; box-shadow:0 2px #968e7e,0 4px #eee,0 6px 6px #000;
+  background:linear-gradient(90deg,transparent 40px,#f2a292 40px 41px,transparent 41px),repeating-linear-gradient(#faf9f0 0 46px,#c2cacd 46px 47px); background-attachment:local;
+}
+.classic-app .ca-tasks > div { height:47px; display:flex; align-items:center }
+.classic-app .ca-tasks .ca-check { margin:10px; height:21px; width:21px; border-radius:4px; border:1px solid #988d82; background:#f9f7ea; box-shadow:inset 0 2px 3px #bebbb4; font:bold 19px/20px Helvetica; color:#435f7c }
+.classic-app .ca-task { flex:1; min-width:0; padding:0 9px; height:100%; font-weight:bold; text-align:left; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; color:#393633 }
+.classic-app .ca-blank { height:47px; width:100% }
+
+/* A four-function calculator with raised glass keys. */
+.classic-app.ca-calculator { background:linear-gradient(105deg,#0e0e0f,#303032,#161617); padding:5px 8px 10px }
+.classic-app .ca-display {
+  position:relative; height:80px; width:100%; background:linear-gradient(#b2b7a8,#e3e8dc);
+  box-shadow:inset 0 3px 6px #000b,0 1px #ffffff60; border-radius:5px; border:1px solid #050505; text-align:right;
+}
+.classic-app .ca-display output { font:65px/76px Helvetica; padding-right:9px; letter-spacing:-2px; text-shadow:0 1px #fff }
+.classic-app .ca-display small { position:absolute; left:7px; top:5px; font-size:14px; font-weight:bold }
+.classic-app .ca-pad { display:grid; flex:1; margin:10px 2px 0; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(6,1fr); gap:9px 8px }
+.classic-app .ca-pad button {
+  background:linear-gradient(#666,#434344 48%,#353537 51%,#454547); color:white; border:1px solid black; border-radius:9px;
+  box-shadow:inset 0 1px 1px #ffffff78,0 2px 1px black,0 3px 1px #ffffff4f; font:bold 29px/1 Helvetica; text-shadow:0 -1px 1px #000a;
+}
+.classic-app .ca-pad button:active { transform:translateY(2px) }
+.classic-app .ca-pad .op { background:linear-gradient(#bdbdc0,#9a9ba0 48%,#87888c 51%,#a3a4a8); font-size:30px }
+.classic-app .ca-pad .active { box-shadow:inset 0 0 0 2px #fff,0 1px 3px black }
+.classic-app .ca-pad .mem { background:linear-gradient(#777,#525254 49%,#424244 51%,#4e4e50); font-size:22px }
+.classic-app .ca-pad .equals { grid-column:4; grid-row:5/7; background:linear-gradient(#ffb05e,#ee8026 49%,#d96102 51%,#ed7417) }
+.classic-app .ca-pad .zero { grid-column:span 2 }
+
+/* Month cells and the live analogue dials. */
+.classic-app.ca-calendar .ca-nav { background:linear-gradient(#f0f2f4,#b6bfc8); color:#414b56; text-shadow:0 1px white; box-shadow:inset 0 -1px #8a94a0 }
+.classic-app .ca-month, .classic-app .ca-week { display:flex; justify-content:space-between; align-items:center; height:34px; background:#d6dce1; color:#3a4655; text-shadow:0 1px #fffe; font-weight:bold; font-size:21px }
+.classic-app .ca-month button { width:44px; height:100%; color:#364354 }
+.classic-app .ca-week { font-size:11px; height:19px; box-shadow:inset 0 -1px #969da8 }
+.classic-app .ca-week b { flex:1; text-align:center }
+.classic-app .ca-grid { display:grid; grid-template-columns:repeat(7,1fr); box-shadow:0 2px 5px #0003; z-index:1 }
+.classic-app .ca-grid button { position:relative; font-size:23px; font-weight:bold; padding-bottom:3px; color:#354459; height:41px; background:linear-gradient(#e2e7eb,#c3cbd4); text-shadow:0 1px #fff; box-shadow:inset 1px 1px #ffffffe0,inset -1px -1px #929dab }
+.classic-app .ca-grid .ghost { color:#99a4ae }
+.classic-app .ca-grid .today { box-shadow:inset 0 0 7px #001534; background:#687a91; color:white; text-shadow:0 -1px #0009 }
+.classic-app .ca-grid .selected { color:white; background:linear-gradient(#69b9fc,#126ae4); text-shadow:0 -1px 1px #245398; box-shadow:inset 0 0 0 1px #236ba9,inset 0 1px 4px #0006 }
+.classic-app .ca-grid i { position:absolute; bottom:4px; width:4px; height:4px; left:calc(50% - 2px); border-radius:50%; background:currentColor }
+.classic-app.ca-calendar .ca-empty { font-size:16px }
+.classic-app.ca-calendar .ca-pill { width:auto; min-width:55px }
+.classic-app.ca-calendar .ca-pill.selected { background:#455f82; box-shadow:inset 0 1px 5px #000a }
+.classic-app.ca-calendar .ca-tools div button { border-radius:0; margin-left:-1px }
+.classic-app.ca-calendar .ca-tools div button:first-child { border-radius:5px 0 0 5px }
+.classic-app.ca-calendar .ca-tools div button:last-child { border-radius:0 5px 5px 0 }
+.classic-app .ca-city {
+  display:flex; position:relative; align-items:center; justify-content:space-between; height:92px; padding:0 13px;
+  background:linear-gradient(#f9fafb,#d1d5da); border-bottom:1px solid #999; border-top:1px solid white; text-shadow:0 1px #fff;
+}
+.classic-app .ca-city b { width:100px; font-size:18px; letter-spacing:-.5px }
+.classic-app .ca-minus + b { margin-right:auto; width:83px; font-size:16px }
+.classic-app .ca-minus ~ .ca-face { transform:scale(.85) }
+.classic-app .ca-city strong { font-size:21px }
+.classic-app .ca-city small { font-size:12px }
+.classic-app .ca-minus { border:1px solid white; background:#ca1c1e; color:#fff; border-radius:50%; font:bold 18px/18px Helvetica; width:22px; height:22px; margin-right:4px }
+.classic-app .ca-face {
+  --dial:white; --hands:#191919; position:absolute; left:123px; width:74px; height:74px;
+  border-radius:50%; border:3px solid #35383b; background:radial-gradient(circle,var(--dial) 58%,transparent 59%),repeating-conic-gradient(var(--hands) 0deg 3deg,var(--dial) 3deg 30deg);
+  box-shadow:0 1px 2px #0007,inset 0 0 4px #0006,0 1px #fff;
+}
+.classic-app .ca-face.dark { --dial:#191919; --hands:white }
+.classic-app .ca-face i { position:absolute; width:3px; height:21px; background:var(--hands); border-radius:3px; left:calc(50% - 1.5px); bottom:50%; transform-origin:bottom }
+.classic-app .ca-face i:nth-child(2) { height:27px; width:2px; left:calc(50% - 1px) }
+.classic-app .ca-face i:nth-child(3) { height:30px; width:1px; background:#e33126; left:calc(50% - .5px) }
+.classic-app .ca-face:after { content:''; border-radius:50%; background:#e33126; width:4px; height:4px; position:absolute; left:32px; top:32px }
+.classic-app .ca-alarm { font-size:30px; padding:18px 13px }
+.classic-app .ca-alarm span { float:right; color:#666; font-size:16px; background:#eee; border-radius:17px; box-shadow:inset 0 2px 4px #0006; width:80px; text-align:center; padding:5px 0 }
+.classic-app .ca-alarm span.on { background:linear-gradient(#2566bf,#6faff8); color:white }
+.classic-app .ca-elapsed { font:70px/130px Helvetica; font-variant-numeric:tabular-nums; text-align:center; letter-spacing:-2px; background:linear-gradient(#adb8c6,#fafcfe); box-shadow:inset 0 2px 6px #0006; text-shadow:0 1px white }
+.classic-app .ca-controls { display:flex; gap:15px; padding:14px; background:linear-gradient(#535558,#18191a) }
+.classic-app .ca-controls button { flex:1; color:#fff; text-shadow:0 -1px #0006; font-weight:bold; font-size:22px; height:45px; border-radius:8px; border:1px solid #0008; box-shadow:inset 0 1px 2px #fff7,0 1px #ffffff50 }
+.classic-app .ca-controls button + button { background:linear-gradient(#999,#666 49%,#444 51%,#555) }
+.classic-app .ca-duration { margin:20px 0 35px; border-radius:10px; font-weight:bold; background:linear-gradient(#9d9da3,#fcfcff 38%,white 55%,#a4a7ad); padding:30px 10px; box-shadow:inset 0 0 10px #0008; text-align:center }
+.classic-app .ca-duration input { width:74px; text-align:right; font-size:32px }
+.classic-app .ca-stripes .ca-elapsed { margin-bottom:25px }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 114" width="114" height="114">
+<defs>
+<linearGradient id="base" x2="0" y2="1"><stop offset="0" stop-color="#053966"/><stop offset="0.5" stop-color="#027eb4"/><stop offset="1" stop-color="#79f5f6"/></linearGradient>
+<linearGradient id="slate" x2="0" y2="1"><stop offset="0" stop-color="#61636c"/><stop offset="0.45" stop-color="#313338"/><stop offset="1" stop-color="#07090d"/></linearGradient>
+<linearGradient id="white" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.52" stop-color="#fdfefc"/><stop offset="1" stop-color="#c1c6d0"/></linearGradient>
+
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="white" stop-opacity=".59"/><stop offset="1" stop-color="white" stop-opacity=".14"/></linearGradient>
+
+</defs>
+<rect width="114" height="114" fill="url(#base)"/>
+
+<g fill="url(#slate)">
+<path d="M-8 17L108 -8L114 13L-1 40Z" stroke="black" stroke-width="2"/>
+<rect x="-1" y="37" width="116" height="23" stroke="#1b1d21" stroke-width="2"/>
+</g>
+<g fill="url(#white)">
+<path d="M-2 38H7L23 59H9L-2 44ZM20 38H36L52 59H36ZM49 38H65L81 59H65ZM78 38H94L110 59H94ZM107 38H114V48Z"/>
+<path transform="rotate(-13 0 39)" d="M-8 38L5 17H21L8 38ZM21 38L34 17H50L37 38ZM50 38L63 17H79L66 38ZM79 38L92 17H108L95 38Z"/>
+</g>
+<path d="M0 61H114" stroke="white" opacity=".76"/><path d="M0 62H114" stroke="black" opacity=".22"/>
+<circle cx="9" cy="43" r="2" fill="url(#white)"/>
+
+<path fill="url(#shine)" d="M0 0H114V51Q57 35 0 51Z"/>
+<rect x="1" y="1" width="112" height="112" rx="19" fill="none" stroke="white" opacity=".28" stroke-width="1.5"/>
+</svg>
