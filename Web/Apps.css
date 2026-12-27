@@ -14,17 +14,17 @@
 .classic-app .ca-nav, .classic-app .ca-tools {
   position:relative; display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 5px;
   color:#fff; background:linear-gradient(#b5c3d6,#899fb9 49%,#7792b0 50%,#6d88aa);
-  box-shadow:inset 0 1px #ffffff87,inset 0 -1px #334f71; text-shadow:0 -1px 1px #435466;
+  box-shadow:inset 0 1px #ffffff87,inset 0 -1px #334f71; text-shadow:0 -1px #0006;
 }
 .classic-app .ca-nav strong {
   position:absolute; left:50%; transform:translateX(-50%); max-width:158px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  font-size:20px; text-align:center; letter-spacing:-.5px;
+  font:700 20px/24px 'Helvetica Neue',Helvetica,sans-serif; text-align:center; letter-spacing:-.35px;
 }
 .classic-app .ca-nav > div { z-index:1 }
 .classic-app .ca-nav button, .classic-app .ca-send button, .classic-app .ca-tools .ca-pill {
   min-width:32px; max-width:95px; padding:0 8px; height:30px; border:1px solid #375274; border-radius:5px;
   background:linear-gradient(#9daec4,#617fa4 48%,#4f719b 50%,#597ca6);
-  box-shadow:inset 0 1px 1px #0003,0 1px 1px #ffffff5c; color:white; font-weight:bold; font-size:12px; text-shadow:0 -1px 1px #0007;
+  box-shadow:inset 0 1px 1px #0003,0 1px 1px #ffffff5c; color:white; font-weight:700; font-size:12px; text-shadow:0 -1px #0007;
 }
 .classic-app .ca-nav .ca-back {
   margin-left:3px; border-left:0; padding-left:14px; clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
@@ -51,6 +51,7 @@
   text-align:left; font-weight:bold; font-size:18px; background:white; border-bottom:1px solid #d3d3d3;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
+.classic-app .ca-row b { font-weight:700 }
 .classic-app .ca-row:active { color:white; background:linear-gradient(#188af7,#0156e8); filter:none }
 .classic-app .ca-row small { float:right; margin:4px 0 0 4px; font-weight:400; color:#335a92; font-size:14px }
 .classic-app .ca-row em { font:bold 13px Helvetica; display:inline-block; width:70px; text-align:right; margin-right:14px; color:#536e91 }

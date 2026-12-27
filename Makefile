@@ -11,7 +11,7 @@ test: APP := build/Verification/iPhone 4.app
 test: FLAGS := -D DEBUG
 test: SOURCES += Tests/SmokeTest.swift
 test: package
-	"$(CONTENTS)/MacOS/iPhone 4" --verify
+	"$(CONTENTS)/MacOS/iPhone 4" --verify $(TEST_OPTIONS)
 
 package:
 	mkdir -p "$(CONTENTS)/MacOS" "$(CONTENTS)/Resources" .build/modules

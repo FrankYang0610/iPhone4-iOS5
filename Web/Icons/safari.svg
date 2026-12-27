@@ -1,143 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
 <defs>
-<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7b7e82"/><stop offset="16.67%" stop-color="#fcffff"/><stop offset="33.33%" stop-color="#9a9da3"/><stop offset="50%" stop-color="#e7ebef"/><stop offset="66.67%" stop-color="#717579"/><stop offset="83.33%" stop-color="#f6f8fa"/><stop offset="100%" stop-color="#878c92"/></linearGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="33.33%" stop-color="#cbced1"/><stop offset="66.67%" stop-color="#52555a"/><stop offset="100%" stop-color="#121215"/></linearGradient>
-<linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#012d64"/><stop offset="25%" stop-color="#054782"/><stop offset="50%" stop-color="#0288c7"/><stop offset="75%" stop-color="#11b0ed"/><stop offset="100%" stop-color="#44ccf4"/></linearGradient>
-<linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b7cb3"/><stop offset="33.33%" stop-color="#0f94c9"/><stop offset="66.67%" stop-color="#09aedc"/><stop offset="100%" stop-color="#70d5e6"/></linearGradient>
-<radialGradient id="vignette" cx="0.5" cy="0.5" r="0.69"><stop offset="0%" stop-color="#002656" stop-opacity="0"/><stop offset="64%" stop-color="#3baae9" stop-opacity="0"/><stop offset="100%" stop-color="#061a43" stop-opacity=".76"/></radialGradient>
-<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".57"/><stop offset="100%" stop-color="#fff" stop-opacity=".1"/></linearGradient>
-<g id="minors" fill="none" stroke="#fff" stroke-width=".73" opacity=".92"><g transform="rotate(3 57 57)">
-<path d="M57 6v2.3" fill="none"/>
-</g>
-<g transform="rotate(6 57 57)">
-<path d="M57 6v2.3" fill="none"/>
-</g>
-<g transform="rotate(9 57 57)">
-<path d="M57 6v2.3" fill="none"/>
-</g>
-<g transform="rotate(12 57 57)">
-<path d="M57 6v2.3" fill="none"/>
-</g>
-</g>
-<path d="M57 6v4.5" fill="none" id="major" stroke="#fff" stroke-width="1.55" opacity=".92"/>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86abed"/><stop offset="25%" stop-color="#4e87e1"/><stop offset="50%" stop-color="#1344a3"/><stop offset="75%" stop-color="#5faae8"/><stop offset="100%" stop-color="#b6e3f2"/></linearGradient>
+<linearGradient id="continents" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67abde"/><stop offset="33.33%" stop-color="#4786c5"/><stop offset="66.67%" stop-color="#c3e9f3"/><stop offset="100%" stop-color="#6ea6dc"/></linearGradient>
+<linearGradient id="needle" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b54e15"/><stop offset="50%" stop-color="#da650f"/><stop offset="100%" stop-color="#9f4013"/></linearGradient>
+<radialGradient id="vignette" cx="0.5" cy="0.5" r="0.74"><stop offset="0%" stop-color="#214380" stop-opacity="0"/><stop offset="63%" stop-color="#001a6b" stop-opacity="0"/><stop offset="100%" stop-color="#2f479e" stop-opacity=".39"/></radialGradient>
+<radialGradient id="hub" cx="0.5" cy="0.5" r="0.5" fx="0.29" fy="0.15"><stop offset="0%" stop-color="#fff"/><stop offset="50%" stop-color="#e3e3e3"/><stop offset="100%" stop-color="#94969d"/></radialGradient>
+<linearGradient id="gleam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffcfc"/><stop offset="100%" stop-color="#777"/></linearGradient>
+<path d="M57 0V8M61 0L60 4M65 0L64 5M69 1L68 6M73 2L72 8" fill="none" stroke="#17438d" stroke-width=".85" id="ticks" opacity=".72"/>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".78"/><stop offset="100%" stop-color="#fff" stop-opacity=".35"/></linearGradient>
 <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".88"/><stop offset="50%" stop-color="#fff" stop-opacity=".08"/><stop offset="100%" stop-color="#000" stop-opacity=".3"/></linearGradient>
 </defs>
-<rect x="0" y="0" width="114" height="114" fill="url(#ocean)"/>
-<path d="M0 0H96L86 6L88 8L67 15L65 8L53 12L48 7L39 7L44 13L38 17L33 15L36 23L43 24L46 17L52 19L50 24L54 27L49 30L45 29L41 34L34 37L31 42L22 43L25 49L22 51L17 44L13 45L12 48L16 56L29 63L31 59L35 61L41 58L48 61L53 67L66 71L64 76L58 79L55 85L48 89L43 95L38 99L37 103L43 109L40 112L33 106L32 91L30 84L29 76L24 71L26 65L15 60L5 51L0 44ZM58 0L94 0L88 8L76 10L68 23L62 15L64 7ZM103 41L107 36L104 32L111 28L114 22V103L107 101L101 87L105 78L101 71L92 71L86 67L85 61L90 52L99 48L106 48L107 44Z" fill="url(#land)" opacity=".82" stroke="#72d2e1" stroke-opacity=".35" stroke-width=".8"/>
-<path d="M-1 57H115M57 0V114M0 11 Q57 25 114 11M31 0Q-1 57 31 114M0 34 Q57 41 114 34M44 0Q28 57 44 114M0 80 Q57 73 114 80M70 0Q86 57 70 114M0 103 Q57 89 114 103M83 0Q115 57 83 114" fill="none" stroke="#baf6ff" stroke-opacity=".32" stroke-width=".75"/>
+<rect x="0" y="0" width="114" height="114" fill="url(#water)"/>
+<path d="M78 65L82 64L85 66L89 64L90 68L94 68L94 71L98 69L98 73L94 77L94 82L91 85L88 85L86 88L84 92L81 90L81 95L79 98L80 100L77 101L80 105L79 108L75 105L74 109L69 104L69 93L71 89L69 86L68 80L64 79L63 74L65 71L62 66L66 60L72 58L78 65ZM0 18L6 17L7 14L12 14L11 20L17 21L18 26L24 25L23 30L32 29L34 36L43 37L44 42L52 44L51 50L56 51L58 59L49 59L49 55L42 56L40 50L37 54L30 50L30 54L21 52L20 47L14 42L10 45L11 40L4 35Z" fill="url(#continents)" opacity=".66"/>
 <rect x="0" y="0" width="114" height="114" fill="url(#vignette)"/>
-<circle cx="57" cy="57" r="52" fill="none" stroke="#e5f5ff" stroke-width="1.3"/>
-<circle cx="57" cy="57" r="46" fill="none" stroke="#fff" stroke-width=".5" opacity=".85"/>
-<g transform="translate(57 57) scale(1) translate(-57 -57)">
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(0 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(20 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(40 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(60 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(80 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(100 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(120 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(140 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(160 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(180 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(200 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(220 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(240 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(260 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(280 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(300 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(320 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(340 57 57)"/>
+<circle cx="57" cy="57" r="17" fill="none" stroke="#f6fdff" stroke-width="3"/>
+<circle cx="57" cy="57" r="13.5" fill="none" stroke="#cbf4ff" stroke-width=".5"/>
 <g transform="rotate(0 57 57)">
-<path d="M57 24L63 51L90 57L57 57Z" fill="#fff" opacity=".76"/>
-<path d="M57 24L51 51L24 57L57 57Z" fill="#082949" opacity=".7"/>
+<path d="M57 17L63 41L57 40L51 41Z" fill="#fff"/>
+<path d="M57 17L63 41L57 40Z" fill="#a2c4e1"/>
+<text x="57" y="15" font-family="Times New Roman,serif" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">N</text>
 </g>
 <g transform="rotate(90 57 57)">
-<path d="M57 24L63 51L90 57L57 57Z" fill="#fff" opacity=".76"/>
-<path d="M57 24L51 51L24 57L57 57Z" fill="#082949" opacity=".7"/>
+<path d="M57 17L63 41L57 40L51 41Z" fill="#fff"/>
+<path d="M57 17L63 41L57 40Z" fill="#a2c4e1"/>
+<text x="57" y="15" font-family="Times New Roman,serif" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">E</text>
 </g>
 <g transform="rotate(180 57 57)">
-<path d="M57 24L63 51L90 57L57 57Z" fill="#fff" opacity=".76"/>
-<path d="M57 24L51 51L24 57L57 57Z" fill="#082949" opacity=".7"/>
+<path d="M57 17L63 41L57 40L51 41Z" fill="#fff"/>
+<path d="M57 17L63 41L57 40Z" fill="#a2c4e1"/>
+<text x="57" y="15" font-family="Times New Roman,serif" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">S</text>
 </g>
 <g transform="rotate(270 57 57)">
-<path d="M57 24L63 51L90 57L57 57Z" fill="#fff" opacity=".76"/>
-<path d="M57 24L51 51L24 57L57 57Z" fill="#082949" opacity=".7"/>
+<path d="M57 17L63 41L57 40L51 41Z" fill="#fff"/>
+<path d="M57 17L63 41L57 40Z" fill="#a2c4e1"/>
+<text x="57" y="15" font-family="Times New Roman,serif" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">W</text>
 </g>
-<circle cx="57" cy="57" r="24" fill="none" stroke="#fff" stroke-width=".65" opacity=".79"/>
-<g transform="rotate(22.5 57 57)">
-<path d="M57 30L60 57H54Z" fill="#effcff" opacity=".72"/>
+<g transform="rotate(45 57 57)">
+<path d="M57 -1L63 57L57 114L51 57Z" fill="#101936" opacity=".47" transform="translate(3 4)"/>
+<path d="M57 -1L63 57L57 114L51 57Z" fill="#193064" opacity=".32" transform="translate(2 2)"/>
+<path d="M57 0L63 57L51 57Z" fill="url(#needle)" stroke="#80320a" stroke-width=".55"/>
+<path d="M57 0L57 57L51 57Z" fill="#f4781b"/>
+<path d="M57 114L63 57L51 57Z" fill="#fefcfa" stroke="#525260" stroke-width=".55"/>
+<path d="M57 114L63 57L57 57Z" fill="#989ca1"/>
 </g>
-<g transform="rotate(67.5 57 57)">
-<path d="M57 30L60 57H54Z" fill="#effcff" opacity=".72"/>
-</g>
-<g transform="rotate(112.5 57 57)">
-<path d="M57 30L60 57H54Z" fill="#effcff" opacity=".72"/>
-</g>
-<g transform="rotate(157.5 57 57)">
-<path d="M57 30L60 57H54Z" fill="#effcff" opacity=".72"/>
-</g>
-<g transform="rotate(202.5 57 57)">
-<path d="M57 30L60 57H54Z" fill="#effcff" opacity=".72"/>
-</g>
-<g transform="rotate(247.5 57 57)">
-<path d="M57 30L60 57H54Z" fill="#effcff" opacity=".72"/>
-</g>
-<g transform="rotate(292.5 57 57)">
-<path d="M57 30L60 57H54Z" fill="#effcff" opacity=".72"/>
-</g>
-<g transform="rotate(337.5 57 57)">
-<path d="M57 30L60 57H54Z" fill="#effcff" opacity=".72"/>
-</g>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(0 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(15 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(30 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(45 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(60 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(75 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(90 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(105 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(120 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(135 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(150 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(165 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(180 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(195 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(210 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(225 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(240 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(255 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(270 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(285 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(300 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(315 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(330 57 57)"/>
-<use xlink:href="#minors" x="0" y="0" transform="rotate(345 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(0 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(15 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(30 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(45 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(60 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(75 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(90 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(105 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(120 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(135 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(150 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(165 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(180 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(195 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(210 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(225 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(240 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(255 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(270 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(285 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(300 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(315 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(330 57 57)"/>
-<use xlink:href="#major" x="0" y="0" transform="rotate(345 57 57)"/>
-<text x="57" y="21" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">N</text>
-<text x="98" y="62" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">E</text>
-<text x="57" y="102" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">S</text>
-<text x="16" y="62" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="700" fill="#fff">W</text>
-</g>
-<g transform="rotate(43 57 57)">
-<g transform="translate(1.5 3)">
-<path d="M57 2L65 57L57 112L49 57Z" fill="#000" opacity=".47"/>
-</g>
-<path d="M57 3L65 57H49Z" fill="#ed1d12" stroke="#731813" stroke-width=".8"/>
-<path d="M57 3L57 57L49 57Z" fill="#ff4b36"/>
-<path d="M57 3L57 57L65 57Z" fill="#b80807"/>
-<path d="M57 111L65 57H49Z" fill="#fcfcfc" stroke="#36383c" stroke-width=".9"/>
-<path d="M57 111L57 57L49 57Z" fill="#fdffff"/>
-<path d="M57 111L57 57L65 57Z" fill="#aaaeb4"/>
-</g>
-<circle cx="57" cy="58" r="5.1" fill="#333" opacity=".65"/>
-<circle cx="57" cy="57" r="4.9" fill="url(#metal)" stroke="#323e4e" stroke-width=".7"/>
-<circle cx="57" cy="57" r="3.3" fill="url(#edge)"/>
-<circle cx="57" cy="57" r="1.6" fill="#444a51"/>
-<path d="M0 0H114V48Q57 69 0 48Z" fill="url(#shade)" opacity=".84"/>
+<circle cx="57" cy="58" r="5" fill="#263037" opacity=".52"/>
+<circle cx="57" cy="57" r="4.9" fill="url(#hub)" stroke="#55565a" stroke-width=".75"/>
+<circle cx="57" cy="57" r="3.3" fill="url(#gleam)"/>
+<circle cx="57" cy="57" r="1.5" fill="#f5f2de"/>
+<path d="M0 0H114V51 Q57 71 0 51Z" fill="url(#gloss)" opacity="0.64"/>
 <rect x="0.6" y="0.6" width="112.8" height="112.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.2" opacity="0.75"/>
 </svg>

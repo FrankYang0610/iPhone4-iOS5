@@ -8,45 +8,83 @@
 .media-app svg { display:inline-block; vertical-align:middle; pointer-events:none }
 .media-app .me-bar, .media-app .me-footer {
   z-index:1; position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 6px; height:44px; font-size:20px;
-  text-shadow:0 -1px 1px #000; font-weight:bold; box-shadow:inset 0 1px #fff4,inset 0 -1px #0008;
+  text-shadow:0 -1px #0009; font-weight:700; box-shadow:inset 0 1px #fff4,inset 0 -1px #0008;
   background:linear-gradient(#595a5c,#2f3032 49%,#111113 50%,#030305);
 }
-.media-app .me-bar strong { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap }
-.media-app .me-bar button,.media-app .me-options button {
+.media-app .me-bar strong { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; font-weight:700 }
+.media-app .me-bar button {
   border-radius:5px; box-shadow:inset 0 1px #fff5,0 1px #fff3; font-size:12px; padding:0 9px; height:30px;
   border:1px solid #000b; background:linear-gradient(#646569,#353539 49%,#1e1e21 51%,#28282c);
 }
 .media-app .me-footer { justify-content:center; font-size:15px; height:40px }
-.media-app .me-view { position:relative; height:400px; overflow:hidden }
-.media-app .me-view canvas { width:100%; height:100%; cursor:crosshair }
+/* The portrait viewfinder fills the display above a 53-point camera strip. */
+.media-app .me-view { position:relative; flex:1; min-height:0; overflow:hidden }
+.media-app .me-view canvas { display:block; width:100%; height:100%; object-fit:cover; cursor:crosshair }
+.media-app .me-enhanced { filter:brightness(1.12) contrast(.92) saturate(1.12) }
 .media-app .me-focus { position:absolute; width:60px; height:60px; opacity:0; translate:-50% -50%; border:2px solid #a0d7ff; box-shadow:0 0 1px blue,inset 0 0 1px blue; pointer-events:none }
 .media-app .me-grid,.media-app .me-white { position:absolute; inset:0; pointer-events:none }
-.media-app .me-grid { background:linear-gradient(#ffffffb3 1px, transparent 1px),linear-gradient(90deg,#ffffffb3 1px, transparent 1px); background-size:33.333% 33.333% }
+.media-app .me-grid { background:linear-gradient(#fff6 1px,#0003 1px 1.5px,transparent 1.5px),linear-gradient(90deg,#fff6 1px,#0003 1px 1.5px,transparent 1.5px); background-size:33.333% 33.333% }
 .media-app .me-white { opacity:0; background:white; z-index:2 }
-.media-app .me-options { display:flex; position:absolute; top:8px; left:9px; right:9px; justify-content:space-between }
-.media-app .me-options button { border-radius:7px; min-width:52px; background:linear-gradient(#777b,#222b 48%,#000a 51%,#000b); text-shadow:0 -1px #000; font-size:14px; font-weight:bold }
-.media-app .me-options button:last-child { font-size:23px }
-.media-app .me-running { position:absolute; top:48px; left:124px; border-radius:5px; padding:4px 8px; background:#910916ce; font-weight:bold }
-.media-app .me-camera-controls {
-  display:flex; justify-content:space-between; align-items:center; padding:0 10px; height:60px; position:relative; color:#242427;
-  background:linear-gradient(#e7e7e8,#969699); box-shadow:inset 0 1px #fff, inset 0 -1px #777;
+.media-app.me-camera [hidden] { display:none }
+.media-app .me-options,.media-app .me-flash-menu,.media-app .me-camera-menu {
+  position:absolute; left:10px; right:10px; top:10px; height:35px;
+  font:700 15px/1 'Helvetica Neue',Helvetica,sans-serif;
+  text-shadow:0 1px #ffffff5c; color:#14171b;
 }
-.media-app [data-media=latest] { width:44px; height:44px; border:2px solid #333; border-radius:5px; overflow:hidden; box-shadow:0 1px 1px white; background:#333 }
+.media-app .me-options,.media-app .me-flash-menu { display:flex; align-items:center; justify-content:space-between }
+.media-app .me-options button,.media-app .me-flash-menu,.media-app .me-camera-menu {
+  background:linear-gradient(#ffffff4a,#ffffff3a); border:1px solid #0006; border-radius:18px;
+  box-shadow:0 .5px .5px #ffffff40,inset 0 .5px 1px #0001;
+}
+.media-app .me-options button { height:35px; display:flex; align-items:center; justify-content:center; gap:6px }
+.media-app .me-options [data-media=flash] { min-width:68px; padding:0 10px }
+.media-app .me-options [data-media=options] { width:88px; position:absolute; left:106px }
+.media-app .me-options [data-media=scene] { width:70px; margin-left:auto }
+.media-app .me-options.expanded [data-media=options], .media-app .me-flash-menu, .media-app .me-camera-menu { background:#ffffff99 }
+.media-app .me-flash-menu { padding-left:13px; padding-right:5px }
+.media-app .me-flash-menu button { flex:1; height:100% }
+.media-app .me-flash-menu [aria-pressed=true] { color:#0061c0 }
+.media-app .me-camera-menu { top:64px; height:97px; border-radius:11px; overflow:hidden }
+.media-app .me-camera-menu button { width:100%; padding:0 11px 0 9px; display:flex; align-items:center; justify-content:space-between; height:50% }
+.media-app .me-camera-menu button + button { border-top:1px solid #0002 }
+.media-app .me-camera-menu i {
+  width:77px; height:27px; border-radius:14px; position:relative;
+  font-style:normal; line-height:27px; text-align:right; color:#83858a; padding-right:11px;
+  background:linear-gradient(#c9c9ce,#dadce0 51%,#ebecef 53%,#f2f2f6); box-shadow:inset 0 1px 2px #0006,0 .5px #fff9;
+}
+.media-app .me-camera-menu i:before {
+  content:''; position:absolute; left:0; top:0; width:25px; height:25px; border-radius:50%;
+  background:linear-gradient(#d8d9dc,#fff); border:1px solid #0004; box-shadow:0 1px 2px #0002,inset 0 1px 1px #fff6; transition:transform .15s;
+}
+.media-app .me-camera-menu [aria-pressed=true] i {
+  background:linear-gradient(#515359,#626468 48%,#7b7d80 51%,#a4a6aa); color:#fff; text-shadow:0 -1px #0005; padding-left:15px; text-align:left;
+}
+.media-app .me-camera-menu [aria-pressed=true] i:before { transform:translateX(50px) }
+.media-app .me-hdr { position:absolute; bottom:3px; left:0; right:0; text-align:center; font-size:13px; font-weight:700; text-shadow:0 1px 2px black,0 0 3px #000 }
+.media-app .me-running { position:absolute; top:14px; left:120px; border-radius:14px; padding:4px 8px; background:#0007; font-variant-numeric:tabular-nums; font-weight:700 }
+.media-app .me-running:before { content:''; display:inline-block; margin-right:6px; width:10px; height:10px; border-radius:50%; background:#ee1a18 }
+.media-app .me-camera-controls {
+  display:flex; justify-content:space-between; align-items:center; padding:0 10px; height:53px; position:relative; color:#28292b;
+  background:linear-gradient(#fff,#bdbec3 59%,#909197); box-shadow:inset 0 1px #fff,0 -1px #0003;
+}
+.media-app [data-media=latest] { width:37px; height:37px; border:1px solid #0007; border-radius:3px; overflow:hidden; box-shadow:0 1px #fffa; background:#333 }
 .media-app [data-media=latest] canvas { width:100%; height:100%; object-fit:cover }
 .media-app [data-media=shutter] {
-  position:absolute; left:104px; width:112px; height:43px; border-radius:23px; border:1px solid #656569;
-  background:linear-gradient(#fbfbfb,#d4d4d5 49%,#c3c3c6 51%,#cacace); box-shadow:0 1px 1px #fff9,0 -1px 1px #0005,inset 0 2px 2px #fff;
+  position:absolute; left:111px; width:98px; height:39px; border-radius:20px; border:1px solid #0005;
+  background:linear-gradient(#f8f8f9,#d8d9de 51%,#a4a5aa); box-shadow:0 .5px #fffa,inset 0 1px .5px #fff9;
 }
-.media-app [data-media=shutter] svg { width:32px; height:32px; filter:drop-shadow(0 1px white) }
+.media-app [data-media=shutter] svg { display:block; margin:auto; width:26px; height:26px; filter:drop-shadow(0 1px #fff9) }
 .media-app [data-media=shutter] i, .media-app [data-media=record] i {
   display:block; margin:auto; width:25px; height:25px; border-radius:50%; box-shadow:inset 0 2px 3px #0008,0 1px #fffe;
   background:radial-gradient(ellipse at top,#fff,#f33 45%,#900);
 }
 .media-app [data-media=shutter].recording i, .media-app [data-media=record].recording i { border-radius:4px }
-.media-app [data-media=mode] { display:flex; align-items:flex-start; justify-content:space-around; width:66px; height:48px; position:relative }
-.media-app [data-media=mode]:before { content:''; position:absolute; left:0; right:0; bottom:2px; height:24px; border-radius:13px; box-shadow:inset 0 2px 4px #000c,0 1px #fff; background:#76777c }
-.media-app [data-media=mode] i { position:absolute; bottom:3px; left:1px; width:32px; height:22px; border-radius:13px; background:linear-gradient(#fff,#ccc); border:1px solid #555; transition:transform .2s }
-.media-app [data-media=mode].video i { transform:translateX(32px) }
+.media-app [data-media=mode] { display:flex; align-items:flex-start; justify-content:space-between; padding:0 1px; width:60px; height:37px; position:relative }
+.media-app [data-media=mode] svg { width:18px; height:18px }
+.media-app [data-media=mode] svg + svg { width:19px }
+.media-app [data-media=mode]:before { content:''; position:absolute; left:0; right:0; bottom:1px; height:15px; border-radius:8px; box-shadow:inset 0 1px 2px #0007,0 1px #fffa; background:linear-gradient(#898a8e,#aaaab0) }
+.media-app [data-media=mode] i { position:absolute; bottom:1px; left:0; width:22px; height:15px; border-radius:8px; background:linear-gradient(#f8f9fa,#bcbec4 58%,#89898d); border:1px solid #0005; box-shadow:0 .5px 1px #0004; transition:transform .2s }
+.media-app [data-media=mode].video i { transform:translateX(38px) }
 
 .media-app.me-photos, .media-app.me-videos, .media-app.me-music { background:#fff }
 .media-app .me-roll { overflow:auto; flex:1; padding:4px 0 0 4px; color:#000 }

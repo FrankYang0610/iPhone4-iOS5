@@ -40,7 +40,17 @@
     function animate(element, frames, duration = 260) {
         return element.animate(frames, {duration:reduced.matches ? 1 : duration, easing:'cubic-bezier(.2,.8,.35,1)'});
     }
+    let customArt = {};
+    function setArtwork(images) {
+        customArt = images;
+        backgrounds[0] = 'url(' + (images.wallpaper || original) + ')';
+        device.style.setProperty('--wallpaper', backgrounds[settings.wallpaper]);
+        render();
+        if (device.classList.contains('lifted')) toggleSwitcher(true);
+        if (page === 0) search();
+    }
     function artwork(id) {
+        if (customArt[id]) return '<span class="art" style="background-image:url(' + customArt[id] + ')"></span>';
         if (id === 'calendar') return '<span class="art calendarArt"><span class="weekday"></span><span class="date"></span></span>';
         if (id === 'utilities') return '<span class="art folderArt">' + utilities.map(artwork).join('') + '</span>';
         return '<span class="art" style="background-image:url(Icons/' + id + '.svg)"></span>';
@@ -126,15 +136,33 @@
         folder.hidden = false;
         animate(panel,[{transform:'scaleY(0)',opacity:0,transformOrigin:'top'},{transform:'scaleY(1)',opacity:1,transformOrigin:'top'}]);
     }
+    // The remote WebKit view is a sibling of the simulated display.
+    // Keep it below system surfaces, including while a drag is in progress.
+    function suspendBrowser(hidden) {
+        if (active !== 'safari') return;
+        const value = hidden || !lock.hidden || !sleep.hidden || !hud.hidden ||
+            shadeOpen || device.classList.contains('lifted');
+        window.webkit?.messageHandlers.browser.postMessage({action:'suspend', value:!!value});
+    }
+    function suspendMaps() {
+        if (active === 'maps') document.dispatchEvent(new Event('mapsuspend'));
+    }
     function openShade(open) {
+        if (open) suspendMaps();
         if (open) document.activeElement.blur();
         shadeOpen = open;
+        suspendBrowser(false);
+        device.classList.toggle('notifications',open);
         shade.style.transition = '';
         shade.style.transform = open ? 'translateY(0)' : '';
         device.classList.toggle('darkBar',open || ['camera','photos','videos','music','weather','stocks'].includes(active));
     }
     function toggleSwitcher(show) {
+        if (show) suspendMaps();
+        $('#switcher').classList.toggle('open',show);
+        $('#switcher').inert = !show;
         device.classList.toggle('lifted',show);
+        suspendBrowser(false);
         if (!show) return;
         document.activeElement.blur();
         $('#switcher').innerHTML = recent.map(icon).join('') || '<span>No Recent Apps</span>';
@@ -169,10 +197,13 @@
         const module = core.includes(id) ? window.CoreApps : extras.includes(id) ? window.ExtraApps :
             media.includes(id) ? window.MediaApps : window.Library;
         cleanup = module.open(id,app);
+        suspendBrowser(false);
         app.style.transformOrigin = launchOrigin;
         animate(app,[{transform:'scale(.15)',opacity:0},{transform:'scale(1)',opacity:1}],285);
     }
     function leaveApp() {
+        suspendMaps();
+        suspendBrowser(true);
         active = null;
         device.classList.remove('inApp','darkBar');
         app.getAnimations().forEach(a => a.cancel());
@@ -196,12 +227,14 @@
         go(page === 1 ? 0 : 1);
     }
     function power() {
+        suspendMaps();
         if (!sleep.hidden) { sleep.hidden = true; return; }
         document.activeElement.blur();
         toggleSwitcher(false);
         editing(false);
         openShade(false);
         lock.hidden = false;
+        suspendBrowser(true);
         sleep.hidden = false;
         device.classList.add('locked');
         tick();
@@ -210,6 +243,7 @@
         slider.style.transform = '';
         $('#track span').style.opacity = '';
         lock.hidden = true;
+        suspendBrowser(false);
         device.classList.remove('locked');
         tick();
         if (camera) launch('camera');
@@ -224,8 +258,9 @@
         $('#hud .waves').style.display = silent ? 'none' : '';
         $('#meter').style.setProperty('--volume',(silent ? 0 : settings.volume * 8) + 'px');
         hud.hidden = false;
+        suspendBrowser(true);
         clearTimeout(volumeTimer);
-        volumeTimer = setTimeout(() => hud.hidden = true,1250);
+        volumeTimer = setTimeout(() => { hud.hidden = true; suspendBrowser(false); },1250);
     }
     function hardware(event) {
         if (event === 'home') home();
@@ -308,6 +343,7 @@
             const distance = (!page && dx>0) || (page===2 && dx<0) ? dx/3 : dx;
             pages.style.transform = 'translateX(' + (-320*page+distance) + 'px)';
         } else if (gesture.type === 'shade') {
+            suspendBrowser(true);
             shade.style.transition = 'none';
             shade.style.transform = 'translateY(' + Math.min(0,(shadeOpen ? 0 : -460)+dy) + 'px)';
         } else {
@@ -352,7 +388,7 @@
         if (e.key === 'ArrowLeft') go(page-1);
         if (e.key === 'ArrowRight') go(page+1);
     });
-    window.PhoneUI = {launch,home,hardware,configure,settings,backgrounds,resetLayout,names,artwork};
+    window.PhoneUI = {launch,home,hardware,configure,settings,backgrounds,resetLayout,names,artwork,setArtwork};
     render();
     configure();
     go(1);

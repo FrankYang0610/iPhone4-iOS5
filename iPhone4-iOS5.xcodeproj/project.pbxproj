@@ -46,6 +46,8 @@
                 C00000000000000000000002, C00000000000000000000003,
                 C00000000000000000000004, C00000000000000000000005,
                 C00000000000000000000006, C00000000000000000000007,
+                C00000000000000000000008, C00000000000000000000009,
+                C0000000000000000000000A, C0000000000000000000000B,
                 B00000000000000000000002,
             );
             sourceTree = "<group>";
@@ -63,7 +65,15 @@
         C00000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Resources/Device.icns; sourceTree = "<group>"; };
         C00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Resources/Info.plist; sourceTree = "<group>"; };
         C00000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/SmokeTest.swift; sourceTree = "<group>"; };
-        D00000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (E00000000000000000000001, E00000000000000000000002, E00000000000000000000005); runOnlyForDeploymentPostprocessing = 0; };
+        C00000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/LocationProvider.swift; sourceTree = "<group>"; };
+        C00000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MapServices.swift; sourceTree = "<group>"; };
+        E00000000000000000000006 = {isa = PBXBuildFile; fileRef = C00000000000000000000008; };
+        E00000000000000000000007 = {isa = PBXBuildFile; fileRef = C00000000000000000000009; };
+        C0000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/MobileBrowser.swift; sourceTree = "<group>"; };
+        E00000000000000000000008 = {isa = PBXBuildFile; fileRef = C0000000000000000000000A; };
+        C0000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/Artwork.swift; sourceTree = "<group>"; };
+        E00000000000000000000009 = {isa = PBXBuildFile; fileRef = C0000000000000000000000B; };
+        D00000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (E00000000000000000000001, E00000000000000000000002, E00000000000000000000005, E00000000000000000000006, E00000000000000000000007, E00000000000000000000008, E00000000000000000000009); runOnlyForDeploymentPostprocessing = 0; };
         D00000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
         D00000000000000000000003 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (E00000000000000000000003, E00000000000000000000004); runOnlyForDeploymentPostprocessing = 0; };
         E00000000000000000000001 = {isa = PBXBuildFile; fileRef = C00000000000000000000002; };

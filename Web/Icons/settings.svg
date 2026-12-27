@@ -1,130 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
 <defs>
-<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7b7e82"/><stop offset="16.67%" stop-color="#fcffff"/><stop offset="33.33%" stop-color="#9a9da3"/><stop offset="50%" stop-color="#e7ebef"/><stop offset="66.67%" stop-color="#717579"/><stop offset="83.33%" stop-color="#f6f8fa"/><stop offset="100%" stop-color="#878c92"/></linearGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="33.33%" stop-color="#cbced1"/><stop offset="66.67%" stop-color="#52555a"/><stop offset="100%" stop-color="#121215"/></linearGradient>
-<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ceced0"/><stop offset="50%" stop-color="#a6a7aa"/><stop offset="100%" stop-color="#d9d9d9"/></linearGradient>
-<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#47484b"/><stop offset="50%" stop-color="#74777a"/><stop offset="100%" stop-color="#9fa0a3"/></linearGradient>
-<linearGradient id="material" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eaecee"/><stop offset="25%" stop-color="#babdc1"/><stop offset="50%" stop-color="#84878b"/><stop offset="75%" stop-color="#a0a3a7"/><stop offset="100%" stop-color="#d5d6d7"/></linearGradient>
-<linearGradient id="hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#141517"/><stop offset="50%" stop-color="#777a7c"/><stop offset="100%" stop-color="#f3f4f5"/></linearGradient>
-<linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="33.33%" stop-color="#eee"/><stop offset="66.67%" stop-color="#898b8e"/><stop offset="100%" stop-color="#2f3031"/></linearGradient>
-<pattern id="mesh" width="5.4" height="4.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.8" r="1.25" fill="#dedede"/>
-<circle cx="1.3" cy="1.25" r="1.25" fill="#262626"/>
-<circle cx="4" cy="4.1" r="1.25" fill="#dedede"/>
-<circle cx="4" cy="3.55" r="1.25" fill="#262626"/>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e7e7e7"/><stop offset="20%" stop-color="#686868"/><stop offset="40%" stop-color="#fbfbfb"/><stop offset="60%" stop-color="#777"/><stop offset="80%" stop-color="#dadada"/><stop offset="100%" stop-color="#515151"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#848484"/><stop offset="50%" stop-color="#393939"/><stop offset="100%" stop-color="#212121"/></linearGradient>
+<linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#141414"/><stop offset="50%" stop-color="#050505"/><stop offset="100%" stop-color="#ebebeb"/></linearGradient>
+<linearGradient id="spokes" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fefefe"/><stop offset="33.33%" stop-color="#989898"/><stop offset="66.67%" stop-color="#444"/><stop offset="100%" stop-color="#171717"/></linearGradient>
+<linearGradient id="hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#999"/><stop offset="33.33%" stop-color="#656565"/><stop offset="66.67%" stop-color="#3d3d3d"/><stop offset="100%" stop-color="#1c1c1c"/></linearGradient>
+<linearGradient id="groove" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#171717"/><stop offset="100%" stop-color="#9a9a9a"/></linearGradient>
+<radialGradient id="rivet" cx="0.5" cy="0.5" r="0.5" fx="0.66" fy="0.69"><stop offset="0%" stop-color="#a8a8a8"/><stop offset="33.33%" stop-color="#777"/><stop offset="66.67%" stop-color="#303030"/><stop offset="100%" stop-color="#151515"/></radialGradient>
+<linearGradient id="small" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="33.33%" stop-color="#d7d7d7"/><stop offset="66.67%" stop-color="#8a8a8a"/><stop offset="100%" stop-color="#393939"/></linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#595959"/><stop offset="50%" stop-color="#838383"/><stop offset="100%" stop-color="#494949"/></linearGradient>
+<pattern id="mesh" patternUnits="userSpaceOnUse" width="8" height="7"><circle cx="2" cy="2.4" r="1.7" fill="#fff" opacity=".19"/>
+<circle cx="2" cy="1.7" r="1.46" fill="#030303"/>
+<circle cx="6" cy="5.9" r="1.7" fill="#fff" opacity=".19"/>
+<circle cx="6" cy="5.2" r="1.46" fill="#030303"/>
 </pattern>
-<clipPath id="frame"><rect x="6" y="6" width="102" height="102" rx="15" fill="white"/>
-</clipPath><g id="gear0"><path d="M22.39 -0.49L22.36 1.27L27.29 2.41L26.47 7.07L21.45 6.46L20.88 8.12L20.18 9.73L24.29 12.67L21.75 16.66L17.35 14.17L16.18 15.49L14.92 16.71L17.59 21L13.72 23.72L10.6 19.73L9.02 20.5L7.39 21.15L8.22 26.14L3.6 27.16L2.24 22.29L0.49 22.39L-1.27 22.36L-2.41 27.29L-7.07 26.47L-6.46 21.45L-8.12 20.88L-9.73 20.18L-12.67 24.29L-16.66 21.75L-14.17 17.35L-15.49 16.18L-16.71 14.92L-21 17.59L-23.72 13.72L-19.73 10.6L-20.5 9.02L-21.15 7.39L-26.14 8.22L-27.16 3.6L-22.29 2.24L-22.39 0.49L-22.36 -1.27L-27.29 -2.41L-26.47 -7.07L-21.45 -6.46L-20.88 -8.12L-20.18 -9.73L-24.29 -12.67L-21.75 -16.66L-17.35 -14.17L-16.18 -15.49L-14.92 -16.71L-17.59 -21L-13.72 -23.72L-10.6 -19.73L-9.02 -20.5L-7.39 -21.15L-8.22 -26.14L-3.6 -27.16L-2.24 -22.29L-0.49 -22.39L1.27 -22.36L2.41 -27.29L7.07 -26.47L6.46 -21.45L8.12 -20.88L9.73 -20.18L12.67 -24.29L16.66 -21.75L14.17 -17.35L15.49 -16.18L16.71 -14.92L21 -17.59L23.72 -13.72L19.73 -10.6L20.5 -9.02L21.15 -7.39L26.14 -8.22L27.16 -3.6L22.29 -2.24ZM-17.4 0A17.4 17.4 0 1 0 17.4 0A17.4 17.4 0 1 0 -17.4 0Z" fill="inherit" fill-rule="evenodd"/>
-<g transform="rotate(1 0 0)">
-<path d="M-5 0L-3.5 -18.7H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(121 0 0)">
-<path d="M-5 0L-3.5 -18.7H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(241 0 0)">
-<path d="M-5 0L-3.5 -18.7H3.5L5 0Z" fill="inherit"/>
-</g>
-<circle cx="0" cy="0" r="7.13" fill="inherit"/>
-</g>
-<g id="gear1"><path d="M37.19 2.93L36.98 4.87L41.81 6.4L40.8 11.16L35.76 10.59L35.16 12.45L34.46 14.27L38.73 17L36.52 21.34L31.8 19.49L30.74 21.13L29.59 22.71L33.01 26.45L29.75 30.07L25.68 27.06L24.22 28.36L22.71 29.59L25.04 34.09L20.96 36.74L17.8 32.78L16.06 33.67L14.27 34.46L15.37 39.41L10.73 40.92L8.71 36.27L6.8 36.68L4.87 36.98L4.64 42.04L-0.22 42.3L-0.98 37.29L-2.93 37.19L-4.87 36.98L-6.4 41.81L-11.16 40.8L-10.59 35.76L-12.45 35.16L-14.27 34.46L-17 38.73L-21.34 36.52L-19.49 31.8L-21.13 30.74L-22.71 29.59L-26.45 33.01L-30.07 29.75L-27.06 25.68L-28.36 24.22L-29.59 22.71L-34.09 25.04L-36.74 20.96L-32.78 17.8L-33.67 16.06L-34.46 14.27L-39.41 15.37L-40.92 10.73L-36.27 8.71L-36.68 6.8L-36.98 4.87L-42.04 4.64L-42.3 -0.22L-37.29 -0.98L-37.19 -2.93L-36.98 -4.87L-41.81 -6.4L-40.8 -11.16L-35.76 -10.59L-35.16 -12.45L-34.46 -14.27L-38.73 -17L-36.52 -21.34L-31.8 -19.49L-30.74 -21.13L-29.59 -22.71L-33.01 -26.45L-29.75 -30.07L-25.68 -27.06L-24.22 -28.36L-22.71 -29.59L-25.04 -34.09L-20.96 -36.74L-17.8 -32.78L-16.06 -33.67L-14.27 -34.46L-15.37 -39.41L-10.73 -40.92L-8.71 -36.27L-6.8 -36.68L-4.87 -36.98L-4.64 -42.04L0.22 -42.3L0.98 -37.29L2.93 -37.19L4.87 -36.98L6.4 -41.81L11.16 -40.8L10.59 -35.76L12.45 -35.16L14.27 -34.46L17 -38.73L21.34 -36.52L19.49 -31.8L21.13 -30.74L22.71 -29.59L26.45 -33.01L30.07 -29.75L27.06 -25.68L28.36 -24.22L29.59 -22.71L34.09 -25.04L36.74 -20.96L32.78 -17.8L33.67 -16.06L34.46 -14.27L39.41 -15.37L40.92 -10.73L36.27 -8.71L36.68 -6.8L36.98 -4.87L42.04 -4.64L42.3 0.22L37.29 0.98ZM-30.3 0A30.3 30.3 0 1 0 30.3 0A30.3 30.3 0 1 0 -30.3 0Z" fill="inherit" fill-rule="evenodd"/>
-<g transform="rotate(3 0 0)">
-<path d="M-5 0L-3.5 -31.6H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(123 0 0)">
-<path d="M-5 0L-3.5 -31.6H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(243 0 0)">
-<path d="M-5 0L-3.5 -31.6H3.5L5 0Z" fill="inherit"/>
-</g>
-<circle cx="0" cy="0" r="12.42" fill="inherit"/>
-</g>
-<g id="gear2"><path d="M23.05 2.59L22.8 4.29L27.55 6.03L26.21 10.41L21.3 9.2L20.56 10.74L19.71 12.23L23.51 15.57L20.68 19.17L16.54 16.27L15.29 17.45L13.96 18.53L16.3 23.01L12.36 25.35L9.54 21.15L7.96 21.79L6.33 22.32L6.88 27.35L2.37 28.1L1.26 23.17L-0.45 23.2L-2.16 23.1L-3.46 27.99L-7.95 27.06L-7.19 22.06L-8.8 21.47L-10.36 20.76L-13.34 24.85L-17.18 22.36L-14.67 17.97L-15.96 16.84L-17.16 15.61L-21.41 18.35L-24.1 14.64L-20.17 11.46L-20.97 9.93L-21.64 8.36L-26.6 9.38L-27.76 4.95L-22.95 3.39L-23.14 1.69L-23.2 -0.02L-28.19 -0.86L-27.68 -5.41L-22.63 -5.13L-22.19 -6.78L-21.62 -8.4L-25.97 -10.99L-23.85 -15.05L-19.25 -12.95L-18.24 -14.34L-17.13 -15.65L-20.25 -19.63L-16.8 -22.65L-13.27 -19.03L-11.83 -19.96L-10.32 -20.78L-11.79 -25.62L-7.49 -27.19L-5.5 -22.54L-3.82 -22.88L-2.12 -23.1L-1.74 -28.15L2.84 -28.06L3.02 -23L4.71 -22.72L6.37 -22.31L8.54 -26.87L12.78 -25.14L11.12 -20.36L12.6 -19.48L14 -18.5L17.67 -21.97L21 -18.82L17.73 -14.97L18.78 -13.62L19.74 -12.19L24.42 -14.11L26.38 -9.97L21.94 -7.55L22.43 -5.91L22.81 -4.24L27.87 -4.33L28.2 0.24L23.18 0.88ZM-18.2 0A18.2 18.2 0 1 0 18.2 0A18.2 18.2 0 1 0 -18.2 0Z" fill="inherit" fill-rule="evenodd"/>
-<g transform="rotate(8 0 0)">
-<path d="M-5 0L-3.5 -19.5H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(128 0 0)">
-<path d="M-5 0L-3.5 -19.5H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(248 0 0)">
-<path d="M-5 0L-3.5 -19.5H3.5L5 0Z" fill="inherit"/>
-</g>
-<circle cx="0" cy="0" r="7.46" fill="inherit"/>
-</g>
+<clipPath id="window"><rect x="5.7" y="5.7" width="102.6" height="102.6" rx="15.5" fill="white"/>
+</clipPath>
+<path d="M99.17 64.31L110.41 67.06L110.53 67.87L100.48 73.62L110.87 78.73L110.81 79.54L99.76 83L108.81 90.22L108.57 91L97.04 92.01L104.33 101L103.93 101.72L92.45 100.22L97.63 110.57L97.09 111.18L86.2 107.25L89.03 118.47L88.37 118.95L78.58 112.77L78.94 124.34L78.19 124.67L69.96 116.52L67.82 127.9L67.02 128.06L60.73 118.34L56.19 128.99L55.38 128.98L51.33 118.13L44.61 127.56L43.81 127.36L42.19 115.9L33.6 123.67L32.86 123.3L33.74 111.76L23.68 117.5L23.04 116.99L26.38 105.9L15.33 109.34L14.81 108.71L20.46 98.6L8.92 99.58L8.55 98.85L16.24 90.19L4.76 88.67L4.56 87.88L13.93 81.07L3.04 77.12L3.02 76.3L13.63 71.67L3.85 65.47L4 64.67L15.36 62.42L7.14 54.27L7.46 53.51L19.04 53.76L12.76 44.03L13.24 43.37L24.49 46.1L20.45 35.25L21.06 34.7L31.46 39.79L29.85 28.32L30.56 27.91L39.63 35.12L40.52 23.58L41.3 23.33L48.61 32.32L51.96 21.24L52.78 21.17L57.98 31.51L63.64 21.41L64.45 21.52L67.3 32.74L75 24.09L75.77 24.37L76.15 35.94L85.53 29.15L86.22 29.59L84.1 40.97L94.72 36.35L95.3 36.93L90.78 47.59L102.14 45.37L102.59 46.05L95.88 55.49L107.46 55.76L107.74 56.53ZM92.89 77.84 A36 36 0 0 1 70.81 108.24 L65.53 91.98 A19 19 0 0 0 75.79 77.82ZM65.39 110.01 A36 36 0 0 1 29.65 98.41 L43.49 88.36 A19 19 0 0 0 60.12 93.74ZM26.3 93.8 A36 36 0 0 1 26.28 56.22 L40.12 66.28 A19 19 0 0 0 40.14 83.76ZM29.64 51.61 A36 36 0 0 1 65.37 39.99 L60.07 56.25 A19 19 0 0 0 43.46 61.67ZM70.79 41.75 A36 36 0 0 1 92.89 72.14 L75.78 72.13 A19 19 0 0 0 65.49 58Z" fill="inherit" id="main" fill-rule="evenodd"/>
+<path d="M43.31 114.78L50.95 116.34L51.07 116.9L44.73 121.44L51.97 124.35L51.99 124.91L44.93 128.25L51.54 132.4L51.46 132.96L43.92 134.99L49.68 140.25L49.5 140.79L41.72 141.44L46.45 147.65L46.18 148.14L38.41 147.39L41.95 154.34L41.59 154.78L34.09 152.65L36.33 160.13L35.9 160.49L28.89 157.06L29.77 164.82L29.28 165.1L22.99 160.47L22.47 168.26L21.94 168.45L16.58 162.77L14.68 170.34L14.12 170.43L9.86 163.89L6.63 171L6.07 170.99L3.05 163.79L-1.39 170.21L-1.95 170.1L-3.64 162.48L-9.15 168L-9.68 167.79L-9.98 160L-16.39 164.44L-16.87 164.14L-15.78 156.42L-22.88 159.65L-23.3 159.27L-20.84 151.86L-28.41 153.77L-28.76 153.32L-25.01 146.48L-32.8 147L-33.06 146.5L-28.15 140.43L-35.91 139.56L-36.08 139.02L-30.17 133.92L-37.64 131.68L-37.71 131.12L-30.98 127.16L-37.94 123.62L-37.9 123.05L-30.58 120.36L-36.79 115.63L-36.66 115.08L-28.97 113.74L-34.23 107.98L-34 107.46L-26.2 107.51L-30.35 100.91L-30.04 100.44L-22.37 101.88L-25.27 94.64L-24.88 94.24L-17.59 97.03L-19.15 89.38L-18.69 89.05L-12.02 93.1L-12.2 85.3L-11.68 85.06L-5.84 90.23L-4.62 82.53L-4.07 82.38L0.75 88.52L3.33 81.15L3.89 81.11L7.55 88L11.4 81.22L11.96 81.27L14.32 88.71L19.32 82.72L19.87 82.88L20.86 90.62L26.85 85.62L27.36 85.87L26.96 93.66L33.74 89.81L34.2 90.15L32.41 97.75L39.78 95.17L40.16 95.58L37.05 102.74L44.76 101.52L45.06 101.99L40.72 108.48L48.52 108.65L48.74 109.17Z" fill="inherit" id="lower0"/>
+<path d="M143.31 114.78L150.95 116.34L151.07 116.9L144.73 121.44L151.97 124.35L151.99 124.91L144.93 128.25L151.54 132.4L151.46 132.96L143.92 134.99L149.68 140.25L149.5 140.79L141.72 141.44L146.45 147.65L146.18 148.14L138.41 147.39L141.95 154.34L141.59 154.78L134.09 152.65L136.33 160.13L135.9 160.49L128.89 157.06L129.77 164.82L129.28 165.1L122.99 160.47L122.47 168.26L121.94 168.45L116.58 162.77L114.68 170.34L114.12 170.43L109.86 163.89L106.63 171L106.07 170.99L103.05 163.79L98.61 170.21L98.05 170.1L96.36 162.48L90.85 168L90.32 167.79L90.02 160L83.61 164.44L83.13 164.14L84.22 156.42L77.12 159.65L76.7 159.27L79.16 151.86L71.59 153.77L71.24 153.32L74.99 146.48L67.2 147L66.94 146.5L71.85 140.43L64.09 139.56L63.92 139.02L69.83 133.92L62.36 131.68L62.29 131.12L69.02 127.16L62.06 123.62L62.1 123.05L69.42 120.36L63.21 115.63L63.34 115.08L71.03 113.74L65.77 107.98L66 107.46L73.8 107.51L69.65 100.91L69.96 100.44L77.63 101.88L74.73 94.64L75.12 94.24L82.41 97.03L80.85 89.38L81.31 89.05L87.98 93.1L87.8 85.3L88.32 85.06L94.16 90.23L95.38 82.53L95.93 82.38L100.75 88.52L103.33 81.15L103.89 81.11L107.55 88L111.4 81.22L111.96 81.27L114.32 88.71L119.32 82.72L119.87 82.88L120.86 90.62L126.85 85.62L127.36 85.87L126.96 93.66L133.74 89.81L134.2 90.15L132.41 97.75L139.78 95.17L140.16 95.58L137.05 102.74L144.76 101.52L145.06 101.99L140.72 108.48L148.52 108.65L148.74 109.17Z" fill="inherit" id="lower1"/>
 <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".78"/><stop offset="100%" stop-color="#fff" stop-opacity=".35"/></linearGradient>
 <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".88"/><stop offset="50%" stop-color="#fff" stop-opacity=".08"/><stop offset="100%" stop-color="#000" stop-opacity=".3"/></linearGradient>
 </defs>
-<rect x="0" y="0" width="114" height="114" fill="url(#plate)"/>
-<rect x="6" y="7.5" width="102" height="102" rx="15" fill="#f7f7fa"/>
-<rect x="6" y="6" width="102" height="102" rx="15" fill="url(#panel)" stroke="#414347"/>
-<rect x="6" y="6" width="102" height="102" rx="15" fill="url(#mesh)"/>
-<g clip-path="url(#frame)">
-<g transform="translate(94 15)">
-<use xlink:href="#gear0" x="0.7" y="2.8" fill="#090909" stroke="#050505" stroke-width="1.5" opacity=".72"/>
-<use xlink:href="#gear0" x="0" y="1.1" fill="#1a1a1c" stroke="#131416" stroke-width="1.5"/>
-<path d="M22.39 -0.49L22.36 1.27L27.29 2.41L26.47 7.07L21.45 6.46L20.88 8.12L20.18 9.73L24.29 12.67L21.75 16.66L17.35 14.17L16.18 15.49L14.92 16.71L17.59 21L13.72 23.72L10.6 19.73L9.02 20.5L7.39 21.15L8.22 26.14L3.6 27.16L2.24 22.29L0.49 22.39L-1.27 22.36L-2.41 27.29L-7.07 26.47L-6.46 21.45L-8.12 20.88L-9.73 20.18L-12.67 24.29L-16.66 21.75L-14.17 17.35L-15.49 16.18L-16.71 14.92L-21 17.59L-23.72 13.72L-19.73 10.6L-20.5 9.02L-21.15 7.39L-26.14 8.22L-27.16 3.6L-22.29 2.24L-22.39 0.49L-22.36 -1.27L-27.29 -2.41L-26.47 -7.07L-21.45 -6.46L-20.88 -8.12L-20.18 -9.73L-24.29 -12.67L-21.75 -16.66L-17.35 -14.17L-16.18 -15.49L-14.92 -16.71L-17.59 -21L-13.72 -23.72L-10.6 -19.73L-9.02 -20.5L-7.39 -21.15L-8.22 -26.14L-3.6 -27.16L-2.24 -22.29L-0.49 -22.39L1.27 -22.36L2.41 -27.29L7.07 -26.47L6.46 -21.45L8.12 -20.88L9.73 -20.18L12.67 -24.29L16.66 -21.75L14.17 -17.35L15.49 -16.18L16.71 -14.92L21 -17.59L23.72 -13.72L19.73 -10.6L20.5 -9.02L21.15 -7.39L26.14 -8.22L27.16 -3.6L22.29 -2.24ZM-17.4 0A17.4 17.4 0 1 0 17.4 0A17.4 17.4 0 1 0 -17.4 0Z" fill="url(#material)" fill-rule="evenodd" stroke="url(#bevel)" stroke-width="1.7"/>
-<circle cx="0" cy="0" r="18.1" fill="none" stroke="url(#hub)" stroke-width="1.5"/>
-<g fill="url(#material)" stroke="url(#bevel)" stroke-width="1">
-<g transform="rotate(1 0 0)">
-<path d="M-5 0L-3.5 -18.7H3.5L5 0Z" fill="inherit"/>
+<rect x="0" y="0" width="114" height="114" fill="url(#frame)"/>
+<rect x="3.7" y="3.7" width="106.6" height="106.6" rx="17" fill="none" stroke="url(#shadow)" stroke-width="1.5"/>
+<rect x="5" y="5" width="104" height="104" rx="15.8" fill="url(#plate)" stroke="#222" stroke-width="1.5"/>
+<g clip-path="url(#window)">
+<rect x="4" y="4" width="106" height="106" fill="url(#mesh)" opacity=".81"/>
+<use xlink:href="#main" x="0" y="1.6" fill="#000" stroke="#111" opacity=".83"/>
+<use xlink:href="#main" x="0" y="0" fill="url(#spokes)"/>
+<circle cx="57" cy="75.7" r="21.5" fill="#0b0b0b" opacity=".6"/>
+<circle cx="57" cy="75" r="21.2" fill="url(#hub)"/>
+<circle cx="57" cy="75" r="7.7" fill="url(#groove)"/>
+<circle cx="57" cy="74.6" r="6.5" fill="url(#rivet)"/>
+<circle cx="57.5" cy="75" r="2.6" fill="#ccc" opacity=".48"/>
+<use xlink:href="#lower0" x="0" y="1" fill="#121212" stroke="#161616" stroke-width="2.4"/>
+<use xlink:href="#lower0" x="0" y="0" fill="url(#small)"/>
+<circle cx="7" cy="126" r="31" fill="url(#inner)" stroke="#222" stroke-width="1.5"/>
+<use xlink:href="#lower1" x="0" y="1" fill="#121212" stroke="#161616" stroke-width="2.4"/>
+<use xlink:href="#lower1" x="0" y="0" fill="url(#small)"/>
+<circle cx="107" cy="126" r="31" fill="url(#inner)" stroke="#222" stroke-width="1.5"/>
 </g>
-<g transform="rotate(121 0 0)">
-<path d="M-5 0L-3.5 -18.7H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(241 0 0)">
-<path d="M-5 0L-3.5 -18.7H3.5L5 0Z" fill="inherit"/>
-</g>
-</g>
-<circle cx="0" cy="0" r="6.96" fill="url(#material)" stroke="url(#bevel)" stroke-width="1.3"/>
-<circle cx="0" cy="0" r="4.52" fill="url(#hub)"/>
-<circle cx="0" cy="0" r="3.48" fill="#252629"/>
-<circle cx="0" cy="0" r="2.71" fill="url(#metal)"/>
-<circle cx="0" cy="0" r="1.98" fill="#55585a"/>
-</g>
-<g transform="translate(38 47)">
-<use xlink:href="#gear1" x="0.7" y="2.8" fill="#090909" stroke="#050505" stroke-width="1.5" opacity=".72"/>
-<use xlink:href="#gear1" x="0" y="1.1" fill="#1a1a1c" stroke="#131416" stroke-width="1.5"/>
-<path d="M37.19 2.93L36.98 4.87L41.81 6.4L40.8 11.16L35.76 10.59L35.16 12.45L34.46 14.27L38.73 17L36.52 21.34L31.8 19.49L30.74 21.13L29.59 22.71L33.01 26.45L29.75 30.07L25.68 27.06L24.22 28.36L22.71 29.59L25.04 34.09L20.96 36.74L17.8 32.78L16.06 33.67L14.27 34.46L15.37 39.41L10.73 40.92L8.71 36.27L6.8 36.68L4.87 36.98L4.64 42.04L-0.22 42.3L-0.98 37.29L-2.93 37.19L-4.87 36.98L-6.4 41.81L-11.16 40.8L-10.59 35.76L-12.45 35.16L-14.27 34.46L-17 38.73L-21.34 36.52L-19.49 31.8L-21.13 30.74L-22.71 29.59L-26.45 33.01L-30.07 29.75L-27.06 25.68L-28.36 24.22L-29.59 22.71L-34.09 25.04L-36.74 20.96L-32.78 17.8L-33.67 16.06L-34.46 14.27L-39.41 15.37L-40.92 10.73L-36.27 8.71L-36.68 6.8L-36.98 4.87L-42.04 4.64L-42.3 -0.22L-37.29 -0.98L-37.19 -2.93L-36.98 -4.87L-41.81 -6.4L-40.8 -11.16L-35.76 -10.59L-35.16 -12.45L-34.46 -14.27L-38.73 -17L-36.52 -21.34L-31.8 -19.49L-30.74 -21.13L-29.59 -22.71L-33.01 -26.45L-29.75 -30.07L-25.68 -27.06L-24.22 -28.36L-22.71 -29.59L-25.04 -34.09L-20.96 -36.74L-17.8 -32.78L-16.06 -33.67L-14.27 -34.46L-15.37 -39.41L-10.73 -40.92L-8.71 -36.27L-6.8 -36.68L-4.87 -36.98L-4.64 -42.04L0.22 -42.3L0.98 -37.29L2.93 -37.19L4.87 -36.98L6.4 -41.81L11.16 -40.8L10.59 -35.76L12.45 -35.16L14.27 -34.46L17 -38.73L21.34 -36.52L19.49 -31.8L21.13 -30.74L22.71 -29.59L26.45 -33.01L30.07 -29.75L27.06 -25.68L28.36 -24.22L29.59 -22.71L34.09 -25.04L36.74 -20.96L32.78 -17.8L33.67 -16.06L34.46 -14.27L39.41 -15.37L40.92 -10.73L36.27 -8.71L36.68 -6.8L36.98 -4.87L42.04 -4.64L42.3 0.22L37.29 0.98ZM-30.3 0A30.3 30.3 0 1 0 30.3 0A30.3 30.3 0 1 0 -30.3 0Z" fill="url(#material)" fill-rule="evenodd" stroke="url(#bevel)" stroke-width="1.7"/>
-<circle cx="0" cy="0" r="31" fill="none" stroke="url(#hub)" stroke-width="1.5"/>
-<g fill="url(#material)" stroke="url(#bevel)" stroke-width="1">
-<g transform="rotate(3 0 0)">
-<path d="M-5 0L-3.5 -31.6H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(123 0 0)">
-<path d="M-5 0L-3.5 -31.6H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(243 0 0)">
-<path d="M-5 0L-3.5 -31.6H3.5L5 0Z" fill="inherit"/>
-</g>
-</g>
-<circle cx="0" cy="0" r="12.12" fill="url(#material)" stroke="url(#bevel)" stroke-width="1.3"/>
-<circle cx="0" cy="0" r="7.88" fill="url(#hub)"/>
-<circle cx="0" cy="0" r="6.06" fill="#252629"/>
-<circle cx="0" cy="0" r="4.73" fill="url(#metal)"/>
-<circle cx="0" cy="0" r="3.45" fill="#55585a"/>
-</g>
-<g transform="translate(82 95)">
-<use xlink:href="#gear2" x="0.7" y="2.8" fill="#090909" stroke="#050505" stroke-width="1.5" opacity=".72"/>
-<use xlink:href="#gear2" x="0" y="1.1" fill="#1a1a1c" stroke="#131416" stroke-width="1.5"/>
-<path d="M23.05 2.59L22.8 4.29L27.55 6.03L26.21 10.41L21.3 9.2L20.56 10.74L19.71 12.23L23.51 15.57L20.68 19.17L16.54 16.27L15.29 17.45L13.96 18.53L16.3 23.01L12.36 25.35L9.54 21.15L7.96 21.79L6.33 22.32L6.88 27.35L2.37 28.1L1.26 23.17L-0.45 23.2L-2.16 23.1L-3.46 27.99L-7.95 27.06L-7.19 22.06L-8.8 21.47L-10.36 20.76L-13.34 24.85L-17.18 22.36L-14.67 17.97L-15.96 16.84L-17.16 15.61L-21.41 18.35L-24.1 14.64L-20.17 11.46L-20.97 9.93L-21.64 8.36L-26.6 9.38L-27.76 4.95L-22.95 3.39L-23.14 1.69L-23.2 -0.02L-28.19 -0.86L-27.68 -5.41L-22.63 -5.13L-22.19 -6.78L-21.62 -8.4L-25.97 -10.99L-23.85 -15.05L-19.25 -12.95L-18.24 -14.34L-17.13 -15.65L-20.25 -19.63L-16.8 -22.65L-13.27 -19.03L-11.83 -19.96L-10.32 -20.78L-11.79 -25.62L-7.49 -27.19L-5.5 -22.54L-3.82 -22.88L-2.12 -23.1L-1.74 -28.15L2.84 -28.06L3.02 -23L4.71 -22.72L6.37 -22.31L8.54 -26.87L12.78 -25.14L11.12 -20.36L12.6 -19.48L14 -18.5L17.67 -21.97L21 -18.82L17.73 -14.97L18.78 -13.62L19.74 -12.19L24.42 -14.11L26.38 -9.97L21.94 -7.55L22.43 -5.91L22.81 -4.24L27.87 -4.33L28.2 0.24L23.18 0.88ZM-18.2 0A18.2 18.2 0 1 0 18.2 0A18.2 18.2 0 1 0 -18.2 0Z" fill="url(#material)" fill-rule="evenodd" stroke="url(#bevel)" stroke-width="1.7"/>
-<circle cx="0" cy="0" r="18.9" fill="none" stroke="url(#hub)" stroke-width="1.5"/>
-<g fill="url(#material)" stroke="url(#bevel)" stroke-width="1">
-<g transform="rotate(8 0 0)">
-<path d="M-5 0L-3.5 -19.5H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(128 0 0)">
-<path d="M-5 0L-3.5 -19.5H3.5L5 0Z" fill="inherit"/>
-</g>
-<g transform="rotate(248 0 0)">
-<path d="M-5 0L-3.5 -19.5H3.5L5 0Z" fill="inherit"/>
-</g>
-</g>
-<circle cx="0" cy="0" r="7.28" fill="url(#material)" stroke="url(#bevel)" stroke-width="1.3"/>
-<circle cx="0" cy="0" r="4.73" fill="url(#hub)"/>
-<circle cx="0" cy="0" r="3.64" fill="#252629"/>
-<circle cx="0" cy="0" r="2.84" fill="url(#metal)"/>
-<circle cx="0" cy="0" r="2.07" fill="#55585a"/>
-</g>
-</g>
-<rect x="5.7" y="5.7" width="102.6" height="102.6" rx="15" fill="none" stroke="#272727" stroke-width="1.3"/>
-<path d="M0 0H114V51 Q57 71 0 51Z" fill="url(#gloss)" opacity="0.19"/>
+<rect x="4.8" y="4.8" width="104.4" height="104.4" rx="16.7" fill="none" stroke="url(#shadow)" stroke-width="1.6"/>
+<path d="M0 0H114V51 Q57 71 0 51Z" fill="url(#gloss)" opacity="0.41"/>
 <rect x="0.6" y="0.6" width="112.8" height="112.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.2" opacity="0.75"/>
 </svg>

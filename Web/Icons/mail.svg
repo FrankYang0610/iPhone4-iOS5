@@ -1,19 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 114" width="114" height="114">
-<defs>
-<linearGradient id="base" x2="0" y2="1"><stop offset="0" stop-color="#1255ab"/><stop offset="0.42" stop-color="#1c80df"/><stop offset="1" stop-color="#9beafd"/></linearGradient>
-<linearGradient id="paper" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.7" stop-color="#f4f8fe"/><stop offset="1" stop-color="#d7e6fa"/></linearGradient>
-
-<linearGradient id="shine" x2="0" y2="1"><stop stop-color="white" stop-opacity=".59"/><stop offset="1" stop-color="white" stop-opacity=".14"/></linearGradient>
-
-</defs>
-<rect width="114" height="114" fill="url(#base)"/>
-
-<g>
-<rect x="12" y="28" width="90" height="59" rx="3" fill="url(#paper)"/>
-<path d="M12 86L57 49L102 86Z" fill="#fff" stroke="#428bc4" stroke-width="1.3"/>
-<path d="M11 31L54 69Q57 71 60 69L103 31" fill="#559cde" opacity=".75"/>
-<path d="M12 29L54 64Q57 66 60 64L102 29" fill="#fff" stroke="#438ddd" stroke-width="1.5"/>
-</g>
-<path fill="url(#shine)" d="M0 0H114V51Q57 35 0 51Z"/>
-<rect x="1" y="1" width="112" height="112" rx="19" fill="none" stroke="white" opacity=".28" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#1c83df"/><stop offset=".51" stop-color="#1175d8"/><stop offset=".88" stop-color="#67c7fb"/><stop offset="1" stop-color="#b4f2ff"/>
+    </linearGradient>
+    <radialGradient id="mist">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".71"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="envelope" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".65" stop-color="#f9fbff"/><stop offset="1" stop-color="#dfe5ed"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="0" y2="1">
+      <stop stop-color="#778da6"/><stop offset=".6" stop-color="#444d56"/><stop offset="1" stop-color="#4a4f57"/>
+    </linearGradient>
+    <g id="cloud" fill="url(#mist)">
+      <ellipse cx="10" cy="4" rx="26" ry="9"/><ellipse cx="24" cy="-3" rx="15" ry="9"/>
+      <ellipse cx="33" cy="3" rx="14" ry="8"/><ellipse cx="45" cy="4" rx="20" ry="7"/>
+      <ellipse cx="3" cy="-3" rx="16" ry="10"/><ellipse cx="18" cy="-11" rx="9" ry="5"/>
+    </g>
+    <linearGradient id="gloss" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".67"/><stop offset=".78" stop-color="#fff" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#sky)"/>
+  <use xlink:href="#cloud" transform="translate(-13 95) rotate(25) scale(1.4)"/>
+  <use xlink:href="#cloud" transform="translate(29 103) scale(.95 .9)" opacity=".66"/>
+  <use xlink:href="#cloud" transform="translate(94 68) rotate(-15) scale(.8)" opacity=".72"/>
+  <use xlink:href="#cloud" transform="translate(78 93) rotate(13) scale(.74 .95)" opacity=".57"/>
+  <rect x="18" y="34" width="78" height="52" rx="4" fill="#123767" opacity=".18"/>
+  <rect x="19" y="34" width="76" height="50" rx="2.5" fill="#0a3c76" opacity=".44"/>
+  <rect x="20" y="33" width="74" height="49" rx="1.8" fill="url(#envelope)"/>
+  <path d="M21 81L57 48L93 81" fill="#fff" stroke="#9ea8b3" stroke-width="1.3"/>
+  <path d="M20 34L53 65Q57 68 61 65L94 34V33H20Z" fill="#687782" opacity=".32"/>
+  <path d="M20 34L53.5 63.4Q57 66.5 60.5 63.4L94 34V33H20Z" fill="url(#fold)"/>
+  <path d="M20 34L54.5 60.3Q57 62.1 59.5 60.3L94 34V33H20Z" fill="url(#envelope)"/>
+  <path d="M0 0H114V45Q57 69 0 45Z" fill="url(#gloss)"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
 </svg>

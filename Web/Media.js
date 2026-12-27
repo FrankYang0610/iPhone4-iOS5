@@ -13,8 +13,13 @@
   const duration = ms => [Math.floor(ms/60000),Math.floor(ms/1000)%60].map(n => String(n).padStart(2,'0')).join(':');
   const name = i => ['Silver Lake','Last Light','Moonrise'][i];
   const symbol = (path,w=22) => `<svg width="${w}" height="${w}" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${path}"/></svg>`;
-  const camera = symbol('M2 8h6l3-4h10l3 4h6v19H2zm14 2a7 7 0 1 0 .01 0m0 2a5 5 0 1 1-.01 0');
-  const movie = symbol('M1 7h20v18H1zm22 6 8-5v16l-8-5z');
+  const camera = symbol('M1 10Q1 7 4 7H8L11 4H21L24 7H28Q31 7 31 10V25Q31 28 28 28H4Q1 28 1 25ZM16 9A7.5 7.5 0 1 0 16 24A7.5 7.5 0 1 0 16 9ZM16 12A4.5 4.5 0 1 0 16 21A4.5 4.5 0 1 0 16 12Z');
+  const movie = symbol('M1 10Q1 7 4 7H18Q21 7 21 10V22Q21 25 18 25H4Q1 25 1 22ZM23 13L31 6V26L23 19Z');
+  const lightning = '<svg width="14" height="19" viewBox="0 0 14 19" aria-hidden="true"><path fill="currentColor" d="M11.4 0L.1 10.6H6L2.8 19L14 7.8H8Z"/></svg>';
+  const flipCamera = `<svg width="45" height="23" viewBox="0 0 45 23" aria-hidden="true">
+    <path fill="currentColor" fill-rule="evenodd" d="M13 4Q13 2 15 2H18L20 0H25L27 2H30Q32 2 32 4V12Q32 14 30 14H15Q13 14 13 12ZM22.5 3A4.5 4.5 0 1 0 22.5 12A4.5 4.5 0 1 0 22.5 3ZM22.5 5A2.5 2.5 0 1 0 22.5 10A2.5 2.5 0 1 0 22.5 5Z"/>
+    <path fill="currentColor" d="M11 8C-3 10-4 18 11 20V23L18 18 11 13V16C0 15 1 12 11 10ZM28 17C45 16 44 12 39 11V14L33 10 39 5V8C50 13 45 20 28 20Z"/>
+  </svg>`;
   const play = symbol('M7 3v26l21-13z');
   const trash = symbol('M9 4h4V1h6v3h5v2h4v2H4V6h5zm-2 7h18l-2 19H9zm5 3v12h2V14zm6 0v12h2V14z');
   const button = (key,label,content,cls='') => `<button type="button" aria-label="${label}" class="${cls}" data-media="${key}">${content}</button>`;
@@ -110,7 +115,8 @@
     return canvas;
   }
 
-  function paint(canvas, scene, ms) {
+  function paint(canvas, scene, ms, hdr=false) {
+    canvas.classList.toggle('me-enhanced',hdr);
     const c=canvas.getContext('2d');
     c.setTransform(canvas.width/320,0,0,canvas.height/400,0,0);
     c.drawImage(landscape(scene),0,0,320,400);
@@ -135,35 +141,73 @@
   let pending = null;
 
   function cameraApp(ctx) {
-    let scene=0, grid=false, flash=true, video=false, start=0, recording=0;
+    let scene=0, video=false, start=0, recording=0;
+    let grid=stored('grid',false), hdr=stored('hdr',false), flash=stored('flash','Off');
     const now=()=>performance.now();
     function render() {
       ctx.show(`<div class="me-view">${preview}<div class="me-focus"></div><div class="me-grid" hidden></div><div class="me-white"></div>
-        <div class="me-options">${button('flash','Flash','ϟ On')}${button('grid','Toggle grid','Grid')}${button('scene','Switch view','↺')}</div>
+        <div class="me-options">${button('flash','Flash',lightning+'<span></span>')}${button('options','Options','Options')}${button('scene','Switch camera',flipCamera)}</div>
+        <div class="me-flash-menu" hidden>${lightning}${['Auto','On','Off'].map(mode=>button(mode,mode,mode)).join('')}</div>
+        <div class="me-camera-menu" hidden>${button('grid','Grid','Grid<i></i>')}${button('hdr','HDR','HDR<i></i>')}</div>
+        <span class="me-hdr" hidden>HDR On</span>
         <span class="me-running" hidden></span></div>
         <div class="me-camera-controls">${button('latest','Photos','<canvas width="92" height="115"></canvas>')}
         ${button('shutter','Shutter',camera)}${button('mode','Switch camera mode',camera+movie+'<i></i>')}</div>`);
-      refreshThumb(); update();
+      setMenu(); refreshThumb(); update();
+    }
+    function setMenu(panel='') {
+      const showOptions=panel==='options';
+      ctx.$('.me-options').hidden=panel==='flash';
+      ctx.$('.me-flash-menu').hidden=panel!=='flash';
+      ctx.$('.me-camera-menu').hidden=!showOptions;
+      ctx.$('[data-media=flash] span').textContent=flash;
+      ctx.$('.me-options').classList.toggle('expanded',showOptions);
+      for(const el of ctx.$root.querySelectorAll('.me-flash-menu button')) {
+        el.setAttribute('aria-pressed',el.dataset.media===flash);
+      }
+      const options=ctx.$('[data-media=options]');
+      options.hidden=video;
+      options.textContent=showOptions?'Done':'Options';
+      options.setAttribute('aria-expanded',showOptions);
+      ctx.$('.me-grid').hidden=!grid;
+      ctx.$('.me-hdr').hidden=video||!hdr;
+      for(const [feature,enabled] of [['grid',grid],['hdr',hdr]]) {
+        const control=ctx.$('[data-media='+feature+']');
+        control.setAttribute('aria-pressed',enabled);
+        control.querySelector('i').textContent=enabled?'ON':'OFF';
+      }
     }
     function refreshThumb() {
       const item=roll.at(-1);
-      if (item) paint(ctx.$('.me-camera-controls canvas'),item.scene,item.t);
+      if (item) paint(ctx.$('.me-camera-controls canvas'),item.scene,item.t,item.hdr);
     }
     function update() {
-      paint(ctx.$('.me-view canvas'),scene,now()-start);
-      if (recording) ctx.$('.me-running').textContent='● '+duration(now()-recording);
+      paint(ctx.$('.me-view canvas'),scene,now()-start,hdr && !video);
+      if (recording) ctx.$('.me-running').textContent=duration(now()-recording);
     }
     ctx.action = (key,target) => {
       if(recording && key!=='shutter') return;
-      if (key==='grid') {
-        grid=!grid; ctx.$('.me-grid').hidden=!grid; target.textContent=grid?'Grid On':'Grid';
+      if (key==='options') return setMenu(ctx.$('.me-camera-menu').hidden?'options':'');
+      if (key==='flash') return setMenu('flash');
+      if (key==='grid' || key==='hdr') {
+        if (key==='grid') { grid=!grid; save('grid',grid); }
+        else {
+          hdr=!hdr; save('hdr',hdr);
+          if (hdr) { flash='Off'; save('flash',flash); }
+        }
+        return setMenu('options');
       }
-      if (key==='flash') { flash=!flash; target.textContent=flash?'ϟ On':'ϟ Off'; }
+      if (['Auto','On','Off'].includes(key)) {
+        flash=key; save('flash',flash);
+        if (flash!=='Off') { hdr=false; save('hdr',false); }
+      }
+      setMenu();
       if (key==='scene') { scene=(scene+1)%3; update(); }
       if (key==='latest') { pending=roll.at(-1); window.PhoneUI.launch('photos'); }
       if (key==='mode') {
         video=!video; target.classList.toggle('video',video);
         ctx.$('[data-media=shutter]').innerHTML=video?'<i></i>':camera;
+        setMenu();
       }
       if (key==='shutter') {
         if(video && !recording) {
@@ -174,13 +218,16 @@
           shot.ms=Math.max(1000,now()-recording);
           recording=0; ctx.$('.me-running').hidden=true; target.classList.remove('recording');
         } else {
-          ctx.$('.me-white').animate([{opacity:flash?1:.5,background:flash?'white':'black'},{opacity:0}],340);
+          shot.hdr=hdr;
+          const lit=flash==='On'||(flash==='Auto' && scene===2);
+          ctx.$('.me-white').animate([{opacity:lit?1:.5,background:lit?'white':'black'},{opacity:0}],280);
         }
         roll.push(shot); save('roll',roll); refreshThumb();
       }
     };
     ctx.$root.addEventListener('click',e=>{
       if (!e.target.matches('.me-view canvas')) return;
+      if (!ctx.$('.me-camera-menu').hidden || !ctx.$('.me-flash-menu').hidden) return setMenu();
       const box=e.target.getBoundingClientRect(), focus=ctx.$('.me-focus');
       focus.style.left=(e.clientX-box.left)/box.width*100+'%';
       focus.style.top=(e.clientY-box.top)/box.height*100+'%';
@@ -203,7 +250,7 @@
         (videos?'<b>'+name(s.scene)+'</b>':'')+(s.ms?'<span>▷ '+duration(s.ms)+'</span>':''))).join('');
       ctx.show(bar(title,'',capture)+'<div class="me-roll">'+rows+
         (set.length?'':'<p>No '+(videos?'Videos':'Photos')+'</p>')+'</div><div class="me-footer">'+set.length+' '+(set.length===1?'Item':'Items')+'</div>');
-      ctx.$root.querySelectorAll('canvas').forEach((el,i)=>paint(el,set[i].scene,set[i].t));
+      ctx.$root.querySelectorAll('canvas').forEach((el,i)=>paint(el,set[i].scene,set[i].t,set[i].hdr));
     }
     function display(s) {
       selected=s; playing=false; position=0;
@@ -212,7 +259,7 @@
         ${bar((items().indexOf(s)+1)+' of '+count,button('back',title,title),button('trash','Delete',trash))}
         <div class="me-footer">${button('prev','Previous','◀')}${s.ms?button('play','Play',play):name(s.scene)}${button('next','Next','▶')}</div>
         ${s.ms?'<progress value="0" max="'+s.ms+'"></progress>':''}</div>`);
-      paint(ctx.$('canvas'),s.scene,s.t);
+      paint(ctx.$('canvas'),s.scene,s.t,s.hdr);
     }
     function togglePlay() {
       playing=!playing;

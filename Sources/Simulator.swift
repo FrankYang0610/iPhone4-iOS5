@@ -23,6 +23,8 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         withExtendedLifetime(delegate) { app.run() }
     }
 
+    private let maps = MapServices()
+    private let browser = MobileBrowser()
     private var window: DeviceWindow!
     private let hardware = HardwareView(frame: NSRect(x: 0, y: 0, width: 388, height: 752))
     private var display: DisplayView!
@@ -44,6 +46,9 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         window.collectionBehavior = [.fullScreenNone]
         window.setAccessibilityLabel("iPhone 4 simulator")
         let config = WKWebViewConfiguration()
+        config.applicationNameForUserAgent = "iPhone4-iOS5/0.2"
+        config.userContentController.addScriptMessageHandler(browser, contentWorld:.page, name:"browser")
+        config.userContentController.addScriptMessageHandler(maps, contentWorld: .page, name: "maps")
         #if DEBUG
         if CommandLine.arguments.contains("--verify") { config.websiteDataStore = .nonPersistent() }
         #endif
@@ -63,11 +68,10 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         window.makeKeyAndOrderFront(nil)
         window.makeFirstResponder(display)
         NSApp.activate(ignoringOtherApps: true)
-        let root = Bundle.main.resourceURL!.appendingPathComponent("Web", isDirectory: true)
-        display.loadFileURL(root.appendingPathComponent("index.html"), allowingReadAccessTo: root)
+        display.loadFileURL(MapServices.page, allowingReadAccessTo: MapServices.page.deletingLastPathComponent())
         #if DEBUG
         if CommandLine.arguments.contains("--verify") {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 45) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 90) {
                 fputs("Simulator verification timed out\n", stderr)
                 exit(1)
             }
@@ -83,14 +87,33 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         hasLaunched = true
+        if !CommandLine.arguments.contains("--verify") && !Artwork.saved.isEmpty {
+            applyArtwork(Artwork.saved)
+        }
         #if DEBUG
         if CommandLine.arguments.contains("--verify") {
-            Task { await SmokeTest.run(webView: webView, hardware: hardware) }
+            Task { await SmokeTest.run(webView: webView, hardware: hardware, browser: browser) }
         }
         #endif
     }
 
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        let url = navigationAction.request.url
+        if url?.standardizedFileURL == MapServices.page.standardizedFileURL {
+            return decisionHandler(.allow)
+        }
+        let credits = ["https://openfreemap.org/", "https://openmaptiles.org/",
+                       "https://www.openstreetmap.org/copyright"]
+        if navigationAction.navigationType == .linkActivated, let url, credits.contains(url.absoluteString) {
+            NSWorkspace.shared.open(url)
+        }
+        decisionHandler(.cancel)
+    }
+
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        browser.hide()
+        maps.cancel()
         hasLaunched = false
         webView.reload()
     }
@@ -115,6 +138,7 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         display.frame = NSRect(x: round(34 * scale), y: round(136 * scale),
                                width: 320 * scale, height: 480 * scale)
         display.pageZoom = scale
+        browser.layout()
         window.invalidateShadow()
         for item in sizeMenu.items { item.state = item.tag == index ? .on : .off }
     }
@@ -128,22 +152,56 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         if let event = sender.representedObject as? String { send(event) }
     }
 
+    private func applyArtwork(_ images: [String:Data]) {
+        let values = images.mapValues { "data:image/png;base64," + $0.base64EncodedString() }
+        display.callAsyncJavaScript("PhoneUI.setArtwork(images)", arguments:["images":values],
+                                    in:nil,in:.page,completionHandler:nil)
+    }
+
+    @objc private func importArtwork(_ sender: NSMenuItem) {
+        let screenshot = sender.tag == 1
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.png]
+        panel.allowsMultipleSelection = !screenshot
+        panel.message = screenshot
+            ? "Select a 640 × 960 PNG of the default iOS 5 first page without badges. Calendar stays live."
+            : "Select 114 × 114 app PNGs named after their apps, or a 640 × 960 Wallpaper.png."
+        panel.beginSheetModal(for:window) { [weak self] response in
+            guard response == .OK, let self else { return }
+            let incoming = Artwork.importFiles(panel.urls,screenshot:screenshot)
+            if incoming.isEmpty {
+                let alert = NSAlert()
+                alert.messageText = "No compatible artwork"
+                alert.informativeText = panel.message
+                alert.beginSheetModal(for:self.window)
+                return
+            }
+            let images = Artwork.saved.merging(incoming) { _, new in new }
+            UserDefaults.standard.set(images,forKey:Artwork.key)
+            self.applyArtwork(images)
+        }
+    }
+
+    @objc private func useBuiltInArtwork() {
+        UserDefaults.standard.removeObject(forKey:Artwork.key)
+        applyArtwork([:])
+    }
+
     @objc private func saveScreenshot() {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = "iPhone 4.png"
         panel.allowedContentTypes = [.png]
         panel.beginSheetModal(for: window) { [weak self] response in
             guard let self, response == .OK, let url = panel.url else { return }
-            let config = WKSnapshotConfiguration()
-            config.snapshotWidth = NSNumber(value: 640 / Double(self.window.backingScaleFactor))
-            self.display.takeSnapshot(with: config) { image, error in
-                if let error { NSApp.presentError(error); return }
-                guard let data = image?.tiffRepresentation,
-                      let png = NSBitmapImageRep(data: data)?.representation(using: .png, properties: [:]) else {
-                    NSApp.presentError(CocoaError(.fileWriteUnknown))
-                    return
-                }
-                do { try png.write(to: url) } catch { NSApp.presentError(error) }
+            Task {
+                do {
+                    let image = try await self.browser.snapshot(of:self.display)
+                    guard let data = image.tiffRepresentation,
+                          let png = NSBitmapImageRep(data:data)?.representation(using:.png,properties:[:]) else {
+                        throw CocoaError(.fileWriteUnknown)
+                    }
+                    try png.write(to:url,options:.atomic)
+                } catch { NSApp.presentError(error) }
             }
         }
     }
@@ -163,6 +221,13 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         app.addItem(withTitle: "Quit iPhone 4", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         let file = submenu("File")
         file.addItem(withTitle: "Save Screenshot…", action: #selector(saveScreenshot), keyEquivalent: "s").target = self
+        file.addItem(.separator())
+        let icons = file.addItem(withTitle:"Import Icons from Home Screen…",action:#selector(importArtwork(_:)),keyEquivalent:"")
+        icons.target = self
+        icons.tag = 1
+        file.addItem(withTitle:"Import Artwork Files…",action:#selector(importArtwork(_:)),keyEquivalent:"").target = self
+        file.addItem(withTitle:"Restore Built-in Artwork",action:#selector(useBuiltInArtwork),keyEquivalent:"").target = self
+        file.addItem(.separator())
         file.addItem(withTitle: "Close", action: #selector(NSWindow.close), keyEquivalent: "w").target = nil
         let edit = submenu("Edit")
         for (title, key, action) in [("Undo", "z", "undo:"), ("Redo", "Z", "redo:"), ("Cut", "x", "cut:"),

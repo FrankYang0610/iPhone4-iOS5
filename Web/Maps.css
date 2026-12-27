@@ -1,0 +1,49 @@
+.extras .map-search { position:relative; z-index:2; padding:0 6px; box-shadow:0 1px 3px #0006,inset 0 1px #fff9,inset 0 -1px #384b67 }
+.extras .map-search input { width:238px; padding-right:31px; font-size:15px; border:1px solid #4d6481 }
+.extras .map-search .map-book { position:absolute; right:81px; top:8px; width:28px; height:28px; padding:4px; fill:#496994 }
+.extras .map-search .map-book svg { filter:drop-shadow(0 1px 1px #fff) }
+.extras .map-search .map-go { width:64px; padding:0 }
+.extras .map-window { width:320px; height:372px; position:relative; overflow:hidden; background:#eee9dc }
+.extras .map-bed { position:absolute; inset:0; background:linear-gradient(90deg,#a79e881f 1px,transparent 1px),linear-gradient(#a79e881f 1px,transparent 1px),#eee9dc; background-size:32px 32px }
+.extras .map-credits { position:absolute; right:0; bottom:0; text-align:right; font:9px/14px "Helvetica Neue",sans-serif; background:#fffd; color:#455261; padding:0 4px; text-shadow:0 1px white }
+.extras .map-credits a { color:inherit; text-decoration:none }
+.extras .map-credits a:hover { text-decoration:underline }
+.extras .map-toolbar { position:relative; padding:0 13px; box-shadow:inset 0 1px #445975,inset 0 2px #ffffff8c,0 -1px 3px #0004 }
+.extras .map-toolbar .map-locate { height:31px; width:39px; padding:0; fill:#fff }
+.extras .map-locate svg { height:20px; margin:auto }
+.extras .map-locate.finding { background:linear-gradient(#3972c1,#265095); box-shadow:inset 0 2px 4px #102d5c }
+.extras .map-locate.finding svg { animation:locating .7s ease infinite alternate }
+@keyframes locating { to {opacity:.28} }
+.extras .map-zoom { display:flex; position:absolute; left:103px }
+.extras .map-zoom .ex-blue { width:57px; font:bold 21px/26px "Helvetica Neue",Helvetica }
+.extras .map-zoom button:first-child { border-radius:6px 0 0 6px }
+.extras .map-zoom button:last-child { border-left:0; border-radius:0 6px 6px 0 }
+.extras .map-toolbar .map-fold { position:absolute; right:0; bottom:0; width:50px; height:44px; background:linear-gradient(140deg,transparent 56%,#283845 61%,#28333f 76%,#424c56) }
+.extras .map-fold:before { content:""; position:absolute; width:42px; height:36px; right:0; bottom:0; border-radius:23px 0 0; background:linear-gradient(140deg,#abbccc 15%,#f9fafc 35%,#839ab2 56%,#334153 59%,transparent 60%); box-shadow:inset 2px 1px 1px #f6f9ff9c }
+.extras .map-tack { height:39px; width:26px; overflow:visible; background:linear-gradient(90deg,#676166,white 44%,#686667) center bottom/3px 23px no-repeat; filter:drop-shadow(1px 2px 1.2px #1c181a83) }
+.extras .map-tack:before { content:""; position:absolute; width:17px; height:17px; border-radius:50%; top:3px; left:3.5px; background:radial-gradient(ellipse at 33% 18%,#fff9ea 1%,#ffb0a0 11%,#ff5148 21%,#c81412 47%,#800508 70%,#ff372a 90%); border:1px solid #790200 }
+.extras .map-tack:after { content:""; position:absolute; top:5.5px; left:8px; width:5px; height:3px; box-shadow:0 0 2px white; background:#fffc; border-radius:60%; transform:rotate(-27deg) }
+.extras .map-bubble,.extras .map-message,.extras .map-feedback { position:absolute; border:1px solid #14191e; border-radius:8px; box-shadow:inset 0 1px #fff5,0 2px 4px #0005; background:linear-gradient(#636464f5,#38393af7 48%,#161819f7 50%,#2b2d30f7); font:bold 14px/18px "Helvetica Neue",Helvetica; color:white; text-shadow:0 -1px #000; padding:7px 11px; text-align:center; left:50%; transform:translateX(-50%); width:max-content; max-width:255px; overflow-wrap:anywhere }
+.extras .map-bubble { bottom:46px; max-width:225px; pointer-events:none }
+.extras .map-bubble:after { content:""; position:absolute; left:calc(50% - 8px); top:100%; border:8px solid transparent; border-top-color:#282a2d }
+.extras .map-message { top:11px; pointer-events:none; font-size:13px }
+.extras .map-feedback { bottom:28px; font-size:12px }
+.extras .map-blue-dot { width:18px; height:18px; pointer-events:none }
+.extras .map-blue-dot span { position:absolute; border-radius:50%; border:1px solid #3a86d888; background:#469cec31; top:50%; left:50%; transform:translate(-50%,-50%) }
+.extras .map-blue-dot:after { content:""; position:absolute; inset:0; border:2px solid #fff; background:radial-gradient(ellipse at 45% 13%,#a8e4ff,#4b9dff 32%,#006bff 61%,#003984); box-shadow:0 1px 3px #0008,0 0 7px #279cff; border-radius:50% }
+.extras .map-overlay { position:absolute; inset:0; background:white; color:black }
+.extras .map-list-title { background:linear-gradient(#9daabe,#748599); box-shadow:inset 0 1px #d0d7dc; font:bold 14px/28px Helvetica; color:white; text-shadow:0 1px 1px #304455; padding:0 10px }
+.extras .map-list-title button { float:right }
+.extras .map-rows { height:330px; overflow:auto }
+.extras .map-rows button { display:block; position:relative; text-align:left; border-bottom:1px solid #c9c9c9; width:100%; padding:7px 27px 7px 11px; line-height:20px }
+.extras .map-rows button:after { content:"›"; position:absolute; color:#7a8493; top:15px; right:9px; font:bold 25px/20px Helvetica }
+.extras .map-rows button:active { color:white; background:linear-gradient(#64aaff,#0070e9 60%,#005dd0) }
+.extras .map-rows strong,.extras .map-rows small { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block }
+.extras .map-rows small { color:#696969; font-size:13px; line-height:16px }
+.extras .map-rows button:active small { color:white }
+.extras .map-rows p { font-size:18px; padding:10px; text-align:center; color:#888 }
+.extras .map-shade { position:absolute; inset:0; background:#0006; z-index:4 }
+.extras .map-sheet { position:absolute; inset:auto 0 0; padding:9px 14px; border-top:1px solid white; box-shadow:0 -2px 4px #000b; animation:unfold .2s ease-out }
+.extras .map-sheet button { display:block; width:100%; color:#151619; font-weight:bold; padding:9px 0; border:1px solid black; margin:5px 0; border-radius:8px; background:linear-gradient(#fff,#eee 50%,#ddd 51%,#ccc); text-shadow:0 1px white; box-shadow:0 1px 1px #fffa }
+.extras .map-sheet button:last-child { color:white; text-shadow:0 -1px black; margin-top:13px; background:linear-gradient(#686b73,#383b41 50%,#1e2027 51%,#2a2c33) }
+@keyframes unfold { from { transform:translateY(100%) } }

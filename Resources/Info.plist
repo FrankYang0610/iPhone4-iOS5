@@ -7,10 +7,14 @@
     <key>CFBundleIdentifier</key><string>com.frankyang0610.iPhone4-iOS5</string>
     <key>CFBundleIconFile</key><string>Device.icns</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleVersion</key><string>1</string>
-    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleShortVersionString</key><string>0.2.0</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>NSHighResolutionCapable</key><true/>
+    <key>NSLocationUsageDescription</key>
+    <string>Maps uses your Mac’s location when you tap the arrow to show your current position on the map.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Maps uses your Mac’s location when you tap the arrow to show your current position on the map.</string>
     <key>NSPrincipalClass</key><string>NSApplication</string>
     <key>NSHumanReadableCopyright</key><string>Independent interface recreation. Not affiliated with Apple Inc.</string>
 </dict>

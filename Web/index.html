@@ -2,16 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src https://tiles.openfreemap.org; worker-src blob:; child-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=320, initial-scale=1">
 <title>iPhone 4</title>
+<link rel="stylesheet" href="Vendor/maplibre-gl.css">
 <link rel="stylesheet" href="Home.css">
 <link rel="stylesheet" href="Apps.css">
 <link rel="stylesheet" href="Extras.css">
+<link rel="stylesheet" href="Maps.css">
 <link rel="stylesheet" href="Media.css">
 <link rel="stylesheet" href="Library.css">
 <script defer src="Wallpaper.js"></script>
 <script defer src="Apps.js"></script>
+<script defer src="ClassicMapStyle.js"></script>
+<script defer src="Maps.js"></script>
 <script defer src="Extras.js"></script>
 <script defer src="Media.js"></script>
 <script defer src="Library.js"></script>

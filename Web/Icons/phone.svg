@@ -1,15 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 114" width="114" height="114">
-<defs>
-<linearGradient id="base" x2="0" y2="1"><stop offset="0" stop-color="#00880a"/><stop offset="0.49" stop-color="#06c610"/><stop offset="1" stop-color="#a4fa40"/></linearGradient>
-
-<linearGradient id="shine" x2="0" y2="1"><stop stop-color="white" stop-opacity=".59"/><stop offset="1" stop-color="white" stop-opacity=".14"/></linearGradient>
-
-</defs>
-<rect width="114" height="114" fill="url(#base)"/>
-<path stroke="#001300" opacity=".17" d="M0 1h114M0 4h114M0 7h114M0 10h114M0 13h114M0 16h114M0 19h114M0 22h114M0 25h114M0 28h114M0 31h114M0 34h114M0 37h114M0 40h114M0 43h114M0 46h114M0 49h114M0 52h114M0 55h114M0 58h114M0 61h114M0 64h114M0 67h114M0 70h114M0 73h114M0 76h114M0 79h114M0 82h114M0 85h114M0 88h114M0 91h114M0 94h114M0 97h114M0 100h114M0 103h114M0 106h114M0 109h114M0 112h114"/>
-<g fill="white" transform="rotate(-1 57 57)">
-<path d="M24 19Q33 15 36 19L48 40Q50 44 45 47L40 51Q49 65 63 74L67 68Q70 64 74 66L96 78Q100 80 95 90L91 96Q84 102 72 98C50 91 23 64 15 41Q11 29 18 24Z"/>
-</g>
-<path fill="url(#shine)" d="M0 0H114V51Q57 35 0 51Z"/>
-<rect x="1" y="1" width="112" height="112" rx="19" fill="none" stroke="white" opacity=".28" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="#79bd4b"/><stop offset=".33" stop-color="#60b421"/>
+      <stop offset=".58" stop-color="#3fb81b"/><stop offset="1" stop-color="#89f349"/>
+    </linearGradient>
+    <pattern id="lines" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M-3 3L3 -3M-3 14L14 -3M8 14L14 8" stroke="#235400" stroke-width="3.8" opacity=".12"/>
+      <path d="M-3 7L7 -3M1 14L14 1M12 14L14 12" stroke="#efff95" stroke-width="1.5" opacity=".06"/>
+    </pattern>
+    <linearGradient id="ceramic" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".41" stop-color="#e4ecf3"/>
+      <stop offset=".55" stop-color="#dfe6ed"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <path id="symbol" d="M35 25C39 24 41 26 42.3 29L46.4 40.7Q47.6 44.4 44.4 46.6L40.5 49.7Q39 51 40.8 54.2C44.3 60.8 54.9 70.5 62 72Q64.3 72.5 65.4 70.5L68.3 66.4Q70.7 63.2 74.4 64.4L87.2 68.8Q91 70.3 90.3 74.8C88.8 84.3 82 89.5 73.9 89.4C61.2 89.3 48.3 80.2 39.7 71.7C30.1 62.1 23.3 50.1 23.3 40C23.3 32.7 27.9 27 35 25Z"/>
+    <linearGradient id="gloss" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".67"/><stop offset=".78" stop-color="#fff" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#green)"/>
+  <rect width="114" height="114" fill="url(#lines)"/>
+  <use xlink:href="#symbol" y="3" fill="#16460e" opacity=".16" stroke="#114714" stroke-width="3"/>
+  <use xlink:href="#symbol" y="1.5" fill="#295422" opacity=".44" stroke="#1f591e" stroke-width="1.5"/>
+  <use xlink:href="#symbol" fill="url(#ceramic)" stroke="#fff" stroke-width="1.5"/>
+  <path d="M0 0H114V45Q57 69 0 45Z" fill="url(#gloss)"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
 </svg>
