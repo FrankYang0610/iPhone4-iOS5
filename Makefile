@@ -2,7 +2,10 @@ APP := build/iPhone 4.app
 CONTENTS = $(APP)/Contents
 SWIFT_FLAGS := -swift-version 5 -target $(shell uname -m)-apple-macosx13.0 -module-cache-path .build/modules
 SOURCES := $(wildcard Sources/*.swift)
-.PHONY: build run test package icon
+.PHONY: build run test package icon site
+
+site:
+	bash Scripts/BuildSite.sh build/site
 
 build: FLAGS := -O
 build: package
