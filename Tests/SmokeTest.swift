@@ -87,7 +87,7 @@ enum SmokeTest {
                 guard let remote = browser.visiblePage, remote.title == "Example Domain",
                       remote.url?.host == "example.org" else { throw Failure("External page failed to load") }
                 let hasBridge = try await remote.evaluateJavaScript(
-                    "['maps', 'browser', 'weather', 'sound'].some(name => !!window.webkit?.messageHandlers?.[name])")
+                    "['maps', 'browser', 'weather', 'sound', 'music'].some(name => !!window.webkit?.messageHandlers?.[name])")
                 guard hasBridge as? Bool == false else { throw Failure("Simulator bridge leaked into Safari") }
                 try await capture("SafariLive")
                 func tap(_ key:String) async throws {
@@ -256,6 +256,29 @@ enum SmokeTest {
                         !JSON.parse(localStorage.getItem('ios5.forecasts')).some(report=>report.id === 'local');
                 """)
                 print("Verified six-day and hourly forecasts, city search, units, offline retry, both widget views and simulated local weather.")
+                exit(0)
+            }
+            if CommandLine.arguments.contains("--music") {
+                try await check("PhoneUI.launch('music'); return !!document.querySelector('.mu-app');")
+                try await waitFor("document.querySelectorAll('.mu-row').length >= 4")
+                try await capture("MusicSongs")
+                try await check("document.querySelector('[data-mu=tab][data-arg=Albums]').click(); return document.querySelectorAll('.mu-row').length >= 3;")
+                try await pause(150)
+                try await capture("MusicAlbums")
+                try await check("document.querySelector('[data-mu=tab][data-arg=Playlists]').click(); return document.querySelectorAll('.mu-row').length >= 2;")
+                try await check("document.querySelector('[data-mu=tab][data-arg=Songs]').click(); return document.querySelectorAll('.mu-row').length >= 4;")
+                try await check("document.querySelector('.mu-row').click(); return true;")
+                try await waitFor("document.querySelector('.mu-np') && !document.querySelector('#playIcon').hasAttribute('hidden')")
+                try await pause(150)
+                try await capture("MusicNowPlaying")
+                try await check("document.querySelector('[data-mu=toggleHud]').click(); return document.querySelector('.mu-hud')?.classList.contains('hidden');")
+                try await capture("MusicCleanArt")
+                try await check("document.querySelector('[data-mu=flipNP]').click(); return document.querySelector('.ios5-flip-card')?.classList.contains('flipped');")
+                try await pause(650)
+                try await capture("MusicTrackList")
+                try await check("document.querySelector('[data-mu=togglePlay]').click(); return true;")
+                try await waitFor("document.querySelector('#playIcon').hasAttribute('hidden')")
+                print("Verified iOS 5 Music: library browse, Albums, Playlists, Now Playing, scrubber HUD, 3D tracklist flip and status bar indicator.")
                 exit(0)
             }
             if CommandLine.arguments.contains("--utils") {

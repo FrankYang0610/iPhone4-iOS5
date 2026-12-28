@@ -27,6 +27,7 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
     private let weather = WeatherServices()
     private let browser = MobileBrowser()
     private let sound = SoundServices()
+    private let music = MusicServices()
     private var window: DeviceWindow!
     private let hardware = HardwareView(frame: NSRect(x: 0, y: 0, width: 388, height: 752))
     private var display: DisplayView!
@@ -53,6 +54,7 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         config.userContentController.addScriptMessageHandler(weather, contentWorld: .page, name: "weather")
         config.userContentController.addScriptMessageHandler(maps, contentWorld: .page, name: "maps")
         config.userContentController.addScriptMessageHandler(sound, contentWorld: .page, name: "sound")
+        config.userContentController.addScriptMessageHandler(music, contentWorld: .page, name: "music")
         #if DEBUG
         if CommandLine.arguments.contains("--verify") { config.websiteDataStore = .nonPersistent() }
         #endif
@@ -120,6 +122,7 @@ final class Simulator: NSObject, NSApplicationDelegate, WKNavigationDelegate {
         maps.cancel()
         weather.cancel()
         sound.stop()
+        music.stop()
         hasLaunched = false
         webView.reload()
     }
