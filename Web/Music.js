@@ -202,6 +202,19 @@
       if (all.length) await playFromQueue(all, 0);
       return;
     }
+    if (playing) {
+      playing = false;
+      notifySystem();
+      activeUpdater?.(true);
+      const st = await post('pause');
+      if (st) {
+        playing = !!st.playing;
+        if (typeof st.position === 'number') position = st.position;
+      }
+      notifySystem();
+      activeUpdater?.(true);
+      return;
+    }
     const st = await post('toggle', { id: cur.id });
     if (st) {
       playing = !!st.playing;

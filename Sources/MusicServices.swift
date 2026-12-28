@@ -22,6 +22,7 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
     private var usingMusicApp = false
     private var pendingPlayTrackId: String = ""
     private var pendingPlayUntil: Date = .distantPast
+    private static let scriptQueue = DispatchQueue(label: "com.iphone4.music.applescript", qos: .userInitiated)
 
     func stop() {
         localPlayer?.stop()
@@ -128,7 +129,7 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
             localPlayer?.volume = vol
             if usingMusicApp && Self.isMusicAppRunning() {
                 let pct = Int((vol * 100).rounded())
-                Task.detached { _ = Self.runAppleScript("tell application \"Music\" to set sound volume to \(pct)") }
+                Task { _ = await Self.runAppleScriptAsync("tell application \"Music\" to set sound volume to \(pct)") }
             }
             return reply(true, nil)
         case "next", "prev":
@@ -275,7 +276,7 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
                     localTrackId = id
                     usingMusicApp = false
                     if Self.isMusicAppRunning() {
-                        Task.detached { _ = Self.runAppleScript("tell application \"Music\" to pause") }
+                        Task { _ = await Self.runAppleScriptAsync("tell application \"Music\" to pause") }
                     }
                     return [
                         "ok": true, "backend": "local", "playing": true,
@@ -419,13 +420,13 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
         let script = """
         tell application "Music"
             try
-                set out to ""
-                repeat with d in AirPlay devices
-                    set nm to name of d
-                    set sel to (selected of d as string)
-                    set out to out & nm & "\t" & sel & "\n"
+                set outList to ""
+                repeat with dev in AirPlay devices
+                    set nm to name of dev
+                    set sel to (selected of dev as string)
+                    set outList to outList & nm & tab & sel & linefeed
                 end repeat
-                return out
+                return outList
             on error
                 return ""
             end try
@@ -459,16 +460,20 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
     }
 
     private func setPaused(_ pause: Bool) async -> [String: Any] {
+        if pause { pendingPlayUntil = .distantPast }
         if let player = localPlayer {
             if pause { player.pause() } else { player.play() }
             return await currentState()
         }
         if Self.isMusicAppRunning() {
+            usingMusicApp = true
             let cmd = pause ? "pause" : "play"
             _ = await Self.runAppleScriptAsync("tell application \"Music\" to \(cmd)")
-            return await currentState()
+            var st = await currentState()
+            if pause { st["playing"] = false }
+            return st
         }
-        return await currentState()
+        return ["backend": "none", "playing": false, "trackId": "", "position": 0.0, "duration": 0.0]
     }
 
     private func seek(to position: Double) async -> [String: Any] {
@@ -502,17 +507,17 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
         }
         let script = """
         tell application "Music"
-            set st to (player state as string)
-            if st is "stopped" then return "STOPPED"
+            set ps to (player state as string)
+            if ps is "stopped" then return "STOPPED"
             try
-                set t to current track
-                set pid to persistent ID of t
+                set tr to current track
+                set pid to persistent ID of tr
                 set pos to player position
-                set dur to duration of t
-                set nm to name of t
-                set ar to artist of t
-                set al to album of t
-                return st & "\t" & pid & "\t" & pos & "\t" & dur & "\t" & nm & "\t" & ar & "\t" & al
+                set dur to duration of tr
+                set nm to name of tr
+                set ar to artist of tr
+                set al to album of tr
+                return ps & tab & pid & tab & pos & tab & dur & tab & nm & tab & ar & tab & al
             on error
                 return "STOPPED"
             end try
@@ -568,9 +573,11 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
     }
 
     private static func runAppleScriptAsync(_ source: String) async -> String {
-        await Task.detached(priority: .userInitiated) {
-            Self.runAppleScript(source)
-        }.value
+        await withCheckedContinuation { cont in
+            scriptQueue.async {
+                cont.resume(returning: Self.runAppleScript(source))
+            }
+        }
     }
 
     private nonisolated static func encodeArtwork(_ artwork: ITLibArtwork, size: Int) -> String? {
