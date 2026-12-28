@@ -125,7 +125,10 @@
         const noteHits = (window.ClassicNotes?.search?.(term) || [])
             .map(n => '<button data-note="' + n.id.replace(/"/g, '&quot;') + '">' + artwork('notes') +
                 n.title.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])) + '</button>');
-        results.innerHTML = appHits.concat(noteHits).join('') || '<p>No Results</p>';
+        const songHits = (window.ClassicMusic?.search?.(term) || [])
+            .map(s => '<button data-song="' + s.id.replace(/"/g, '&quot;') + '">' + artwork('music') +
+                s.title.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])) + '</button>');
+        results.innerHTML = appHits.concat(songHits, noteHits).join('') || '<p>No Results</p>';
         $('#dots').style.visibility = 'hidden';
         tick(true);
     }
@@ -177,8 +180,73 @@
         if (open && !wasOpen) {
             setTimeout(() => { if (shadeOpen) shade.classList.add('bouncing'); }, 230);
         }
-        device.classList.toggle('darkBar',open || ['camera','photos','videos','weather','stocks','reminders','calculator','compass','voicememos'].includes(active) || (active === 'music' && !!document.querySelector('.mu-np')));
+        device.classList.toggle('darkBar',open || ['camera','photos','videos','weather','stocks','reminders','calculator','compass','voicememos'].includes(active) || (active === 'music' && !!document.querySelector('.mu-np,.mu-cf')));
     }
+    let rotationLocked = false;
+    let lockMusicVisible = false;
+    const SW_SVG = {
+        prev: '<svg viewBox="0 0 30 24"><rect x="2" y="4" width="3" height="16"/><path d="M16 4v16L5 12zm12 0v16L17 12z"/></svg>',
+        next: '<svg viewBox="0 0 30 24"><rect x="25" y="4" width="3" height="16"/><path d="M2 4v16l11-8zm12 0v16l11-8z"/></svg>',
+        play: '<svg viewBox="0 0 28 28"><path d="M6 3v22l19-11z"/></svg>',
+        pause: '<svg viewBox="0 0 28 28"><rect x="5" y="4" width="6.5" height="20" rx="1"/><rect x="16.5" y="4" width="6.5" height="20" rx="1"/></svg>'
+    };
+    function renderSwitcher() {
+        const ms = window.ClassicMusic?.getState?.() || { playing:false };
+        const audioPane = '<div class="sw-audio">' +
+            '<button type="button" class="sw-rot' + (rotationLocked ? ' locked' : '') + '" data-sw="rot" aria-label="Orientation Lock">' + (rotationLocked ? '🔒' : '↻') + '</button>' +
+            '<div class="sw-trans">' +
+                '<button type="button" data-sw="prev" aria-label="Previous">' + SW_SVG.prev + '</button>' +
+                '<button type="button" data-sw="play" aria-label="Play or Pause">' + (ms.playing ? SW_SVG.pause : SW_SVG.play) + '</button>' +
+                '<button type="button" data-sw="next" aria-label="Next">' + SW_SVG.next + '</button>' +
+            '</div>' +
+            '<button type="button" class="sw-music-shortcut" data-sw="openMusic" aria-label="Music">' + artwork('music') + '</button>' +
+        '</div>';
+        const appsPane = '<div class="sw-apps">' + (recent.map(icon).join('') || '<span>No Recent Apps</span>') + '</div>';
+        $('#switcher').innerHTML = audioPane + appsPane;
+        tick(true);
+    }
+    function syncLockMusic() {
+        let lm = lock.querySelector('.lockMusic');
+        let la = lock.querySelector('.lockArt');
+        if (!lm) {
+            lm = document.createElement('div');
+            lm.className = 'lockMusic';
+            $('.lockTime').appendChild(lm);
+        }
+        if (!la) {
+            la = document.createElement('div');
+            la.className = 'lockArt';
+            lock.insertBefore(la, $('.unlock'));
+        }
+        const ms = window.ClassicMusic?.getState?.() || {};
+        const show = lockMusicVisible || !!ms.playing;
+        lock.classList.toggle('musicMode', show && !lock.hidden);
+        if (!show) return;
+        const label = ms.track ? (ms.track.title + ' — ' + ms.track.artist) : 'Music';
+        const volPct = Math.round((ms.volume ?? 0.65) * 100);
+        lm.innerHTML = '<div class="lockMusic-meta">' + label.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])) + '</div>' +
+            '<div class="lockMusic-btns">' +
+                '<button type="button" data-lm="prev" aria-label="Previous">' + SW_SVG.prev + '</button>' +
+                '<button type="button" data-lm="play" aria-label="Play or Pause">' + (ms.playing ? SW_SVG.pause : SW_SVG.play) + '</button>' +
+                '<button type="button" data-lm="next" aria-label="Next">' + SW_SVG.next + '</button>' +
+            '</div>' +
+            '<input type="range" class="lockMusic-vol" min="0" max="100" value="' + volPct + '" style="--pct:' + volPct + '%" aria-label="Volume">';
+        if (ms.track?.albumKey) {
+            window.ClassicMusic.getArtwork(ms.track.albumKey, 320, url => {
+                if (la.isConnected) la.innerHTML = '<img src="' + url + '" alt="">';
+            });
+        } else {
+            la.innerHTML = '';
+        }
+    }
+    window.ClassicMusic?.onChange?.(() => {
+        if (!lock.hidden) syncLockMusic();
+        if (device.classList.contains('lifted')) {
+            const sc = $('#switcher').scrollLeft;
+            renderSwitcher();
+            $('#switcher').scrollLeft = sc;
+        }
+    });
     function toggleSwitcher(show) {
         if (show) suspendLocation();
         $('#switcher').classList.toggle('open',show);
@@ -187,14 +255,14 @@
         suspendBrowser(false);
         if (!show) return;
         document.activeElement.blur();
-        $('#switcher').innerHTML = recent.map(icon).join('') || '<span>No Recent Apps</span>';
-        tick(true);
+        renderSwitcher();
+        $('#switcher').scrollLeft = 312;
     }
     function editing(enabled) {
         wallpaper.classList.toggle('jiggle',enabled);
         if (!enabled && drag) { drag.ghost.remove(); drag = null; render(); }
     }
-    function launch(id,sender) {
+    function launch(id,sender,opts) {
         if (!names[id] || !sleep.hidden || !lock.hidden) return;
         toggleSwitcher(false);
         editing(false);
@@ -218,7 +286,7 @@
         const media = ['camera','photos','music','videos','voicememos'];
         const module = core.includes(id) ? window.CoreApps : extras.includes(id) ? window.ExtraApps :
             media.includes(id) ? window.MediaApps : window.Library;
-        cleanup = module.open(id,app);
+        cleanup = module.open(id,app,opts);
         suspendBrowser(false);
         app.style.transformOrigin = launchOrigin;
         animate(app,[{transform:'scale(.15)',opacity:0},{transform:'scale(1)',opacity:1}],285);
@@ -242,6 +310,7 @@
         if (!sleep.hidden) {
             sleep.hidden = true;
             animate(sleep, [{opacity:1},{opacity:0}], 180);
+            syncLockMusic();
             return;
         }
         if (!lock.hidden) return;
@@ -261,9 +330,11 @@
         editing(false);
         openShade(false);
         lock.hidden = false;
+        lockMusicVisible = false;
         suspendBrowser(true);
         sleep.hidden = false;
         device.classList.add('locked');
+        syncLockMusic();
         tick();
     }
     function unlock(camera = false) {
@@ -306,7 +377,12 @@
         if (event === 'home') home();
         else if (event === 'power') power();
         else if (event === 'switcher') {
-            if (!lock.hidden || !sleep.hidden) return;
+            if (!sleep.hidden) return;
+            if (!lock.hidden) {
+                lockMusicVisible = !lockMusicVisible;
+                syncLockMusic();
+                return;
+            }
             if (!page) go(1);
             openShade(false);
             toggleSwitcher(!device.classList.contains('lifted'));
@@ -318,15 +394,46 @@
     ClassicWeather.attachWidget($('#forecast'), () => launch('weather'));
     $('#ticker').onclick = () => launch('stocks');
     $('#quickCamera').onclick = () => unlock(true);
+    document.addEventListener('input', e => {
+        if (e.target.classList.contains('lockMusic-vol')) {
+            const v = Number(e.target.value);
+            e.target.style.setProperty('--pct', v + '%');
+            window.ClassicMusic?.setVolume?.(v / 100);
+        }
+    });
     document.addEventListener('click',e => {
         if (suppressTap && e.detail !== 0) return;
+        const swBtn = e.target.closest('[data-sw]');
+        if (swBtn) {
+            const a = swBtn.dataset.sw;
+            if (a === 'rot') { rotationLocked = !rotationLocked; renderSwitcher(); }
+            else if (a === 'prev') window.ClassicMusic?.step?.(-1);
+            else if (a === 'play') window.ClassicMusic?.togglePlay?.();
+            else if (a === 'next') window.ClassicMusic?.step?.(1);
+            else if (a === 'openMusic') launch('music', null, { nowPlaying: !!window.ClassicMusic?.getState?.().track });
+            return;
+        }
+        const lmBtn = e.target.closest('[data-lm]');
+        if (lmBtn) {
+            const a = lmBtn.dataset.lm;
+            if (a === 'prev') window.ClassicMusic?.step?.(-1);
+            else if (a === 'play') window.ClassicMusic?.togglePlay?.();
+            else if (a === 'next') window.ClassicMusic?.step?.(1);
+            return;
+        }
+        const songBtn = e.target.closest('[data-song]');
+        if (songBtn && !active) {
+            window.ClassicMusic?.playById?.(songBtn.dataset.song);
+            launch('music', null, { nowPlaying: true });
+            return;
+        }
         const noteBtn = e.target.closest('[data-note]');
         if (noteBtn && !active) { window.ClassicNotes?.openNoteById?.(noteBtn.dataset.note); return; }
         const sender = e.target.closest('[data-id]');
         if (sender && !active && !wallpaper.classList.contains('jiggle')) launch(sender.dataset.id,sender);
         else if (sender?.closest('#switcher')) launch(sender.dataset.id,sender);
         else if (e.target === folder) closeFolder();
-        else if (device.classList.contains('lifted')) toggleSwitcher(false);
+        else if (device.classList.contains('lifted') && !e.target.closest('#switcher')) toggleSwitcher(false);
     });
 
     function beginDrag(g,e) {

@@ -359,9 +359,9 @@
     recorder();
   }
 
-  function open(id,container) {
+  function open(id,container,opts) {
     if (id === 'voicememos') return window.ClassicVoiceMemos.open(container);
-    if (id === 'music') return window.ClassicMusic.open(container);
+    if (id === 'music') return window.ClassicMusic.open(container, opts);
     const root=document.createElement('div');
     root.className='media-app me-'+id;
     container.replaceChildren(root);

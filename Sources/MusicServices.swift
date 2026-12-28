@@ -20,6 +20,8 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
     private var localFinished = false
     private var currentVolume: Float = 0.65
     private var usingMusicApp = false
+    private var pendingPlayTrackId: String = ""
+    private var pendingPlayUntil: Date = .distantPast
 
     func stop() {
         localPlayer?.stop()
@@ -87,8 +89,9 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
                 reply(res, nil)
             }
         case "toggle":
+            let fallbackId = body["id"] as? String
             Task { @MainActor in
-                reply(await self.togglePlayback(), nil)
+                reply(await self.togglePlayback(fallbackId: fallbackId), nil)
             }
         case "pause":
             Task { @MainActor in
@@ -98,6 +101,26 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
             let pos = max(0, (body["position"] as? Double) ?? 0)
             Task { @MainActor in
                 reply(await self.seek(to: pos), nil)
+            }
+        case "lyrics":
+            guard let id = body["id"] as? String, Self.isHexId(id) else { return reply("", nil) }
+            Task { @MainActor in
+                reply(await self.fetchLyrics(id: id), nil)
+            }
+        case "rate":
+            guard let id = body["id"] as? String, Self.isHexId(id) else { return reply(false, nil) }
+            let rating = max(0, min(100, (body["rating"] as? Int) ?? 0))
+            Task { @MainActor in
+                reply(await self.setRating(id: id, rating: rating), nil)
+            }
+        case "airplay":
+            Task { @MainActor in
+                reply(await self.fetchAirPlayDevices(), nil)
+            }
+        case "selectAirplay":
+            let name = (body["name"] as? String) ?? ""
+            Task { @MainActor in
+                reply(await self.selectAirPlayDevice(name: name), nil)
             }
         case "volume":
             let vol = Float(max(0, min(1, (body["volume"] as? Double) ?? 0.65)))
@@ -158,7 +181,9 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
         artworkByKey.removeAll()
 
         var tracks: [[String: Any]] = []
-        let mediaItems = lib.allMediaItems.filter { $0.mediaKind == .kindSong }
+        let mediaItems = lib.allMediaItems.filter {
+            $0.mediaKind == .kindSong || $0.mediaKind == .kindPodcast || $0.mediaKind == .kindAudiobook
+        }
         tracks.reserveCapacity(mediaItems.count)
 
         for item in mediaItems {
@@ -167,22 +192,34 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
             let title = item.title.isEmpty ? "Untitled" : item.title
             let artist = item.artist?.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             let album = item.album.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let albumArtist = item.album.albumArtist?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             let genre = item.genre.trimmingCharacters(in: .whitespacesAndNewlines)
             let composer = item.composer.trimmingCharacters(in: .whitespacesAndNewlines)
-            let albumKey = "\(album.isEmpty ? title : album)||\(artist)"
+            let albumKey = "\(album.isEmpty ? title : album)||\(albumArtist.isEmpty ? artist : albumArtist)"
             if item.hasArtworkAvailable, artworkByKey[albumKey] == nil, let art = item.artwork {
                 artworkByKey[albumKey] = art
+            }
+            let kind: String = switch item.mediaKind {
+            case .kindPodcast: "podcast"
+            case .kindAudiobook: "audiobook"
+            default: "song"
             }
             tracks.append([
                 "id": pid,
                 "title": title,
                 "artist": artist.isEmpty ? "Unknown Artist" : artist,
                 "album": album.isEmpty ? "Unknown Album" : album,
+                "albumArtist": albumArtist.isEmpty ? (artist.isEmpty ? "Unknown Artist" : artist) : albumArtist,
                 "genre": genre.isEmpty ? "Music" : genre,
                 "composer": composer,
+                "year": item.year,
                 "trackNumber": item.trackNumber,
+                "discNumber": item.album.discNumber,
+                "compilation": item.album.isCompilation,
+                "playCount": item.playCount,
                 "duration": Double(item.totalTime) / 1000.0,
                 "rating": item.rating,
+                "kind": kind,
                 "albumKey": albumKey,
                 "hasArtwork": artworkByKey[albumKey] != nil,
                 "local": item.location != nil && !item.isDRMProtected
@@ -252,7 +289,12 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
 
         // Play via macOS Apple Music (supports Apple Music subscription & cloud library tracks).
         usingMusicApp = true
+        pendingPlayTrackId = id
+        pendingPlayUntil = Date().addingTimeInterval(2.5)
         let pct = Int((currentVolume * 100).rounded())
+        let item = itemsById[id]
+        let escapedTitle = Self.escapeAppleScript(item?.title ?? "")
+        let escapedArtist = Self.escapeAppleScript(item?.artist?.name ?? "")
         let script = """
         tell application "Music"
             set sound volume to \(pct)
@@ -260,18 +302,39 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
                 set t to (first track of library playlist 1 whose persistent ID is "\(id)")
                 play t
                 return "OK"
-            on error errMsg
-                return "ERR:" & errMsg
+            on error
+                try
+                    set t to (first track of library playlist 1 whose name is "\(escapedTitle)" and artist is "\(escapedArtist)")
+                    play t
+                    return "OK"
+                on error errMsg
+                    return "ERR:" & errMsg
+                end try
             end try
         end tell
         """
         let out = await Self.runAppleScriptAsync(script)
         if out == "OK" {
-            let state = await currentState()
-            var res = state
+            // Give Apple Music a brief moment to start streaming cloud tracks
+            for _ in 0..<5 {
+                let state = await currentState()
+                if (state["playing"] as? Bool) == true {
+                    var res = state
+                    res["ok"] = true
+                    return res
+                }
+                try? await Task.sleep(nanoseconds: 140_000_000)
+            }
+            var res = await currentState()
             res["ok"] = true
+            res["playing"] = true
+            res["trackId"] = id
+            if (res["duration"] as? Double ?? 0) <= 0, let item {
+                res["duration"] = Double(item.totalTime) / 1000.0
+            }
             return res
         }
+        pendingPlayUntil = .distantPast
         return [
             "ok": false,
             "backend": "musicApp",
@@ -279,7 +342,7 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
         ]
     }
 
-    private func togglePlayback() async -> [String: Any] {
+    private func togglePlayback(fallbackId: String? = nil) async -> [String: Any] {
         if let player = localPlayer {
             if player.isPlaying {
                 player.pause()
@@ -291,10 +354,108 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
         }
         if Self.isMusicAppRunning() {
             usingMusicApp = true
-            _ = await Self.runAppleScriptAsync("tell application \"Music\" to playpause")
-            return await currentState()
+            let before = await currentState()
+            if (before["trackId"] as? String ?? "").isEmpty, let id = fallbackId, Self.isHexId(id) {
+                return await playTrack(id: id)
+            }
+            let wasPlaying = (before["playing"] as? Bool) == true
+            let cmd = wasPlaying ? "pause" : "play"
+            if !wasPlaying {
+                pendingPlayTrackId = (before["trackId"] as? String) ?? fallbackId ?? ""
+                pendingPlayUntil = Date().addingTimeInterval(2.0)
+            } else {
+                pendingPlayUntil = .distantPast
+            }
+            _ = await Self.runAppleScriptAsync("tell application \"Music\" to \(cmd)")
+            var after = await currentState()
+            if !wasPlaying { after["playing"] = true }
+            return after
+        }
+        if let id = fallbackId, Self.isHexId(id) {
+            return await playTrack(id: id)
         }
         return ["playing": false, "trackId": "", "position": 0.0, "duration": 0.0]
+    }
+
+    private func fetchLyrics(id: String) async -> String {
+        guard Self.isMusicAppRunning() else { return "" }
+        let script = """
+        tell application "Music"
+            try
+                set t to (first track of library playlist 1 whose persistent ID is "\(id)")
+                return lyrics of t
+            on error
+                try
+                    return lyrics of current track
+                on error
+                    return ""
+                end try
+            end try
+        end tell
+        """
+        return await Self.runAppleScriptAsync(script)
+    }
+
+    private func setRating(id: String, rating: Int) async -> Bool {
+        guard Self.isMusicAppRunning() else { return false }
+        let script = """
+        tell application "Music"
+            try
+                set t to (first track of library playlist 1 whose persistent ID is "\(id)")
+                set rating of t to \(rating)
+                return "OK"
+            on error
+                return "ERR"
+            end try
+        end tell
+        """
+        return await Self.runAppleScriptAsync(script) == "OK"
+    }
+
+    private func fetchAirPlayDevices() async -> [[String: Any]] {
+        guard Self.isMusicAppRunning() else {
+            return [["name": "iPhone", "selected": true]]
+        }
+        let script = """
+        tell application "Music"
+            try
+                set out to ""
+                repeat with d in AirPlay devices
+                    set nm to name of d
+                    set sel to (selected of d as string)
+                    set out to out & nm & "\t" & sel & "\n"
+                end repeat
+                return out
+            on error
+                return ""
+            end try
+        end tell
+        """
+        let raw = await Self.runAppleScriptAsync(script)
+        let rows: [[String: Any]] = raw
+            .split(separator: "\n")
+            .compactMap { line in
+                let parts = line.split(separator: "\t", omittingEmptySubsequences: false)
+                guard parts.count >= 2 else { return nil }
+                return ["name": String(parts[0]), "selected": parts[1] == "true"]
+            }
+        return rows.isEmpty ? [["name": "iPhone", "selected": true]] : rows
+    }
+
+    private func selectAirPlayDevice(name: String) async -> Bool {
+        guard Self.isMusicAppRunning(), !name.isEmpty else { return false }
+        let esc = Self.escapeAppleScript(name)
+        let script = """
+        tell application "Music"
+            try
+                set selected of (first AirPlay device whose name is "\(esc)") to true
+                return "OK"
+            on error
+                return "ERR"
+            end try
+        end tell
+        """
+        return await Self.runAppleScriptAsync(script) == "OK"
     }
 
     private func setPaused(_ pause: Bool) async -> [String: Any] {
@@ -366,10 +527,14 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
             return ["backend": "musicApp", "playing": false, "trackId": "", "position": 0.0, "duration": 0.0]
         }
         usingMusicApp = true
+        let isPlaying = parts[0] == "playing"
+        let reportedId = parts[1]
+        let inGrace = !isPlaying && Date() < pendingPlayUntil && (reportedId == pendingPlayTrackId || reportedId.isEmpty)
+        if isPlaying { pendingPlayUntil = .distantPast }
         return [
             "backend": "musicApp",
-            "playing": parts[0] == "playing",
-            "trackId": parts[1],
+            "playing": isPlaying || inGrace,
+            "trackId": reportedId.isEmpty ? pendingPlayTrackId : reportedId,
             "position": Double(parts[2]) ?? 0,
             "duration": Double(parts[3]) ?? 0,
             "title": parts[4],
@@ -382,6 +547,13 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
 
     private static func isHexId(_ id: String) -> Bool {
         id.count == 16 && id.allSatisfy { $0.isHexDigit }
+    }
+
+    private static func escapeAppleScript(_ s: String) -> String {
+        s.replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "\"", with: "\\\"")
+            .replacingOccurrences(of: "\n", with: " ")
+            .replacingOccurrences(of: "\r", with: " ")
     }
 
     private static func isMusicAppRunning() -> Bool {
@@ -425,10 +597,10 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
     /// Clean synthetic fixture used exclusively during --verify tests so personal music data is never accessed.
     private static func verifyFixture(action: String, body: [String: Any]) -> Any {
         let tracks: [[String: Any]] = [
-            ["id": "0000000000000001", "title": "Silver Lake", "artist": "Bay Ensemble", "album": "Pacific Morning", "genre": "Instrumental", "composer": "", "trackNumber": 1, "duration": 214.0, "rating": 80, "albumKey": "Pacific Morning||Bay Ensemble", "hasArtwork": false, "local": true],
-            ["id": "0000000000000002", "title": "Evening Ferry", "artist": "Bay Ensemble", "album": "Pacific Morning", "genre": "Instrumental", "composer": "", "trackNumber": 2, "duration": 188.0, "rating": 60, "albumKey": "Pacific Morning||Bay Ensemble", "hasArtwork": false, "local": true],
-            ["id": "0000000000000003", "title": "Harbor Lights", "artist": "Coastal Trio", "album": "Pier Sessions", "genre": "Jazz", "composer": "", "trackNumber": 1, "duration": 246.0, "rating": 60, "albumKey": "Pier Sessions||Coastal Trio", "hasArtwork": false, "local": true],
-            ["id": "0000000000000004", "title": "Morning Dew", "artist": "Studio Quartet", "album": "Glass Reflections", "genre": "Ambient", "composer": "", "trackNumber": 1, "duration": 195.0, "rating": 80, "albumKey": "Glass Reflections||Studio Quartet", "hasArtwork": false, "local": true]
+            ["id": "0000000000000001", "title": "Silver Lake", "artist": "Bay Ensemble", "album": "Pacific Morning", "albumArtist": "Bay Ensemble", "genre": "Instrumental", "composer": "L. Chen", "year": 2011, "trackNumber": 1, "discNumber": 1, "compilation": false, "playCount": 12, "duration": 214.0, "rating": 80, "kind": "song", "albumKey": "Pacific Morning||Bay Ensemble", "hasArtwork": false, "local": true],
+            ["id": "0000000000000002", "title": "Evening Ferry", "artist": "Bay Ensemble", "album": "Pacific Morning", "albumArtist": "Bay Ensemble", "genre": "Instrumental", "composer": "L. Chen", "year": 2011, "trackNumber": 2, "discNumber": 1, "compilation": false, "playCount": 7, "duration": 188.0, "rating": 60, "kind": "song", "albumKey": "Pacific Morning||Bay Ensemble", "hasArtwork": false, "local": true],
+            ["id": "0000000000000003", "title": "Harbor Lights", "artist": "Coastal Trio", "album": "Pier Sessions", "albumArtist": "Coastal Trio", "genre": "Jazz", "composer": "M. Reyes", "year": 2010, "trackNumber": 1, "discNumber": 1, "compilation": false, "playCount": 9, "duration": 246.0, "rating": 60, "kind": "song", "albumKey": "Pier Sessions||Coastal Trio", "hasArtwork": false, "local": true],
+            ["id": "0000000000000004", "title": "Morning Dew", "artist": "Studio Quartet", "album": "Glass Reflections", "albumArtist": "Studio Quartet", "genre": "Ambient", "composer": "A. Sato", "year": 2012, "trackNumber": 1, "discNumber": 1, "compilation": false, "playCount": 4, "duration": 195.0, "rating": 80, "kind": "song", "albumKey": "Glass Reflections||Studio Quartet", "hasArtwork": false, "local": true]
         ]
         switch action {
         case "library":
@@ -439,6 +611,12 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
             ]
         case "artwork":
             return ""
+        case "lyrics":
+            return "Golden light across the bay\nQuiet ripples fade away\nDrifting slowly toward the pier\nEvening shadows drawing near"
+        case "airplay":
+            return [["name": "iPhone", "selected": true], ["name": "Living Room Apple TV", "selected": false]]
+        case "rate", "selectAirplay":
+            return true
         case "play":
             verifyPlaying = true
             return ["ok": true, "backend": "local", "playing": true, "trackId": (body["id"] as? String) ?? "0000000000000001", "position": 35.0, "duration": 214.0]

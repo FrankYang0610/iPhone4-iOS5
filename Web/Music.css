@@ -8,7 +8,7 @@
 .mu-app :where(button,input) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; -webkit-appearance:none }
 .mu-app button { cursor:pointer }
 .mu-app button:disabled { opacity:.38; cursor:default }
-.mu-app input[type=search] { min-width:0; -webkit-user-select:text; user-select:text; cursor:text }
+.mu-app input[type=search], .mu-app input[type=text] { min-width:0; -webkit-user-select:text; user-select:text; cursor:text }
 .mu-app svg { display:block; pointer-events:none }
 
 /* Brushed silver metallic browse nav bar (classic iOS 5 Music) */
@@ -24,7 +24,7 @@
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   font:700 19px/24px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.35px;
 }
-.mu-nav > div { position:relative; z-index:1; display:flex; align-items:center }
+.mu-nav > div { position:relative; z-index:1; display:flex; align-items:center; gap:4px }
 .mu-sbtn {
   min-width:34px; height:30px; padding:0 8px; border-radius:5px;
   border:1px solid #7d8794; color:#3b4450; font:700 11.5px/28px 'Helvetica Neue',Helvetica,sans-serif;
@@ -33,8 +33,13 @@
   display:inline-flex; align-items:center; justify-content:center;
 }
 .mu-sbtn:active { filter:brightness(.88) }
+.mu-sbtn.blue {
+  color:#fff; text-shadow:0 -1px #0006; border-color:#2c5286;
+  background:linear-gradient(#78b2f8,#3a7fe3 49%,#1f66d4 51%,#2e74df);
+}
 .mu-sbtn.back {
-  position:relative; margin-left:4px; padding-left:14px; border-left:0;
+  position:relative; margin-left:4px; padding-left:14px; border-left:0; max-width:86px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
 }
 .mu-sbtn.back:before {
@@ -48,8 +53,10 @@
   color:#fff; text-shadow:0 -1px #0006; border-color:#2c5286;
   background:linear-gradient(#78b2f8,#3a7fe3 49%,#1f66d4 51%,#2e74df);
 }
+.mu-sbtn.cf-ic { width:30px; min-width:30px; padding:0 }
+.mu-sbtn.cf-ic svg { width:17px; height:15px }
 
-/* Search & Shuffle rows */
+/* Search, Section Headers & Browse Lists */
 .mu-search {
   padding:7px 8px; background:linear-gradient(#e7ebf0,#bdc6d2); border-bottom:1px solid #8a97a6;
 }
@@ -72,7 +79,7 @@
 .mu-az button { font:700 9px/9.5px 'Helvetica Neue',Helvetica,sans-serif; color:#5b6778; width:17px; text-align:center }
 
 .mu-row {
-  display:flex; align-items:center; width:100%; min-height:48px; padding:6px 24px 6px 11px; gap:10px;
+  display:flex; align-items:center; width:100%; min-height:46px; padding:6px 24px 6px 11px; gap:10px;
   border-bottom:1px solid #d5d7dc; background:#fff; text-align:left;
 }
 .mu-row.no-az { padding-right:12px }
@@ -87,6 +94,15 @@
   margin-top:2px; font:400 12.5px/15px 'Helvetica Neue',Helvetica,sans-serif; color:#6f757e;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
+.mu-row-num {
+  width:24px; text-align:right; color:#777e88; font:700 13px/16px Helvetica; font-variant-numeric:tabular-nums;
+}
+.mu-row-dur {
+  color:#7a818c; font:400 13px/16px Helvetica; font-variant-numeric:tabular-nums;
+}
+.mu-row-ic { width:26px; height:26px; display:grid; place-items:center; color:#5b6778 }
+.mu-row-ic svg { width:22px; height:22px }
+.mu-row-ic.blue { color:#2272e0 }
 .mu-thumb {
   width:46px; height:46px; border-radius:2px; overflow:hidden; flex-shrink:0;
   background:linear-gradient(#d8dce2,#adb3bc); border:1px solid #b5bac2;
@@ -96,11 +112,83 @@
 .mu-thumb svg { width:24px; height:24px }
 .mu-chev { width:8px; height:8px; border:solid #989ea6; border-width:2.5px 2.5px 0 0; transform:rotate(45deg) }
 .mu-playing-ic { width:16px; height:16px; color:#2272e0; flex-shrink:0 }
+.mu-check { color:#2272e0; font:700 17px/1 Helvetica }
+.mu-del-pill {
+  padding:4px 9px; border-radius:5px; font:700 11.5px/14px Helvetica; color:#fff;
+  background:linear-gradient(#e96159,#c8271f 50%,#b21c15); border:1px solid #8a140e;
+}
 .mu-shuffle-row {
   display:flex; align-items:center; justify-content:space-between; width:100%; height:44px; padding:0 24px 0 12px;
   border-bottom:1px solid #d5d7dc; background:#f7f8fa; font:700 16px/44px 'Helvetica Neue',Helvetica,sans-serif; color:#2b3440;
 }
+.mu-shuffle-row.no-az { padding-right:14px }
 .mu-shuffle-row svg { width:20px; height:16px; color:#4f5c6e }
+.mu-count-foot {
+  padding:14px 12px 18px; text-align:center; font:400 15px/18px Helvetica; color:#777e88;
+}
+
+/* Classic iOS 5 Album Detail Header Card */
+.mu-album-hdr {
+  display:flex; gap:12px; padding:12px; align-items:center;
+  background:linear-gradient(#f4f5f7,#dfe3e9); border-bottom:1px solid #c3c8d0;
+}
+.mu-album-art {
+  width:82px; height:82px; border-radius:2px; overflow:hidden; flex-shrink:0;
+  background:linear-gradient(#d8dce2,#adb3bc); border:1px solid #9aa1ab;
+  box-shadow:0 2px 5px #0004; display:grid; place-items:center; color:#666d78;
+}
+.mu-album-art img { width:100%; height:100%; object-fit:cover; display:block }
+.mu-album-art svg { width:36px; height:36px }
+.mu-album-meta { flex:1; min-width:0 }
+.mu-album-artist { font:700 12.5px/15px Helvetica; color:#4d5664; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.mu-album-title { margin-top:2px; font:700 16px/19px Helvetica; color:#111; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+.mu-album-stats { margin-top:4px; font:400 12px/15px Helvetica; color:#676f7a }
+
+/* Genius / Playlist Action Bar */
+.mu-sub-bar {
+  display:flex; gap:8px; padding:8px 10px; background:linear-gradient(#eaedf2,#cfd6e0);
+  border-bottom:1px solid #aeb7c4;
+}
+.mu-sub-bar button {
+  flex:1; height:29px; border-radius:5px; border:1px solid #8a94a2; color:#2f3946;
+  font:700 12px/27px Helvetica; text-shadow:0 1px #fffb;
+  background:linear-gradient(#fcfdff,#d7dde6 50%,#c5cdd8);
+}
+.mu-sub-bar button:active { filter:brightness(.9) }
+
+/* More -> Configure Tab Bar Modal (exact iOS 5 Guide p. 76) */
+.mu-config {
+  position:absolute; inset:0; z-index:18; display:flex; flex-direction:column;
+  background:#d4d8e0; color:#2c3543;
+}
+.mu-config-tip {
+  padding:10px 14px 6px; text-align:center; font:400 12.5px/16px Helvetica; color:#4b5565; text-shadow:0 1px #fffb;
+}
+.mu-config-grid {
+  flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:10px 14px; align-content:start;
+}
+.mu-cfg-item {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  padding:10px 4px; border-radius:8px; border:1px solid transparent; color:#2b3646;
+  font:700 11.5px/13px Helvetica; text-shadow:0 1px #fff9;
+}
+.mu-cfg-item.picked {
+  background:#347ae822; border-color:#2c73e2; box-shadow:0 0 0 2px #2c73e233;
+}
+.mu-cfg-item svg { width:30px; height:28px }
+.mu-cfg-slots {
+  display:flex; height:52px; padding:3px 2px;
+  background:linear-gradient(#2f2f2f,#161616 49%,#000 50%,#000);
+  box-shadow:inset 0 1px #464646;
+}
+.mu-cfg-slots button {
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color:#d6d9df; font:700 10px/11px Helvetica; border-radius:4px; margin:1px;
+  border:1px dashed #ffffff44;
+}
+.mu-cfg-slots button.target { border-color:#5bb8ff; background:#3fa8f82b; color:#fff }
+.mu-cfg-slots button.fixed { border-color:transparent; opacity:.55; cursor:default }
+.mu-cfg-slots svg { width:24px; height:23px }
 
 /* Bottom glossy black 5-tab bar */
 .mu-tabs {
@@ -133,6 +221,53 @@
   height:32px; padding:0 14px; border-radius:6px; border:1px solid #2c5286; color:#fff;
   font:700 13px/30px 'Helvetica Neue',Helvetica,sans-serif; text-shadow:0 -1px #0006;
   background:linear-gradient(#78b2f8,#3a7fe3 49%,#1f66d4 51%,#2e74df);
+}
+
+/* iOS 5 Playlist Name Alert Dialog */
+.mu-alert-bg {
+  position:absolute; inset:0; z-index:35; background:#0008; display:grid; place-items:center; padding:18px;
+}
+.mu-alert {
+  width:270px; border-radius:12px; padding:14px 14px 12px; color:#fff; text-align:center;
+  background:linear-gradient(#354f82ee,#192b52f5 46%,#122246f5);
+  border:2px solid #d5dfef; box-shadow:0 8px 22px #000c,inset 0 1px #ffffff88;
+}
+.mu-alert b { display:block; font:700 16px/20px Helvetica; text-shadow:0 -1px #000a }
+.mu-alert p { margin:5px 0 10px; font:400 13px/16px Helvetica; color:#dce5f5 }
+.mu-alert input {
+  width:100%; height:30px; padding:0 8px; border-radius:4px; background:#fff; color:#111;
+  font:400 14px/30px Helvetica; box-shadow:inset 0 1px 3px #0006; margin-bottom:12px;
+}
+.mu-alert-btns { display:flex; gap:8px }
+.mu-alert-btns button {
+  flex:1; height:36px; border-radius:6px; border:1px solid #0e1a36; color:#fff;
+  font:700 15px/34px Helvetica; text-shadow:0 -1px #0008;
+  background:linear-gradient(#6681b3,#314e87 49%,#213c73 50%,#2d4a84);
+  box-shadow:inset 0 1px #ffffff55;
+}
+.mu-alert-btns button.ok {
+  background:linear-gradient(#8ca6d6,#4e71b3 49%,#36599c 50%,#466aad);
+}
+
+/* AirPlay Action Sheet */
+.mu-sheet-bg {
+  position:absolute; inset:0; z-index:35; background:#0008; display:flex; flex-direction:column; justify-content:flex-end;
+}
+.mu-sheet {
+  padding:12px 16px 14px; background:linear-gradient(#4c5360eb,#1f232bf5 18%,#111318f8);
+  border-top:1px solid #ffffff55; box-shadow:0 -4px 18px #000b;
+}
+.mu-sheet-title { text-align:center; font:400 13px/16px Helvetica; color:#d4dae4; margin-bottom:10px; text-shadow:0 -1px #000 }
+.mu-sheet-btn {
+  display:flex; align-items:center; justify-content:space-between; width:100%; height:42px; padding:0 14px;
+  margin-bottom:8px; border-radius:9px; border:1px solid #000; color:#111;
+  font:700 16px/40px Helvetica; text-shadow:0 1px #fffb;
+  background:linear-gradient(#f8f9fb,#d6dae0 50%,#c5cad2);
+  box-shadow:inset 0 1px #fff,0 1px #ffffff24;
+}
+.mu-sheet-btn.cancel {
+  justify-content:center; color:#fff; text-shadow:0 -1px #000; margin-top:4px; margin-bottom:0;
+  background:linear-gradient(#4a4e57,#262930 49%,#16181d 50%,#1f2228);
 }
 
 /* NOW PLAYING SCREEN (exact Official Guide pp. 76-78) */
@@ -178,6 +313,17 @@
 .mu-art-placeholder { color:#7a808a; opacity:.55 }
 .mu-art-placeholder svg { width:128px; height:128px }
 
+/* Lyrics Overlay (Guide pp. 76-77) */
+.mu-lyrics {
+  position:absolute; inset:82px 0 0; z-index:3; padding:12px 18px 18px;
+  overflow-y:auto; overscroll-behavior:contain; text-align:center;
+  background:linear-gradient(#000000b3,#000000cc);
+  font:700 14px/20px 'Helvetica Neue',Helvetica,sans-serif; color:#f2f5fa;
+  text-shadow:0 1px 3px #000; white-space:pre-line;
+  transition:opacity .2s ease;
+}
+.mu-lyrics.hidden { opacity:0; pointer-events:none }
+
 /* Scrubber & Repeat/Genius/Shuffle Overlay HUD (exact p. 77) */
 .mu-hud {
   position:absolute; left:0; right:0; top:0; z-index:4; padding:6px 10px 8px;
@@ -187,6 +333,9 @@
 .mu-hud.hidden { opacity:0; transform:translateY(-10px); pointer-events:none }
 .mu-hud-idx {
   text-align:center; font:700 11px/13px 'Helvetica Neue',Helvetica,sans-serif; color:#d4d8df; margin-bottom:4px;
+}
+.mu-scrub-speed {
+  text-align:center; font:700 10.5px/13px Helvetica; color:#ffd666; margin-bottom:3px;
 }
 .mu-scrub-row {
   display:flex; align-items:center; gap:7px;
@@ -269,4 +418,66 @@
   background:radial-gradient(circle at 38% 30%,#ffffff,#e4e8ee 48%,#a7aeb8 85%,#cfd5dd);
   box-shadow:0 1px 4px #000d,inset 0 1px #fff;
 }
-.mu-airplay { width:22px; height:18px; color:#cfd4dc }
+.mu-airplay { width:24px; height:22px; display:grid; place-items:center; color:#cfd4dc }
+.mu-airplay svg { width:22px; height:18px }
+.mu-airplay.active { color:#59baff }
+
+/* COVER FLOW (exact iOS 5 Guide p. 78) */
+.mu-cf {
+  position:absolute; inset:0; z-index:24; display:flex; flex-direction:column;
+  background:radial-gradient(ellipse at 50% 42%,#24272e,#07080a 72%,#000);
+  color:#fff; overflow:hidden;
+}
+.mu-cf-top {
+  display:flex; align-items:center; justify-content:space-between; height:38px; padding:0 10px;
+}
+.mu-cf-exit {
+  height:26px; padding:0 10px; border-radius:13px; border:1px solid #ffffff3a;
+  background:#ffffff16; color:#eef2f8; font:700 11.5px/24px Helvetica;
+}
+.mu-cf-stage {
+  position:relative; flex:1; perspective:680px; overflow:hidden; touch-action:pan-y;
+}
+.mu-cf-item {
+  position:absolute; left:50%; top:42%; width:174px; height:174px;
+  margin-left:-87px; margin-top:-94px; transform-style:preserve-3d;
+  transition:transform .34s cubic-bezier(.2,.82,.3,1), opacity .3s ease;
+  cursor:pointer;
+}
+.mu-cf-cover {
+  width:174px; height:174px; border-radius:2px; overflow:hidden;
+  background:linear-gradient(#424750,#1d2026); border:1px solid #ffffff26;
+  box-shadow:0 8px 26px #000c; display:grid; place-items:center; color:#7c8390;
+  -webkit-box-reflect:below 2px linear-gradient(transparent 55%, rgba(0,0,0,.46));
+}
+.mu-cf-cover img { width:100%; height:100%; object-fit:cover; display:block }
+.mu-cf-cover svg { width:64px; height:64px }
+.mu-cf-back {
+  position:absolute; inset:0; border-radius:4px; overflow:hidden;
+  background:linear-gradient(#24272ee8,#111318f5); border:1px solid #ffffff3a;
+  display:flex; flex-direction:column;
+}
+.mu-cf-back-hdr {
+  padding:8px 10px; border-bottom:1px solid #ffffff22; text-align:center;
+  background:#ffffff10;
+}
+.mu-cf-back-hdr b { display:block; font:700 12.5px/15px Helvetica; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.mu-cf-back-hdr span { display:block; font:400 11px/14px Helvetica; color:#b8bec8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.mu-cf-back-list { flex:1; overflow-y:auto }
+.mu-cf-back-list button {
+  display:flex; align-items:center; width:100%; padding:6px 8px; gap:6px;
+  border-bottom:1px solid #ffffff14; font:400 12px/14px Helvetica; color:#e5e9f0; text-align:left;
+}
+.mu-cf-back-list button.active { background:#2a7bf255; font-weight:700 }
+.mu-cf-back-list button span:nth-child(2) { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.mu-cf-foot {
+  height:74px; padding:0 16px 10px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.mu-cf-round {
+  width:32px; height:32px; border-radius:50%; border:1.5px solid #ffffff77;
+  background:#00000088; color:#fff; display:grid; place-items:center; font:700 14px/1 Georgia,serif;
+}
+.mu-cf-round svg { width:14px; height:14px }
+.mu-cf-cap { flex:1; min-width:0; text-align:center; text-shadow:0 1px 3px #000 }
+.mu-cf-cap b { display:block; font:700 14px/18px Helvetica; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.mu-cf-cap span { display:block; font:400 12.5px/16px Helvetica; color:#b6bcc6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }

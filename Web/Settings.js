@@ -103,8 +103,10 @@
       carrier: 'Carrier', sounds: 'Sounds', ringtone: 'Ringtone', textTone: 'Text Tone',
       brightness: 'Brightness', wallpaper: 'Wallpaper', general: 'General', about: 'About',
       update: 'Software Update', usage: 'Usage', datetime: 'Date & Time', autolock: 'Auto-Lock',
-      keyboard: 'Keyboard', reset: 'Reset', notes: 'Notes', safari: 'Safari', messages: 'Messages'
+      keyboard: 'Keyboard', reset: 'Reset', notes: 'Notes', safari: 'Safari', messages: 'Messages',
+      music: 'Music', musicEq: 'EQ'
     };
+    const MUSIC_EQS = ['Off', 'Acoustic', 'Bass Booster', 'Classical', 'Electronic', 'Jazz', 'Pop', 'Rock', 'Treble Booster'];
 
     function pageBody(page) {
       switch (page) {
@@ -124,6 +126,7 @@
           ]) + group([
             navRow('Safari', 'safari', '', imgIco('safari')),
             navRow('Messages', 'messages', '', imgIco('messages')),
+            navRow('Music', 'music', '', imgIco('music')),
             navRow('Notes', 'notes', '', imgIco('notes'))
           ]);
 
@@ -274,6 +277,24 @@
             toggleRow('iMessage', prefs.imessage, 'pref:imessage'),
             toggleRow('Send Read Receipts', prefs.readReceipts, 'pref:readReceipts')
           ]);
+
+        case 'music': {
+          const ms = window.ClassicMusic?.getSettings?.() || {};
+          return group([
+            toggleRow('Shake to Shuffle', ms.shakeToShuffle, 'musicToggle:shakeToShuffle'),
+            toggleRow('Sound Check', ms.soundCheck, 'musicToggle:soundCheck'),
+            navRow('EQ', 'musicEq', ms.eq || 'Off'),
+            `<div class="st-row st-slider-row"><span style="font-size:13px;margin-right:8px">Volume Limit</span><input type="range" id="st-mvol" min="20" max="100" value="${ms.volumeLimit || 100}" aria-label="Volume Limit"></div>`,
+            toggleRow('Lyrics & Podcast Info', ms.lyricsInfo, 'musicToggle:lyricsInfo')
+          ]) + group([
+            toggleRow('iTunes Match', ms.itunesMatch, 'musicToggle:itunesMatch')
+          ]) + '<p class="st-foot">Controls playback, lyrics overlay, and volume ceiling in the Music app.</p>';
+        }
+
+        case 'musicEq': {
+          const curEq = window.ClassicMusic?.getSettings?.().eq || 'Off';
+          return group(MUSIC_EQS.map(eq => checkRow(eq, eq === curEq, 'musicEq:' + eq)));
+        }
       }
       return '';
     }
@@ -306,6 +327,7 @@
     root.addEventListener('input', e => {
       if (e.target.id === 'st-bright') ui.configure({ brightness: Number(e.target.value) / 100 });
       else if (e.target.id === 'st-vol') ui.configure({ volume: Number(e.target.value), muted: false });
+      else if (e.target.id === 'st-mvol') window.ClassicMusic?.setSettings?.({ volumeLimit: Number(e.target.value) });
     });
 
     root.addEventListener('click', e => {
@@ -363,6 +385,12 @@
         ui.configure({ wallpaper: Number(act.slice(5)) });
       } else if (act.startsWith('font:')) {
         window.ClassicNotes?.setFontName?.(act.slice(5));
+      } else if (act.startsWith('musicToggle:')) {
+        const key = act.slice(12);
+        const ms = window.ClassicMusic?.getSettings?.() || {};
+        window.ClassicMusic?.setSettings?.({ [key]: !ms[key] });
+      } else if (act.startsWith('musicEq:')) {
+        window.ClassicMusic?.setSettings?.({ eq: act.slice(8) });
       } else if (act === 'resetLayout') {
         ui.resetLayout();
         stack = ['root'];
