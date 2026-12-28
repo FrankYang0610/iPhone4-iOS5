@@ -1,0 +1,310 @@
+/* iOS 5.1 Game Center: 1:1 recreation matching Apple's iPhone User Guide (Ch. 20, pp. 112-114) */
+.gc-app {
+  position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#1d4e27; color:#fff; font:15px/1.25 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  text-align:left; -webkit-user-select:none; user-select:none;
+}
+.gc-app * { box-sizing:border-box; flex-shrink:0 }
+.gc-app :where(button,input) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; -webkit-appearance:none }
+.gc-app button { cursor:pointer }
+.gc-app input { -webkit-user-select:text; user-select:text; cursor:text }
+.gc-app svg { display:block; pointer-events:none }
+
+/* Polished Mahogany Wood Nav Bar (exact Guide p. 112) */
+.gc-nav {
+  position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between;
+  height:44px; padding:0 6px; color:#f7edd9;
+  background:
+    repeating-linear-gradient(178deg, rgba(255,220,175,.045) 0 2px, rgba(35,12,2,.07) 2px 5px, transparent 5px 11px),
+    linear-gradient(#9b5f33, #743e1b 48%, #5b2c10 51%, #6a3717 92%, #3a1a07);
+  box-shadow:inset 0 1px #e2b48377, inset 0 -1px #240d03, 0 2px 5px #0009;
+  text-shadow:0 -1px 1px #240d03;
+}
+.gc-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:152px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 19px/24px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.2px;
+}
+.gc-nav > div { position:relative; z-index:1; display:flex; align-items:center; gap:5px }
+.gc-wbtn {
+  min-width:34px; height:30px; padding:0 9px; border-radius:5px;
+  border:1px solid #2e1305; color:#fff5e4; font:700 12px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  background:linear-gradient(#a76a3c, #79421d 49%, #5c2d10 51%, #713b19);
+  box-shadow:inset 0 1px #e8ba8b66, 0 1px #ffffff28; text-shadow:0 -1px #230d03;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.gc-wbtn:active { filter:brightness(.86) }
+.gc-wbtn.back {
+  position:relative; margin-left:4px; padding-left:14px; border-left:0;
+  clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
+}
+.gc-wbtn.plus { font-size:20px; line-height:26px; width:34px; padding:0 }
+
+/* Green Casino Baize Felt Canvas */
+.gc-body {
+  position:relative; flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.045) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 20%, #4b9454, #2b6d38 56%, #184422 100%);
+  box-shadow:inset 0 5px 12px #0007, inset 0 -5px 10px #0006;
+}
+.gc-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:10px 10px 14px }
+.gc-scroll.flush { padding:0 0 14px }
+
+/* Classic Welcome / Achievement Drop-down Banner */
+.gc-banner {
+  position:absolute; left:8px; right:8px; top:6px; z-index:25;
+  display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:10px;
+  background:linear-gradient(#f8f9fb, #dce2ea 52%, #c9d1dc);
+  border:1.5px solid #485463; box-shadow:0 6px 16px #000b, inset 0 1px #fff;
+  color:#1c2530; animation:gcBannerDrop .38s cubic-bezier(.2,.85,.3,1);
+}
+@keyframes gcBannerDrop { from { transform:translateY(-64px); opacity:0 } to { transform:translateY(0); opacity:1 } }
+.gc-banner-ico { width:34px; height:34px; border-radius:7px; overflow:hidden; flex-shrink:0; box-shadow:0 1px 3px #0005 }
+.gc-banner-ico img, .gc-banner-ico svg { width:100%; height:100%; display:block }
+.gc-banner b { display:block; font:700 13.5px/16px Helvetica; color:#18202a }
+.gc-banner span { display:block; font:400 11.5px/14px Helvetica; color:#4f5a68 }
+
+/* ME TAB: Wood-Framed Felt Profile, Status Ribbon & Recessed Green Cards */
+.gc-acct-ribbon {
+  display:flex; align-items:center; justify-content:space-between; width:100%;
+  padding:9px 12px; margin-bottom:10px; border-radius:8px;
+  background:linear-gradient(#1b4724cc, #13351acc);
+  border:1px solid #0e2913; box-shadow:inset 0 1px 4px #0007, 0 1px #ffffff24;
+  color:#d9f0dd; font:700 12.5px/16px Helvetica; text-shadow:0 -1px #0008;
+}
+.gc-acct-ribbon span { font-weight:400; color:#a8d4b0 }
+
+.gc-me-card {
+  display:flex; align-items:center; gap:12px; padding:12px; border-radius:10px;
+  background:linear-gradient(#53233b, #361224 55%, #270b19);
+  border:1.5px solid #200712; box-shadow:0 3px 8px #0007, inset 0 1px #ffffff30;
+  margin-bottom:10px;
+}
+.gc-avatar {
+  position:relative; width:64px; height:64px; border-radius:10px; overflow:hidden;
+  border:2px solid #f2e4c8; box-shadow:0 2px 6px #0009; flex-shrink:0;
+  display:grid; place-items:center;
+}
+.gc-avatar svg { width:100%; height:100% }
+.gc-avatar-edit {
+  position:absolute; inset:auto 0 0; height:17px; background:#000a; color:#fff;
+  font:700 9.5px/17px Helvetica; text-align:center;
+}
+.gc-me-info { flex:1; min-width:0 }
+.gc-me-name { font:700 18px/22px Helvetica; color:#fff; text-shadow:0 -1px 2px #000 }
+.gc-me-sub { font:400 12px/15px Helvetica; color:#e5bfd2; margin-top:2px }
+.gc-status-btn {
+  display:flex; align-items:center; justify-content:space-between; width:100%;
+  margin-top:8px; padding:6px 10px; border-radius:6px;
+  background:linear-gradient(#1f0914aa, #321121aa); border:1px solid #ffffff26;
+  color:#f8e8f0; font:italic 12.5px/15px Helvetica; text-align:left;
+}
+.gc-status-btn span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1 }
+
+.gc-ribbons { display:flex; flex-direction:column; gap:8px; margin-bottom:12px }
+.gc-ribbon {
+  display:flex; align-items:center; width:100%; padding:11px 13px; border-radius:9px; gap:10px;
+  background:linear-gradient(#3f834a, #2c6836 50%, #23572c);
+  border:1px solid #163d1d; box-shadow:0 2px 5px #0006, inset 0 1px #ffffff38;
+  color:#fff; text-shadow:0 -1px 1px #0f2c14;
+}
+.gc-ribbon:active { filter:brightness(.9) }
+.gc-ribbon-num {
+  min-width:52px; font:700 22px/24px Helvetica; color:#f9e7a2; text-align:center;
+  text-shadow:0 -1px 2px #0a200e;
+}
+.gc-ribbon-lbl { flex:1; font:700 15px/18px Helvetica }
+.gc-ribbon-lbl small { display:block; font:400 11.5px/14px Helvetica; color:#cde8d1 }
+.gc-gold-chev { color:#f5dc82; font:700 18px/1 Helvetica; text-shadow:0 -1px #0008 }
+
+/* Golden Double-Chevron Section Header (exact Guide p. 112: » 8 Leaderboards «) */
+.gc-sec-hdr {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  margin:10px 0 8px; color:#f6e29c; font:700 13px/16px 'Helvetica Neue',Helvetica,sans-serif;
+  text-shadow:0 -1px 1px #0c2611;
+}
+.gc-sec-hdr i { font-style:normal; color:#e6c563; font-size:13px }
+
+/* Plum Velvet Game Info Hero Banner (exact Guide p. 112!) */
+.gc-hero {
+  background:
+    radial-gradient(circle at 25% 15%, #73294d, #48152d 55%, #2b0919 100%);
+  border-bottom:2px solid #1c0610; box-shadow:0 3px 8px #0008;
+  padding:12px 12px 0;
+}
+.gc-hero-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:11px }
+.gc-hero-titles { flex:1; min-width:0 }
+.gc-hero-titles h2 {
+  margin:0; font:900 22px/24px 'Georgia','Times New Roman',serif; letter-spacing:.3px;
+  color:#fff; text-shadow:0 2px 4px #000b; text-transform:uppercase;
+}
+.gc-hero-titles span {
+  display:block; margin-top:4px; font:700 10.5px/13px Helvetica; color:#ddb7ca;
+  letter-spacing:.4px; text-transform:uppercase;
+}
+.gc-hero-icon {
+  width:64px; height:64px; border-radius:12px; overflow:hidden;
+  border:2px solid #f7e6bf; box-shadow:0 3px 8px #000a;
+}
+.gc-hero-icon svg { width:100%; height:100% }
+
+/* Gold / Plum 3-Segment Control (exact Guide p. 112: Leaderboards | Achievements | Players) */
+.gc-seg {
+  display:flex; margin:0 -12px; padding:6px 10px 8px; gap:2px;
+  background:linear-gradient(#2d0b1a, #1f0611);
+  border-top:1px solid #ffffff20;
+}
+.gc-seg button {
+  flex:1; height:27px; border-radius:4px; border:1px solid #14030b;
+  font:700 11.5px/25px Helvetica; color:#e6cdd9; text-shadow:0 -1px #000;
+  background:linear-gradient(#5c223f, #3e1429 49%, #2f0d1e 51%, #3d1428);
+  box-shadow:inset 0 1px #ffffff26;
+}
+.gc-seg button.selected {
+  color:#382205; text-shadow:0 1px #fff4b8; border-color:#593d08;
+  background:linear-gradient(#fce78c, #e4b842 49%, #cf9a22 51%, #e6bc47);
+  box-shadow:inset 0 1px #fff8cc, 0 1px 3px #0008;
+}
+
+/* Emerald Glossy Felt Pill Rows (exact Guide p. 112!) */
+.gc-list { padding:0 10px; display:flex; flex-direction:column; gap:7px }
+.gc-pill {
+  display:flex; align-items:center; width:100%; padding:8px 10px; gap:10px; border-radius:9px;
+  background:linear-gradient(#428a4f, #2f703b 49%, #266031 51%, #2d6c38);
+  border:1px solid #163d1e; box-shadow:0 2px 5px #0007, inset 0 1px #ffffff42;
+  color:#fff; text-align:left;
+}
+.gc-pill:active { filter:brightness(.88) }
+.gc-lb-badge {
+  width:38px; height:38px; border-radius:50%; flex-shrink:0;
+  background:radial-gradient(circle at 35% 30%, #83c2ff, #276fd6 62%, #174694);
+  border:2px solid #dfe8f5; box-shadow:0 2px 4px #0008;
+  display:grid; place-items:center; color:#fff;
+}
+.gc-lb-badge svg { width:20px; height:20px }
+.gc-lb-badge.gold { background:radial-gradient(circle at 35% 30%, #fff1a6, #d99c22 65%, #8f5c08); border-color:#fff0b8 }
+.gc-lb-badge.locked { background:radial-gradient(circle at 35% 30%, #869289, #4a574d 68%, #2e3830); border-color:#a5b3a8 }
+.gc-pill-info { flex:1; min-width:0 }
+.gc-pill-kicker { font:700 10.5px/13px Helvetica; color:#13381a; text-shadow:0 1px #ffffff38 }
+.gc-pill-title {
+  font:700 15px/18px Helvetica; color:#fff; text-shadow:0 -1px 1px #0d2b13;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.gc-pill-sub { font:400 11px/14px Helvetica; color:#d2ebd6; margin-top:1px }
+.gc-pts-tag {
+  padding:3px 7px; border-radius:10px; font:700 11px/14px Helvetica;
+  background:#153b1c; border:1px solid #ffffff30; color:#f9e69b;
+}
+
+/* Search Input on Felt */
+.gc-search-wrap { padding:8px 10px 4px }
+.gc-search {
+  width:100%; height:29px; padding:0 12px; border-radius:15px; background:#fff; color:#111;
+  font:400 14px/29px Helvetica; box-shadow:inset 0 1px 3px #0008, 0 1px #ffffff44;
+}
+
+/* Leaderboard Score Rows */
+.gc-rank-row {
+  display:flex; align-items:center; padding:9px 11px; gap:10px; border-radius:8px;
+  background:linear-gradient(#f9fafb, #e3e7ec); color:#1a222b;
+  border:1px solid #163d1e; box-shadow:0 1px 4px #0006;
+}
+.gc-rank-row.me { background:linear-gradient(#fff8d8, #f7df8a); border-color:#8a6209 }
+.gc-rank-num { width:28px; font:700 15px/18px Helvetica; color:#2b6d38; text-align:center }
+.gc-rank-name { flex:1; min-width:0; font:700 14.5px/17px Helvetica; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.gc-rank-score { font:700 14px/17px Helvetica; color:#1f4f28; font-variant-numeric:tabular-nums }
+
+/* Action Buttons on Felt (Accept / Ignore / Play / Invite) */
+.gc-btn-row { display:flex; gap:8px; margin-top:8px }
+.gc-btn {
+  flex:1; height:34px; border-radius:7px; border:1px solid #113017;
+  font:700 13.5px/32px Helvetica; color:#fff; text-shadow:0 -1px #0008;
+  background:linear-gradient(#5ea86a, #377c43 49%, #2a6835 51%, #357a41);
+  box-shadow:inset 0 1px #ffffff44, 0 2px 4px #0006;
+}
+.gc-btn.gold {
+  color:#382205; text-shadow:0 1px #fff4b8; border-color:#593d08;
+  background:linear-gradient(#fce78c, #e4b842 49%, #cf9a22 51%, #e6bc47);
+}
+.gc-btn.red {
+  border-color:#5e100c; background:linear-gradient(#e46962, #bd2a22 49%, #9f1e17 51%, #b92820);
+}
+.gc-btn.gray {
+  border-color:#2c323a; background:linear-gradient(#7f8792, #525963 49%, #3f454e 51%, #4f5660);
+}
+
+/* Built-in Playable Mini-Game Overlay */
+.gc-mini {
+  position:absolute; inset:0; z-index:22; display:flex; flex-direction:column;
+  background:radial-gradient(circle at 50% 35%, #27374d, #111824 85%); color:#fff;
+}
+.gc-mini-arena {
+  position:relative; flex:1; overflow:hidden; margin:10px; border-radius:12px;
+  border:2px solid #ffffff28; background:linear-gradient(#1a2c44, #0d1726);
+  box-shadow:inset 0 4px 18px #000a;
+}
+.gc-mini-hud {
+  display:flex; justify-content:space-between; padding:10px 14px 0;
+  font:700 14px/18px Helvetica; color:#f9e69b; font-variant-numeric:tabular-nums;
+}
+.gc-target {
+  position:absolute; width:56px; height:56px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff4b8, #f4a62a 58%, #b85e08);
+  border:2px solid #fff; box-shadow:0 4px 14px #000a;
+  display:grid; place-items:center; font:700 22px/1 Helvetica; color:#5a2600;
+  transition:transform .08s ease;
+}
+.gc-target:active { transform:scale(.85) }
+.gc-mini-over {
+  position:absolute; inset:0; background:#000b; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:20px; text-align:center; gap:10px;
+}
+
+/* Modals & Sheets */
+.gc-modal-bg {
+  position:absolute; inset:0; z-index:30; background:#0009; display:grid; place-items:center; padding:16px;
+}
+.gc-modal {
+  width:274px; border-radius:12px; padding:14px; color:#fff; text-align:center;
+  background:linear-gradient(#354f82ee, #192b52f5 46%, #122246f5);
+  border:2px solid #d5dfef; box-shadow:0 8px 22px #000c, inset 0 1px #ffffff88;
+}
+.gc-modal b { display:block; font:700 16px/20px Helvetica; text-shadow:0 -1px #000a }
+.gc-modal p { margin:5px 0 10px; font:400 12.5px/16px Helvetica; color:#dce5f5 }
+.gc-modal input {
+  width:100%; height:30px; padding:0 9px; border-radius:5px; background:#fff; color:#111;
+  font:400 14px/30px Helvetica; margin-bottom:10px; box-shadow:inset 0 1px 3px #0006;
+}
+.gc-avatar-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0 12px }
+.gc-avatar-opt {
+  height:68px; border-radius:10px; overflow:hidden; border:2px solid #ffffff55;
+  display:grid; place-items:center;
+}
+.gc-avatar-opt.picked { border-color:#fce78c; box-shadow:0 0 0 2px #fce78c88 }
+
+/* Bottom Polished Mahogany Wood 4-Tab Bar (exact Guide p. 112!) */
+.gc-tabs {
+  display:flex; height:49px; padding:2px 3px 1px; z-index:5;
+  background:
+    repeating-linear-gradient(178deg, rgba(255,220,175,.04) 0 2px, rgba(35,12,2,.07) 2px 5px, transparent 5px 11px),
+    linear-gradient(#8e532a, #643314 48%, #4c230a 51%, #5c2d10);
+  box-shadow:inset 0 1px #e2b48366, 0 -2px 5px #0007;
+}
+.gc-tabs button {
+  position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color:#d9bca0; font:700 10px/11px 'Helvetica Neue',Helvetica,sans-serif; border-radius:5px; margin:1px;
+  text-shadow:0 -1px #240d03;
+}
+.gc-tabs button svg { width:25px; height:24px; filter:drop-shadow(0 -1px #240d03) }
+.gc-tabs button.selected {
+  color:#fff8eb;
+  background:linear-gradient(#00000044, #00000024);
+  box-shadow:inset 0 1px 4px #0008, 0 1px #ffffff22;
+}
+.gc-badge {
+  position:absolute; top:2px; right:14px; min-width:17px; height:17px; padding:0 4px;
+  border-radius:9px; border:1.5px solid #fff; color:#fff; font:700 10px/14px Helvetica;
+  background:linear-gradient(#ff6f69, #d4150d 55%, #b50c05); box-shadow:0 1px 3px #0009;
+}

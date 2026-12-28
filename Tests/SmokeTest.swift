@@ -258,6 +258,29 @@ enum SmokeTest {
                 print("Verified six-day and hourly forecasts, city search, units, offline retry, both widget views and simulated local weather.")
                 exit(0)
             }
+            if CommandLine.arguments.contains("--skeuo") {
+                // Game Center
+                try await check("PhoneUI.launch('gamecenter'); return !!document.querySelector('.gc-app');")
+                try await pause(150)
+                try await capture("GameCenterGames")
+                try await check("document.querySelector('[data-gc=openGame][data-arg=rope]').click(); return !!document.querySelector('.gc-hero');")
+                try await capture("GameCenterInfo")
+                try await check("document.querySelector('[data-gc=gameSub][data-arg=Achievements]').click(); return document.querySelectorAll('.gc-pill').length === 3;")
+                try await capture("GameCenterAchievements")
+                try await check("document.querySelector('[data-gc=tab][data-arg=Me]').click(); return !!document.querySelector('.gc-me-card');")
+                try await capture("GameCenterMe")
+                try await check("document.querySelector('[data-gc=tab][data-arg=Requests]').click(); document.querySelector('[data-gc=openReq]').click(); document.querySelector('[data-gc=acceptReq]').click(); return !document.querySelector('.gc-badge');")
+                // Newsstand
+                try await check("PhoneUI.launch('newsstand'); return document.querySelectorAll('.ns-issue').length === 6;")
+                try await capture("NewsstandShelf")
+                try await check("document.querySelector('[data-ns=issue][data-arg=chronicle]').click(); return !!document.querySelector('.ns-reader');")
+                try await capture("NewsstandReader")
+                try await check("document.querySelector('[data-ns=closeReader]').click(); document.querySelector('[data-ns=openStore]').click(); return !!document.querySelector('.ns-store');")
+                try await capture("NewsstandStore")
+                try await check("document.querySelector('[data-ns=subscribe][data-arg=culinary]').click(); return document.querySelectorAll('.ns-issue').length === 7;")
+                print("Verified 1:1 iOS 5.1 Game Center and Newsstand.")
+                exit(0)
+            }
             if CommandLine.arguments.contains("--music") {
                 try await check("PhoneUI.launch('music'); return !!document.querySelector('.mu-app');")
                 try await waitFor("document.querySelectorAll('.mu-row').length >= 4")

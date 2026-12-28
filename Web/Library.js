@@ -124,6 +124,8 @@
     }
     function open(id,container) {
         if (id === 'settings') return window.ClassicSettings.open(container);
+        if (id === 'gamecenter') return window.ClassicGameCenter.open(container);
+        if (id === 'newsstand') return window.ClassicNewsstand.open(container);
         const ui = window.PhoneUI;
         const root = document.createElement('div');
         root.className = 'library lb-'+id;
