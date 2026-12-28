@@ -22,6 +22,7 @@ package:
 	codesign --force --sign - "$(APP)"
 
 run: build
+	-pkill -x "iPhone 4" 2>/dev/null || true
 	open "$(APP)"
 
 icon: test
