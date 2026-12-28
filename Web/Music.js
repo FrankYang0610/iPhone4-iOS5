@@ -410,19 +410,35 @@
       </div>`;
     }
 
+    let artObserver = null;
     function hydrateArtwork() {
-      root.querySelectorAll('[data-art-key]').forEach(el => {
+      artObserver?.disconnect();
+      artObserver = null;
+      const loadEl = el => {
         const key = el.dataset.artKey;
         const size = Number(el.dataset.artSize) || 96;
         requestArtwork(key, size, url => {
           if (!el.isConnected) return;
-          if (el.classList.contains('mu-art-full')) {
-            el.innerHTML = `<img src="${url}" alt="">`;
-          } else {
-            el.innerHTML = `<img src="${url}" alt="">`;
-          }
+          el.innerHTML = `<img src="${url}" alt="">`;
         });
-      });
+      };
+      const full = root.querySelector('.mu-art-full[data-art-key]');
+      if (full) loadEl(full);
+      const scroll = root.querySelector('.mu-scroll');
+      const thumbs = [...root.querySelectorAll('.mu-thumb[data-art-key]')];
+      if (!thumbs.length) return;
+      if (scroll && typeof IntersectionObserver !== 'undefined') {
+        artObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            artObserver.unobserve(entry.target);
+            loadEl(entry.target);
+          }
+        }, { root: scroll, rootMargin: '180px 0px' });
+        thumbs.forEach(el => artObserver.observe(el));
+      } else {
+        thumbs.slice(0, 24).forEach(loadEl);
+      }
     }
 
     function updateProgressOnly() {
@@ -614,6 +630,8 @@
 
     return () => {
       disposed = true;
+      artObserver?.disconnect();
+      artObserver = null;
       if (activeUpdater) activeUpdater = null;
       document.getElementById('device')?.classList.remove('darkBar');
       root.remove();

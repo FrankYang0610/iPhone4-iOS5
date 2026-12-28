@@ -63,11 +63,18 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
             let size = min(320, max(64, (body["size"] as? Int) ?? 120))
             let cacheKey = "\(key)|\(size)"
             if let cached = artworkCache[cacheKey] { return reply(cached, nil) }
-            if let art = artworkByKey[key], let dataUrl = Self.encodeArtwork(art, size: size) {
-                artworkCache[cacheKey] = dataUrl
-                return reply(dataUrl, nil)
+            guard let art = artworkByKey[key] else { return reply("", nil) }
+            Task { @MainActor in
+                let dataUrl = await Task.detached(priority: .utility) {
+                    Self.encodeArtwork(art, size: size)
+                }.value
+                if let dataUrl {
+                    self.artworkCache[cacheKey] = dataUrl
+                    reply(dataUrl, nil)
+                } else {
+                    reply("", nil)
+                }
             }
-            return reply("", nil)
         case "play":
             guard let id = body["id"] as? String, Self.isHexId(id) else {
                 return reply(["ok": false, "error": "Invalid track."], nil)
@@ -132,10 +139,14 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
             case .success(let lib):
                 library = lib
             case .failure(let err):
+                let nsErr = err as NSError
+                let message = (nsErr.domain == NSCocoaErrorDomain && nsErr.code == 4097)
+                    ? "Allow “Media & Apple Music” access in System Settings › Privacy & Security, then tap Refresh Library."
+                    : err.localizedDescription
                 return [
                     "tracks": [],
                     "playlists": [],
-                    "error": err.localizedDescription
+                    "error": message
                 ]
             }
         }
@@ -390,7 +401,7 @@ final class MusicServices: NSObject, WKScriptMessageHandlerWithReply, AVAudioPla
         }.value
     }
 
-    private static func encodeArtwork(_ artwork: ITLibArtwork, size: Int) -> String? {
+    private nonisolated static func encodeArtwork(_ artwork: ITLibArtwork, size: Int) -> String? {
         guard let image = artwork.image else { return nil }
         let target = NSSize(width: size, height: size)
         guard let rep = NSBitmapImageRep(
