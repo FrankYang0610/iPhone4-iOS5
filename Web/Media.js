@@ -362,6 +362,9 @@
   function open(id,container,opts) {
     if (id === 'voicememos') return window.ClassicVoiceMemos.open(container);
     if (id === 'music') return window.ClassicMusic.open(container, opts);
+    if (id === 'camera') return window.ClassicCamera.open(container);
+    if (id === 'photos') return window.ClassicPhotos.open(container);
+    if (id === 'videos') return window.ClassicVideos.open(container);
     const root=document.createElement('div');
     root.className='media-app me-'+id;
     container.replaceChildren(root);

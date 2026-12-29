@@ -258,6 +258,37 @@ enum SmokeTest {
                 print("Verified six-day and hourly forecasts, city search, units, offline retry, both widget views and simulated local weather.")
                 exit(0)
             }
+            if CommandLine.arguments.contains("--media") {
+                // Camera
+                try await check("PhoneUI.launch('camera'); return !!document.querySelector('.cm-app');")
+                try await pause(450)
+                try await capture("CameraLive")
+                try await check("document.querySelector('[data-cm=options]').click(); document.querySelector('[data-cm=toggleGrid]').click(); document.querySelector('[data-cm=toggleHdr]').click(); return !document.querySelector('.cm-grid').hidden;")
+                try await capture("CameraOptions")
+                try await check("document.querySelector('[data-cm=options]').click(); document.querySelector('[data-media=shutter]').click(); return true;")
+                try await pause(400)
+                // Photos
+                try await check("document.querySelector('[data-media=latest]').click(); return !!document.querySelector('.pt-viewer');")
+                try await capture("PhotosViewer")
+                try await check("document.querySelector('[data-pt=startEdit]').click(); document.querySelector('[data-pt=edCrop]').click(); return !!document.querySelector('.pt-crop-box');")
+                try await capture("PhotosEditor")
+                try await check("document.querySelector('[data-pt=cancelEdit]').click(); document.querySelector('[data-pt=closeViewer]').click(); return document.querySelectorAll('.pt-cell').length >= 5;")
+                try await capture("PhotosGrid")
+                try await check("document.querySelector('[data-pt=backAlbums]').click(); return document.querySelectorAll('.pt-album-row').length >= 3;")
+                try await capture("PhotosAlbums")
+                try await check("document.querySelector('[data-pt=tab][data-arg=Places]').click(); return document.querySelectorAll('.pt-pin').length >= 3;")
+                try await capture("PhotosPlaces")
+                // Videos
+                try await check("PhoneUI.launch('videos'); return document.querySelectorAll('.vd-row').length >= 3;")
+                try await capture("VideosList")
+                try await check("document.querySelector('.vd-row').click(); return !!document.querySelector('.vd-detail-hdr');")
+                try await capture("VideosDetail")
+                try await check("document.querySelector('[data-vd=playNow]').click(); return !!document.querySelector('.vd-player');")
+                try await pause(200)
+                try await capture("VideosPlayer")
+                print("Verified 1:1 iOS 5.1 Camera, Photos and Videos.")
+                exit(0)
+            }
             if CommandLine.arguments.contains("--skeuo") {
                 // Game Center
                 try await check("PhoneUI.launch('gamecenter'); return !!document.querySelector('.gc-app');")

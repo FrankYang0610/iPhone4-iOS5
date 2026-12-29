@@ -1,0 +1,185 @@
+/* iOS 5.1 Camera: 1:1 recreation matching Apple's iPhone User Guide (Ch. 11, pp. 85-88) */
+.cm-app {
+  position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#000; color:#fff; font:15px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  text-align:left; -webkit-user-select:none; user-select:none;
+}
+.cm-app * { box-sizing:border-box; flex-shrink:0 }
+.cm-app :where(button,input) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; -webkit-appearance:none }
+.cm-app button { cursor:pointer }
+.cm-app svg { display:block; pointer-events:none }
+
+/* Viewfinder fills 320x427 above the 53px brushed-metal camera bar */
+.cm-view { position:relative; flex:1; min-height:0; overflow:hidden; background:#000 }
+.cm-canvas {
+  display:block; width:100%; height:100%; object-fit:cover; cursor:crosshair;
+  transform-origin:center center; transition:transform .12s ease-out, filter .22s ease;
+}
+.cm-canvas.hdr { filter:brightness(1.1) contrast(.93) saturate(1.14) }
+.cm-canvas.flipping { filter:blur(10px) brightness(.7); transform:scaleX(.08) }
+
+/* 8-blade mechanical iOS 5 Iris Shutter overlay */
+.cm-iris {
+  position:absolute; inset:0; z-index:9; pointer-events:none; opacity:0;
+  background:radial-gradient(circle at center, transparent 0%, transparent 100%);
+}
+.cm-iris.snap { animation:cmIrisSnap .34s cubic-bezier(.35,0,.25,1) }
+@keyframes cmIrisSnap {
+  0%   { opacity:0; background:radial-gradient(circle at center, transparent 62%, #1a1b1f 64%, #09090b 100%) }
+  38%  { opacity:1; background:radial-gradient(circle at center, #0c0d10 0%, #24262b 35%, #111216 100%) }
+  52%  { opacity:1; background:radial-gradient(circle at center, #0c0d10 0%, #24262b 35%, #111216 100%) }
+  100% { opacity:0; background:radial-gradient(circle at center, transparent 68%, #1a1b1f 70%, #09090b 100%) }
+}
+.cm-flash-veil { position:absolute; inset:0; z-index:10; pointer-events:none; opacity:0; background:#fff }
+
+/* Rule-of-thirds Grid */
+.cm-grid {
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:
+    linear-gradient(#ffffff66 1px, #00000033 1px 1.5px, transparent 1.5px),
+    linear-gradient(90deg, #ffffff66 1px, #00000033 1px 1.5px, transparent 1.5px);
+  background-size:33.333% 33.333%;
+}
+
+/* Pulsing blue Tap-to-Focus reticle */
+.cm-focus {
+  position:absolute; z-index:4; width:64px; height:64px; opacity:0; translate:-50% -50%;
+  border:1.5px solid #9bd6ff; box-shadow:0 0 2px #1a7aff, inset 0 0 2px #1a7aff;
+  pointer-events:none;
+}
+.cm-focus:before, .cm-focus:after {
+  content:''; position:absolute; background:#9bd6ff;
+}
+.cm-focus:before { left:50%; top:0; bottom:0; width:1px; transform:translateX(-50%); clip-path:polygon(0 0,100% 0,100% 10%,0 10%,0 90%,100% 90%,100% 100%,0 100%) }
+.cm-focus:after  { top:50%; left:0; right:0; height:1px; transform:translateY(-50%); clip-path:polygon(0 0,10% 0,10% 100%,0 100%,90% 100%,90% 0,100% 0,100% 100%) }
+
+/* Top translucent frosted glass pills (Flash | Options | Flip, exact Guide p. 85) */
+.cm-top, .cm-flash-bar, .cm-opt-pop {
+  position:absolute; left:10px; right:10px; top:10px; z-index:6;
+  font:700 14.5px/1 'Helvetica Neue',Helvetica,sans-serif; color:#15181d;
+  text-shadow:0 1px #ffffff77;
+}
+.cm-top, .cm-flash-bar { height:34px; display:flex; align-items:center; justify-content:space-between }
+.cm-top button, .cm-flash-bar, .cm-opt-pop {
+  background:linear-gradient(#ffffff78, #ffffff4d);
+  border:1px solid #00000066; border-radius:17px;
+  box-shadow:0 .5px .5px #ffffff55, inset 0 1px 1px #ffffff55;
+}
+.cm-top button { height:34px; display:inline-flex; align-items:center; justify-content:center; gap:5px }
+.cm-top [data-cm=flash]   { min-width:68px; padding:0 10px }
+.cm-top [data-cm=options] { width:86px; position:absolute; left:107px }
+.cm-top [data-cm=flip]    { width:68px; margin-left:auto }
+.cm-top.expanded [data-cm=options], .cm-flash-bar, .cm-opt-pop {
+  background:linear-gradient(#ffffffc4, #e5e8eec4);
+}
+.cm-flash-bar { padding:0 6px 0 12px }
+.cm-flash-bar button { flex:1; height:100%; font-size:14px }
+.cm-flash-bar button.on { color:#0b66d1 }
+.cm-opt-pop {
+  top:54px; border-radius:11px; overflow:hidden;
+}
+.cm-opt-row {
+  display:flex; align-items:center; justify-content:space-between; width:100%; height:46px; padding:0 12px;
+}
+.cm-opt-row + .cm-opt-row { border-top:1px solid #00000024 }
+.cm-opt-sw {
+  position:relative; width:76px; height:27px; border-radius:14px;
+  font:700 12px/27px Helvetica; text-align:right; padding-right:11px; color:#777c84;
+  background:linear-gradient(#c6c8ce, #e4e6eb 50%, #f1f2f5);
+  box-shadow:inset 0 1px 2px #0006, 0 1px #ffffffaa;
+}
+.cm-opt-sw:before {
+  content:''; position:absolute; left:0; top:0; width:27px; height:27px; border-radius:50%;
+  background:linear-gradient(#dadce0, #ffffff); border:1px solid #00000044;
+  box-shadow:0 1px 2px #0004; transition:transform .16s ease;
+}
+.cm-opt-sw.on {
+  text-align:left; padding-left:14px; color:#fff; text-shadow:0 -1px #0006;
+  background:linear-gradient(#2c6dd8, #4d97f7 52%, #68afff);
+}
+.cm-opt-sw.on:before { transform:translateX(49px) }
+
+/* Recording timer, HDR badge, AE/AF Lock banner & Zoom Slider */
+.cm-rec-pill {
+  position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:7;
+  padding:4px 10px; border-radius:13px; background:#00000088;
+  font:700 14px/18px Helvetica; font-variant-numeric:tabular-nums; color:#fff;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.cm-rec-pill i { width:9px; height:9px; border-radius:50%; background:#f02018; animation:cmBlink 1s infinite }
+@keyframes cmBlink { 0%,49% { opacity:1 } 50%,100% { opacity:.25 } }
+.cm-badge-pill {
+  position:absolute; left:50%; transform:translateX(-50%); bottom:44px; z-index:6;
+  padding:3px 10px; border-radius:10px; background:#00000080; border:1px solid #ffffff38;
+  font:700 11.5px/15px Helvetica; color:#ffd747; letter-spacing:.3px;
+}
+.cm-hdr-tag {
+  position:absolute; left:50%; transform:translateX(-50%); bottom:6px; z-index:5;
+  font:700 12px/15px Helvetica; color:#fff; text-shadow:0 1px 3px #000;
+}
+.cm-scene-tag {
+  position:absolute; left:10px; bottom:6px; z-index:5;
+  font:700 11px/14px Helvetica; color:#ffffffcc; text-shadow:0 1px 2px #000;
+}
+.cm-zoom {
+  position:absolute; left:18px; right:18px; bottom:10px; z-index:7; height:30px; padding:0 12px;
+  display:flex; align-items:center; gap:9px; border-radius:15px;
+  background:linear-gradient(#ffffff88, #d4d8df77); border:1px solid #00000055;
+  box-shadow:0 1px 4px #0006, inset 0 1px #ffffff77; color:#1c2026;
+  font:700 15px/1 Helvetica; transition:opacity .25s ease;
+}
+.cm-zoom.hidden { opacity:0; pointer-events:none }
+.cm-zoom input {
+  flex:1; height:6px; border-radius:3px; cursor:pointer;
+  background:linear-gradient(90deg, #1b79f2 0%, #5ab3ff var(--pct,0%), #ffffffb8 var(--pct,0%), #c8cdd6b8 100%);
+  box-shadow:inset 0 1px 2px #0007;
+}
+.cm-zoom input::-webkit-slider-thumb {
+  -webkit-appearance:none; width:19px; height:19px; border-radius:50%;
+  border:1px solid #48505a;
+  background:radial-gradient(circle at 38% 32%, #fff, #dfe4ea 52%, #a8b0ba 88%);
+  box-shadow:0 1px 3px #0009;
+}
+
+/* Bottom 53px Brushed Aluminum Camera Control Strip (exact Guide p. 85) */
+.cm-bar {
+  position:relative; z-index:8; height:53px; padding:0 10px;
+  display:flex; align-items:center; justify-content:space-between; color:#232528;
+  background:linear-gradient(#fcfcfd, #cbccd2 54%, #9e9fa6 96%, #7d7e84);
+  box-shadow:inset 0 1px #fff, 0 -1px #00000044;
+}
+.cm-thumb {
+  width:38px; height:38px; border-radius:3px; overflow:hidden;
+  border:1px solid #00000077; box-shadow:0 1px #ffffffaa; background:#222;
+}
+.cm-thumb canvas, .cm-thumb img { width:100%; height:100%; object-fit:cover; display:block }
+.cm-shutter {
+  position:absolute; left:111px; width:98px; height:39px; border-radius:20px;
+  border:1px solid #00000055; display:grid; place-items:center;
+  background:linear-gradient(#fafafb, #dcdee3 50%, #afb0b6);
+  box-shadow:0 1px #ffffffaa, inset 0 1px #fff;
+}
+.cm-shutter:active { filter:brightness(.88) }
+.cm-shutter svg { width:26px; height:26px; filter:drop-shadow(0 1px #ffffffaa) }
+.cm-shutter i {
+  display:block; width:24px; height:24px; border-radius:50%;
+  background:radial-gradient(circle at 42% 30%, #ff9994, #e3241c 48%, #8f0804);
+  box-shadow:inset 0 1px 2px #0006, 0 1px #fffc; transition:border-radius .15s;
+}
+.cm-shutter.recording i { border-radius:4px; width:20px; height:20px }
+
+.cm-mode {
+  position:relative; width:60px; height:37px; padding:0 1px;
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.cm-mode svg { width:18px; height:18px }
+.cm-mode:before {
+  content:''; position:absolute; left:0; right:0; bottom:1px; height:15px; border-radius:8px;
+  background:linear-gradient(#85878c, #abacb2); box-shadow:inset 0 1px 2px #0008, 0 1px #ffffffaa;
+}
+.cm-mode i {
+  position:absolute; left:0; bottom:1px; width:22px; height:15px; border-radius:8px;
+  background:linear-gradient(#f9fafb, #c0c2c8 58%, #8b8d92); border:1px solid #00000055;
+  box-shadow:0 .5px 1px #0005; transition:transform .2s cubic-bezier(.25,.8,.3,1);
+}
+.cm-mode.video i { transform:translateX(38px) }
