@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#c9c0e8"/><stop offset=".42" stop-color="#9459b9"/>
+      <stop offset=".51" stop-color="#8415a1"/><stop offset="1" stop-color="#bf79cb"/>
+    </linearGradient>
+    <g id="rays">
+      <path d="M0 0L-2 -83H1ZM0 0L3 -83H12ZM0 0L17 -83H18ZM0 0L24 -83H30Z" fill="#fff" opacity=".112"/>
+      <path d="M0 0L13 -83H16ZM0 0L20 -83H24Z" fill="#163669" opacity=".057"/>
+    </g>
+    <g id="symbol">
+      <circle cx="57" cy="57" r="36.4" stroke="currentColor" stroke-width="4.7" fill="none"/>
+      <g fill="currentColor">
+        <path d="M43 35L81 20Q83 19 83 22V77C83 84 74 89 68 88C58 87 61 77 68 74Q74 71 78 72V40L48 51V85C48 92 39 97 33 95C24 93 26 84 33 81Q38 78 43 79Z" transform="translate(20.9 26.2) scale(.65 .54)"/>
+      </g>
+    </g>
+    <linearGradient id="gloss" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".67"/><stop offset=".78" stop-color="#fff" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#base)"/>
+  <g transform="translate(57 57)">
+    <use xlink:href="#rays" transform="rotate(0)"/>
+    <use xlink:href="#rays" transform="rotate(22.5)"/>
+    <use xlink:href="#rays" transform="rotate(45)"/>
+    <use xlink:href="#rays" transform="rotate(67.5)"/>
+    <use xlink:href="#rays" transform="rotate(90)"/>
+    <use xlink:href="#rays" transform="rotate(112.5)"/>
+    <use xlink:href="#rays" transform="rotate(135)"/>
+    <use xlink:href="#rays" transform="rotate(157.5)"/>
+    <use xlink:href="#rays" transform="rotate(180)"/>
+    <use xlink:href="#rays" transform="rotate(202.5)"/>
+    <use xlink:href="#rays" transform="rotate(225)"/>
+    <use xlink:href="#rays" transform="rotate(247.5)"/>
+    <use xlink:href="#rays" transform="rotate(270)"/>
+    <use xlink:href="#rays" transform="rotate(292.5)"/>
+    <use xlink:href="#rays" transform="rotate(315)"/>
+    <use xlink:href="#rays" transform="rotate(337.5)"/>
+  </g>
+  <use xlink:href="#symbol" y="-2.3" color="#162946" opacity=".17"/>
+  <use xlink:href="#symbol" y="-1.2" color="#232340" opacity=".36"/>
+  <use xlink:href="#symbol" color="#fff"/>
+  <path d="M0 0H114V45Q57 69 0 45Z" fill="url(#gloss)"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
+</svg>

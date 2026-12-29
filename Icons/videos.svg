@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="panel" x1=".9" y1=".25" x2=".3" y2="1">
+      <stop stop-color="#0d274c"/><stop offset=".35" stop-color="#294d70"/>
+      <stop offset=".78" stop-color="#77b6cd"/><stop offset="1" stop-color="#b2e4e9"/>
+    </linearGradient>
+    <linearGradient id="flare" x1="0" y1=".1" x2="1" y2=".85">
+      <stop stop-color="#fcfffc" stop-opacity=".64"/><stop offset="1" stop-color="#e7ffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="slate" x2="0" y2="1">
+      <stop stop-color="#171717"/><stop offset=".22" stop-color="#0b0b0d"/>
+      <stop offset=".46" stop-color="#151517"/><stop offset=".49" stop-color="#030304"/>
+      <stop offset=".55" stop-color="#101114"/><stop offset="1" stop-color="#050607"/>
+    </linearGradient>
+    <linearGradient id="stripes" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".44" stop-color="#d8d8d8"/>
+      <stop offset=".5" stop-color="#c7c7ca"/><stop offset=".58" stop-color="#eceeef"/>
+      <stop offset=".95" stop-color="#d7d7d9"/><stop offset="1" stop-color="#8b8c8f"/>
+    </linearGradient>
+    <linearGradient id="hinge" x2="0" y2="1">
+      <stop stop-color="#787a80"/><stop offset="1" stop-color="#252629"/>
+    </linearGradient>
+    <radialGradient id="pin" cx=".37" cy=".28" r=".68">
+      <stop stop-color="#fff"/><stop offset=".37" stop-color="#d1d0d1"/><stop offset="1" stop-color="#414348"/>
+    </radialGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#panel)"/>
+  <path d="M0 38H114L13 114H0Z" fill="url(#flare)"/>
+  <path d="M0 38H50L114 114H0Z" fill="url(#flare)" opacity=".77"/>
+  <rect width="114" height="42" fill="#03152f" opacity=".38"/>
+  <rect width="114" height="39.5" fill="url(#slate)"/>
+  <path d="M0 0H20L37 19.5L20 39H0L17 19.5ZM40 0H60L77 19.5L60 39H40L57 19.5ZM80 0H100L117 19.5L100 39H80L97 19.5Z" fill="url(#stripes)"/>
+  <path d="M0 19.5H114" stroke="#010102" opacity=".72"/>
+  <path d="M0 20.5H114M0 1H114" stroke="#fff" opacity=".21"/>
+  <path d="M0 0L22 24V39H0Z" fill="url(#hinge)" stroke="#101114" stroke-width=".9"/>
+  <circle cx="11" cy="22" r="3.5" fill="url(#pin)" stroke="#343538" stroke-width=".9"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
+</svg>

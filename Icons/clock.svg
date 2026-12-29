@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="frame" x2="0" y2="1">
+      <stop stop-color="#515257"/><stop offset=".48" stop-color="#373739"/>
+      <stop offset=".54" stop-color="#0a0a0c"/><stop offset="1" stop-color="#020204"/>
+    </linearGradient>
+    <radialGradient id="face">
+      <stop stop-color="#fff"/><stop offset=".87" stop-color="#f9f9fb"/>
+      <stop offset=".97" stop-color="#f5f5f5"/><stop offset="1" stop-color="#c9c9cc"/>
+    </radialGradient>
+    <linearGradient id="bezel" x2="0" y2="1">
+      <stop stop-color="#212124"/><stop offset=".4" stop-color="#09090a"/>
+      <stop offset="1" stop-color="#222226"/>
+    </linearGradient>
+    <path id="hands" d="M38 38L56.3 52.8L60 59L52 58ZM58 54L90 57V58L58 60Z"/>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#frame)"/>
+  <path d="M0 44Q57 65 114 44V114H0Z" fill="#030304"/>
+  <circle cx="57" cy="57" r="49" stroke="#050506" fill="url(#bezel)"/>
+  <circle cx="57" cy="57" r="46.6" fill="url(#face)"/>
+  <g font-family="Helvetica Neue,Helvetica" fill="#111114" text-anchor="middle" font-size="12.5" font-weight="600">
+    <text x="57.0" y="25.4">12</text>
+    <text x="75.0" y="30.2">1</text>
+    <text x="88.2" y="43.4">2</text>
+    <text x="93.0" y="61.4">3</text>
+    <text x="88.2" y="79.4">4</text>
+    <text x="75.0" y="92.6">5</text>
+    <text x="57.0" y="97.4">6</text>
+    <text x="39.0" y="92.6">7</text>
+    <text x="25.8" y="79.4">8</text>
+    <text x="21.0" y="61.4">9</text>
+    <text x="25.8" y="43.4">10</text>
+    <text x="39.0" y="30.2">11</text>
+  </g>
+  <use xlink:href="#hands" y="1.5" fill="#65666a" opacity=".46" stroke="#60616a"/>
+  <use xlink:href="#hands" fill="#19191c"/>
+  <circle cx="57" cy="57" r="6" fill="#222326"/>
+  <path d="M57 15V63" stroke="#ae1813" stroke-width="1.15"/>
+  <circle cx="57" cy="57" r="3.5" fill="#c53628" stroke="#550701" stroke-width=".7"/>
+  <circle cx="57" cy="57" r="1.6" fill="#d7dbdf"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
+</svg>

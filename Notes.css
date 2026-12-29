@@ -1,0 +1,217 @@
+/* iOS 5.1 Notes: 1:1 recreation matching Apple's iPhone User Guide (Ch. 17) */
+.nt-app {
+  position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#fdf5ad; color:#2b1e10; font:16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  text-align:left; text-shadow:none; -webkit-user-select:none; user-select:none;
+}
+.nt-app * { box-sizing:border-box; flex-shrink:0 }
+.nt-app :where(button,input,textarea) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; -webkit-appearance:none }
+.nt-app button { cursor:pointer }
+.nt-app button:disabled { opacity:.32; cursor:default }
+.nt-app :where(input,textarea) { min-width:0; -webkit-user-select:text; user-select:text; cursor:text }
+.nt-app svg { display:block; pointer-events:none }
+
+/* Espresso-brown stitched pebbled leather navigation bar */
+.nt-nav {
+  position:relative; z-index:4; display:flex; align-items:center; justify-content:space-between;
+  height:44px; padding:0 6px; color:#fff;
+  background:
+    radial-gradient(#ffffff12 0.7px,transparent 1px) 0 0/4px 4px,
+    radial-gradient(#0000002e 0.7px,transparent 1px) 2px 2px/4px 4px,
+    linear-gradient(#67442d,#4b2c1a 48%,#3b2011 52%,#31190c);
+  box-shadow:inset 0 1px #ffffff38,inset 0 -1px #1d0c04,0 2px 4px #0006;
+  text-shadow:0 -1px #170802;
+}
+.nt-nav:after {
+  content:''; position:absolute; left:0; right:0; bottom:3px; height:1px; pointer-events:none;
+  border-top:1px dashed #c89d748a; filter:drop-shadow(0 -1px #0009);
+}
+.nt-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:166px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 19px/24px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.3px;
+}
+.nt-nav > div { position:relative; z-index:1; display:flex; align-items:center }
+
+.nt-btn {
+  min-width:34px; height:30px; padding:0 9px; border-radius:5px;
+  border:1px solid #230f06; color:#fff; font:700 12px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  background:linear-gradient(#855b40,#583622 49%,#452716 50%,#54321e);
+  box-shadow:inset 0 1px #ffffff44,0 1px #ffffff24; text-shadow:0 -1px #180903;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.nt-btn:active:not(:disabled) { filter:brightness(.8) }
+.nt-btn.plus { width:34px; padding:0; font-size:21px; line-height:26px }
+.nt-btn.back {
+  position:relative; margin-left:4px; padding-left:14px; border-left:0;
+  clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
+  box-shadow:inset 0 1px 1px #0006;
+}
+.nt-btn.back:before {
+  content:''; position:absolute; left:3px; top:4px; width:16px; height:20px;
+  transform:rotate(45deg) skew(10deg,10deg); border-left:1px solid #180903b8; border-bottom:1px solid #180903b8;
+}
+
+/* Iconic torn notepad paper edge directly beneath the leather binding */
+.nt-torn {
+  position:relative; z-index:3; height:7px; width:100%; margin-bottom:-4px; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 0h20v4.2L17.5 6.4 15 4 12.2 6.6 9.8 4.1 7.2 6.3 4.8 4 2.3 6.5 0 4.3Z' fill='%23fef7bd'/%3E%3Cpath d='M0 4.3L2.3 6.5 4.8 4 7.2 6.3 9.8 4.1 12.2 6.6 15 4 17.5 6.4 20 4.2' fill='none' stroke='%239b8656' stroke-width='.7' opacity='.65'/%3E%3C/svg%3E") repeat-x top left;
+  filter:drop-shadow(0 1px 1px #00000024);
+}
+
+/* Warm yellow legal-pad paper surface with double vertical red margin */
+.nt-pad {
+  position:relative; flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden;
+  background:
+    linear-gradient(90deg,transparent 23px,#e19288b8 23px 24px,transparent 24px 26px,#e19288b8 26px 27px,transparent 27px),
+    linear-gradient(180deg,#fff9be 0%,#fef6b0 55%,#f9ee9c 100%);
+}
+.nt-pad:before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,#ffffff40,transparent 70%);
+}
+
+/* List view & search bar */
+.nt-scroll {
+  position:relative; z-index:1; flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  background:repeating-linear-gradient(transparent 0 43px,#d9ca94 43px 44px);
+  background-attachment:local;
+}
+.nt-search-wrap {
+  display:flex; align-items:center; gap:6px; height:44px; padding:7px 9px 7px 34px;
+  background:linear-gradient(#f5e99f,#ebe092); border-bottom:1px solid #cbb97d;
+}
+.nt-search-box {
+  flex:1; display:flex; align-items:center; height:29px; padding:0 9px; border-radius:15px;
+  background:#fffef4; box-shadow:inset 0 1px 3px #42331580,0 1px #ffffffaa;
+}
+.nt-search-box svg { width:13px; height:13px; color:#8f7c58; margin-right:6px }
+.nt-search-box input { flex:1; height:27px; font:400 14px 'Helvetica Neue',Helvetica,sans-serif; color:#2b1e10 }
+.nt-search-box input::placeholder { color:#9c8b68 }
+.nt-search-clear {
+  width:17px; height:17px; border-radius:50%; background:#a99976; color:#fff;
+  font:700 12px/16px Helvetica; text-align:center;
+}
+.nt-search-cancel {
+  height:28px; padding:0 8px; border-radius:5px; border:1px solid #593c26; color:#fff;
+  font:700 12px/26px 'Helvetica Neue',Helvetica,sans-serif; text-shadow:0 -1px #1d0c04;
+  background:linear-gradient(#946d50,#69442c 49%,#55341f 50%,#66422a);
+}
+
+.nt-row-wrap {
+  position:relative; height:44px; border-bottom:1px solid #d5c58d; overflow:hidden;
+}
+.nt-row {
+  position:relative; z-index:1; display:flex; align-items:center; width:100%; height:44px;
+  padding:0 12px 0 36px; text-align:left; background:transparent;
+  transition:transform .18s cubic-bezier(.22,.8,.32,1);
+}
+.nt-row:active { background:linear-gradient(#e7d478aa,#d7c062aa) }
+.nt-row-title {
+  flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 18px/44px var(--nt-font,'Marker Felt','Noteworthy',sans-serif); color:#2d1f11;
+}
+.nt-row-date {
+  margin-left:10px; font:700 13px/16px 'Helvetica Neue',Helvetica,sans-serif; color:#94774c;
+  white-space:nowrap;
+}
+.nt-row-chev {
+  width:8px; height:8px; margin-left:8px; border:solid #a98e62; border-width:2.5px 2.5px 0 0;
+  transform:rotate(45deg);
+}
+.nt-row-del {
+  position:absolute; right:8px; top:7px; z-index:2; height:30px; padding:0 11px; border-radius:5px;
+  border:1px solid #750908; color:#fff; font:700 13px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  text-shadow:0 -1px #0007; box-shadow:inset 0 1px #ffffff77,0 1px 2px #0004;
+  background:linear-gradient(#f08383,#cf2b2b 49%,#b60f0f 50%,#c51e1e);
+}
+.nt-row-del:active { filter:brightness(.82) }
+.nt-row-wrap.swiped .nt-row-date, .nt-row-wrap.swiped .nt-row-chev { opacity:0 }
+.nt-empty {
+  padding:96px 24px; text-align:center; color:#8f784f;
+  font:700 18px/24px 'Helvetica Neue',Helvetica,sans-serif; text-shadow:0 1px #fff8;
+}
+
+/* Accounts list view */
+.nt-acct-row {
+  display:flex; align-items:center; width:100%; height:44px; padding:0 14px 0 36px;
+  border-bottom:1px solid #d5c58d; text-align:left;
+}
+.nt-acct-row:active { background:linear-gradient(#e7d478aa,#d7c062aa) }
+.nt-acct-row b { flex:1; font:700 18px/44px var(--nt-font,'Marker Felt','Noteworthy',sans-serif); color:#2d1f11 }
+.nt-acct-row span { font:700 14px/16px 'Helvetica Neue',Helvetica,sans-serif; color:#8b6d45 }
+
+/* Note Detail & Editor view (exact page 105 ruled sheet) */
+.nt-editor-pad {
+  position:relative; z-index:1; flex:1; min-height:0; display:flex; flex-direction:column;
+  background:repeating-linear-gradient(transparent 0 25px,#d8c991 25px 26px);
+  background-position:0 2px;
+}
+.nt-meta {
+  display:flex; align-items:center; justify-content:space-between;
+  height:28px; padding:2px 12px 0 36px;
+  font:700 12.5px/26px 'Helvetica Neue',Helvetica,sans-serif; color:#97784c;
+}
+.nt-meta time { font-weight:400; font-size:12px; color:#9a7b4f }
+.nt-textarea {
+  flex:1; min-height:0; width:100%; resize:none; overflow-y:auto;
+  padding:0 12px 54px 36px;
+  font:18px/26px var(--nt-font,'Marker Felt','Noteworthy',sans-serif);
+  color:#261a0e; background:repeating-linear-gradient(transparent 0 25px,#d8c991 25px 26px);
+  background-attachment:local; background-position:0 0;
+}
+.nt-textarea::placeholder { color:#b29b6f }
+
+/* Bottom 4 terracotta-brown skeuomorphic icons directly over ruled paper (page 105) */
+.nt-tools {
+  position:absolute; left:0; right:0; bottom:0; z-index:3; height:44px; padding:0 16px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(transparent,#f9ee9cc8 35%,#f7ea92e8 100%);
+  pointer-events:none;
+}
+.nt-tools button {
+  pointer-events:auto; width:44px; height:40px; display:grid; place-items:center;
+  color:#8d4c2a; filter:drop-shadow(0 1px #ffffff99);
+}
+.nt-tools button:active:not(:disabled) { transform:scale(.92); color:#5a2b13 }
+.nt-tools svg { width:26px; height:26px }
+
+/* Authentic iOS 5 Translucent Dark Action Sheet (Share / Delete) */
+.nt-sheet-backdrop {
+  position:absolute; inset:0; z-index:30; display:flex; align-items:flex-end;
+  background:linear-gradient(#0004,#0009); animation:ntFade .16s ease;
+}
+@keyframes ntFade { from { opacity:0 } to { opacity:1 } }
+.nt-sheet {
+  width:100%; padding:14px 18px 16px;
+  background:linear-gradient(#8e96a3ee,#49515ff2 26px,#3a414ef7 27px,#2c323df7);
+  border-top:1px solid #ffffff77; box-shadow:0 -3px 12px #0008,inset 0 1px #ffffff66;
+  animation:ntSlide .2s cubic-bezier(.22,.8,.32,1);
+}
+@keyframes ntSlide { from { transform:translateY(100%) } to { transform:translateY(0) } }
+.nt-sheet p {
+  margin:0 0 10px; text-align:center; color:#fff; font:700 13px/16px 'Helvetica Neue',Helvetica,sans-serif;
+  text-shadow:0 -1px #0009;
+}
+.nt-sheet button {
+  display:block; width:100%; height:44px; margin:7px 0; border-radius:10px;
+  border:2px solid #242830; font:700 19px/40px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#14161a; text-shadow:0 1px #ffffffaa;
+  background:linear-gradient(#fcfcfd,#dbdde0 49%,#c8cacd 50%,#cfd1d4);
+  box-shadow:inset 0 1px #ffffffbb,0 1px #ffffff44;
+}
+.nt-sheet button:active { filter:brightness(.86) }
+.nt-sheet button.danger {
+  color:#fff; text-shadow:0 -1px #0009; border-color:#3a0c0a;
+  background:linear-gradient(#f18987,#d32e2a 49%,#ba100c 50%,#cc221e);
+}
+.nt-sheet button.cancel {
+  margin-top:14px; color:#fff; text-shadow:0 -1px #000a; border-color:#15181e;
+  background:linear-gradient(#676c75,#3f454e 49%,#282e37 50%,#212730);
+}
+
+/* Crisp page flip / slide transition between notes */
+.nt-slide-next { animation:ntNext .2s cubic-bezier(.2,.8,.3,1) }
+.nt-slide-prev { animation:ntPrev .2s cubic-bezier(.2,.8,.3,1) }
+@keyframes ntNext { from { transform:translateX(28px); opacity:.5 } to { transform:translateX(0); opacity:1 } }
+@keyframes ntPrev { from { transform:translateX(-28px); opacity:.5 } to { transform:translateX(0); opacity:1 } }

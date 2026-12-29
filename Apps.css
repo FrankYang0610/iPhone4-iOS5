@@ -1,0 +1,125 @@
+/* The app viewport begins directly under the 20-point status bar. */
+.classic-app {
+  position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column;
+  font:16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif; text-align:left;
+  background:white; color:#090909; text-shadow:none; -webkit-user-select:none;
+}
+.classic-app * { flex-shrink:0; box-sizing:border-box }
+.classic-app :is(button,input,textarea) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; border-radius:0; -webkit-appearance:none }
+.classic-app :is(input,textarea) { min-width:0; user-select:text; -webkit-user-select:text; cursor:text }
+.classic-app textarea { flex:1; padding:10px; resize:none }
+.classic-app button { cursor:pointer }
+.classic-app button:active { filter:brightness(.74) }
+.classic-app svg { display:block; margin:auto; pointer-events:none }
+.classic-app .ca-nav, .classic-app .ca-tools {
+  position:relative; display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 5px;
+  color:#fff; background:linear-gradient(#b5c3d6,#899fb9 49%,#7792b0 50%,#6d88aa);
+  box-shadow:inset 0 1px #ffffff87,inset 0 -1px #334f71; text-shadow:0 -1px #0006;
+}
+.classic-app .ca-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:158px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 20px/24px 'Helvetica Neue',Helvetica,sans-serif; text-align:center; letter-spacing:-.35px;
+}
+.classic-app .ca-nav > div { z-index:1 }
+.classic-app .ca-nav button, .classic-app .ca-send button, .classic-app .ca-tools .ca-pill {
+  min-width:32px; max-width:95px; padding:0 8px; height:30px; border:1px solid #375274; border-radius:5px;
+  background:linear-gradient(#9daec4,#617fa4 48%,#4f719b 50%,#597ca6);
+  box-shadow:inset 0 1px 1px #0003,0 1px 1px #ffffff5c; color:white; font-weight:700; font-size:12px; text-shadow:0 -1px #0007;
+}
+.classic-app .ca-nav .ca-back {
+  margin-left:3px; border-left:0; padding-left:14px; clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
+  box-shadow:inset 0 1px 1px #0005; position:relative;
+}
+.classic-app .ca-back:before {
+  content:''; width:16px; height:20px; position:absolute; left:3px; top:4px;
+  transform:rotate(45deg) skew(10deg,10deg); border-left:1px solid #0006; border-bottom:1px solid #0006;
+}
+.classic-app .ca-nav .ca-blue, .classic-app .ca-send .ca-blue {
+  background:linear-gradient(#6aa6f7,#3a7ee4 49%,#1b65d6 51%,#2a73e3); border-color:#1b4d9e;
+}
+.classic-app .ca-tools { font-size:13px; font-weight:bold; padding:0 12px; box-shadow:inset 0 1px #45617b,inset 0 2px #ffffff70 }
+.classic-app .ca-tools > button { width:40px; height:39px }
+.classic-app .ca-tools svg { filter:drop-shadow(0 -1px 1px #0006) }
+.classic-app .ca-tabs { display:flex; height:49px; background:linear-gradient(#353535,#1b1b1b 49%,#020202 50%,#000); box-shadow:inset 0 1px #000,inset 0 2px #ffffff20 }
+.classic-app .ca-tabs button { flex:1; min-width:0; color:#999; font:bold 10px 'Helvetica Neue'; border-radius:4px; margin:3px 2px 2px 2px }
+.classic-app .ca-tabs .selected { color:#fff; background:#ffffff21 }
+.classic-app .ca-tabs svg { margin:0 auto 1px; color:#999; filter:drop-shadow(0 1px 1px black) }
+.classic-app .ca-tabs .selected svg { color:#59caff; filter:drop-shadow(0 1px 0 #146eec) drop-shadow(0 -1px 0 #b9fbff) }
+.classic-app .ca-scroll { min-height:0; flex:1; overflow:auto; scrollbar-width:none }
+.classic-app .ca-row {
+  position:relative; display:block; width:100%; min-height:44px; padding:10px 13px;
+  text-align:left; font-weight:bold; font-size:18px; background:white; border-bottom:1px solid #d3d3d3;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.classic-app .ca-row b { font-weight:700 }
+.classic-app .ca-row:active { color:white; background:linear-gradient(#188af7,#0156e8); filter:none }
+.classic-app .ca-row small { float:right; margin:4px 0 0 4px; font-weight:400; color:#335a92; font-size:14px }
+.classic-app .ca-row em { font:bold 13px Helvetica; display:inline-block; width:70px; text-align:right; margin-right:14px; color:#536e91 }
+.classic-app .ca-row.ca-more { padding-right:30px }
+.classic-app .ca-more:after { content:''; position:absolute; top:50%; right:13px; width:8px; height:8px; border:solid #919191; border-width:3px 3px 0 0; transform:translateY(-50%) rotate(45deg) }
+.classic-app .ca-stripes { flex:1; padding:15px 10px; overflow:auto; background:repeating-linear-gradient(90deg,#c5ccd4 0 1px,#cbd2da 1px 4px) }
+.classic-app .ca-stripes h2 { margin:12px; overflow-wrap:anywhere; text-shadow:0 1px #fffb }
+.classic-app .ca-group { border:1px solid #a9acb0; background:#fff; border-radius:10px; box-shadow:0 1px #fff; overflow:hidden; margin:8px 0 18px }
+.classic-app .ca-group input { width:100%; height:44px; border-bottom:1px solid #ccc; padding:0 12px; font-size:17px; color:#293f60 }
+.classic-app .ca-group > :last-child { border-bottom:none }
+.classic-app .ca-empty { display:grid; height:100%; flex:1; place-items:center; font-weight:bold; color:#959595; font-size:20px; text-shadow:0 1px white }
+.classic-app .ca-wide { display:flex; align-items:center; justify-content:center; width:100%; border:1px solid #0009; height:45px; border-radius:9px; font-size:20px; font-weight:bold; color:#fff; text-shadow:0 -1px #0007; box-shadow:inset 0 1px 2px #fff6,0 1px #fff8 }
+.classic-app .ca-red { background:linear-gradient(#f08484,#cc3838 49%,#bf1212 50%,#c92626) }
+.classic-app .ca-search { padding:7px; background:linear-gradient(#e9ecf0,#bdc6d2); border-bottom:1px solid #8997a5 }
+.classic-app .ca-search input, .classic-app .ca-send input {
+  width:100%; height:29px; border-radius:16px; background:white; box-shadow:inset 0 1px 3px #0008,0 1px #fffb; padding:0 12px;
+}
+.classic-app .ca-digits {
+  height:87px; color:white; font-size:32px; font-weight:bold; text-align:center; line-height:87px;
+  letter-spacing:-.5px; text-shadow:0 -2px #0006; background:linear-gradient(#24385a,#52688d 68%,#6b83a4);
+  box-shadow:inset 0 2px 6px #0009; overflow:hidden;
+}
+.classic-app .ca-keys { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,64px) }
+.classic-app .ca-keys button {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  color:#0a1833; text-shadow:0 1px white; background:linear-gradient(#fcfcfc,#dadada);
+  box-shadow:inset 0 -1px #72767a,inset -1px 0 #777,inset 1px 1px white;
+}
+.classic-app .ca-keys b { font:bold 35px/35px Helvetica }
+.classic-app .ca-keys small { font:bold 13px/15px Helvetica; letter-spacing:1px; color:#6a7181 }
+.classic-app .ca-keys small:empty { display:none }
+.classic-app .ca-callbar { display:flex; align-items:center; background:linear-gradient(#525a69,#161e2c); padding:6px 7px; height:68px; gap:6px }
+.classic-app .ca-callbar button {
+  display:flex; align-items:center; justify-content:center; background:linear-gradient(#8793a4,#535f70 49%,#404e62 50%,#4a5768); border:1px solid #161e2b;
+  box-shadow:inset 0 1px 2px #fff6,0 1px #fff6; border-radius:8px; color:white; height:53px; width:62px; font-size:24px; font-weight:bold; text-shadow:0 -1px #0006;
+}
+.classic-app .ca-callbar .green, .classic-app .ca-green { flex:1; background:linear-gradient(#93d36d,#54b638 48%,#25a002 50%,#3bb51c) }
+.classic-app .ca-callbar .green svg, .classic-app .ca-calling svg { margin:0 8px 0 0 }
+.classic-app .ca-calling { flex:1; background:radial-gradient(ellipse at top,#4d617c,#101c31 73%,#0c0f18); color:white; text-align:center; padding:12px; text-shadow:0 -1px black }
+.classic-app .ca-calling h2 { margin:8px 0; font-size:30px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.classic-app .ca-calling div + div { display:grid; grid-template-columns:repeat(3,1fr); margin:48px 10px 80px; border:1px solid #0009; border-radius:13px; overflow:hidden }
+.classic-app .ca-calling div button { height:85px; font-size:14px; font-weight:bold; background:linear-gradient(#ffffff36,#ffffff12); border:1px solid #ffffff24 }
+.classic-app .ca-calling .selected { background:#286ad3 }
+.classic-app .ca-calling b { display:block; font-size:34px }
+.classic-app .ca-letter { padding-left:21px; height:74px }
+.classic-app .ca-letter.unread:before, .classic-app .ca-letter.ca-remove:before { position:absolute; left:5px; top:32px; width:11px; height:11px; border-radius:50%; background:linear-gradient(#7dcaff,#0d65e2); content:'' }
+.classic-app .ca-letter.ca-remove:before { content:'−'; text-align:center; font:bold 11px/11px Arial; color:white; background:#d52525 }
+.classic-app .ca-letter p { margin:2px 0; color:#787878; font-size:15px; font-weight:400; line-height:17px; white-space:normal; overflow:hidden; max-height:34px }
+.classic-app .ca-letter b { display:block; overflow:hidden; text-overflow:ellipsis }
+.classic-app .ca-letter div { font-weight:400; font-size:15px; overflow:hidden; text-overflow:ellipsis }
+.classic-app.ca-mail .ca-letter { height:90px }
+.classic-app .ca-mail { padding:12px; overflow-wrap:anywhere }
+.classic-app .ca-mail h3 { margin:12px 0 2px }
+.classic-app .ca-mail small, .classic-app .ca-mail div { color:#888 }
+.classic-app .ca-mail strong { color:#1671c5 }
+.classic-app .ca-mail p { white-space:pre-wrap; border-top:1px solid #ccc; padding-top:12px }
+.classic-app .ca-to { display:flex; align-items:center; gap:8px; background:white; padding:0 12px; color:#777; border-bottom:1px solid #ccc; height:42px }
+.classic-app .ca-to input { color:#000; flex:1 }
+.classic-app .ca-bubbles { padding:12px; background:#dbe2ed }
+.classic-app .ca-bubbles small { display:block; text-align:center; font-size:12px; color:#6c798b; text-shadow:0 1px white; font-weight:bold; margin-bottom:12px }
+.classic-app .ca-bubbles p {
+  width:fit-content; max-width:225px; position:relative; color:black; font-size:16px; margin:9px 0; overflow-wrap:anywhere;
+  padding:6px 12px; border-radius:17px; background:linear-gradient(#f7f7f7,#fff 10%,#efefef 28%,#e6e6e6 49%,#eee);
+  border:1px solid #989ca2; box-shadow:inset 0 1px 1px white,0 1px 2px #0004; text-shadow:0 1px #fffa;
+}
+.classic-app .ca-bubbles p:before { content:''; background:inherit; width:11px; height:10px; position:absolute; left:-5px; bottom:2px; transform:skew(-37deg); border-bottom:1px solid #999; border-radius:0 0 7px 0 }
+.classic-app .ca-bubbles p.mine { margin-left:auto; border-color:#7294b3; background:linear-gradient(#bcdeff,#eff9ff 9%,#9bcaff 35%,#79b5f5 58%,#93cdfc) }
+.classic-app .ca-bubbles p.mine:before { left:auto; right:-5px; transform:scaleX(-1) skew(-37deg) }
+.classic-app .ca-send { padding:5px 7px; display:flex; align-items:center; gap:6px; background:linear-gradient(#e6ebf1,#a9b3c0); border-top:1px solid #8391a2 }
+.classic-app .ca-send input { flex:1 }
+.classic-app .ca-send .ca-blue { border-radius:15px; padding:0 13px; font-size:14px }

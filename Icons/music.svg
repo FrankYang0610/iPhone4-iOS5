@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="tangerine" x2="0" y2="1">
+      <stop stop-color="#ffca78"/><stop offset=".51" stop-color="#e87323"/><stop offset="1" stop-color="#ed4212"/>
+    </linearGradient>
+    <radialGradient id="gold">
+      <stop stop-color="#ffde39"/><stop offset=".47" stop-color="#ffca48" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#ffc034" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#4a0c0a"/><stop offset=".48" stop-color="#6c1409"/><stop offset="1" stop-color="#7a2110"/>
+    </linearGradient>
+    <path id="notes" d="M43 35L81 20Q83 19 83 22V77C83 84 74 89 68 88C58 87 61 77 68 74Q74 71 78 72V40L48 51V85C48 92 39 97 33 95C24 93 26 84 33 81Q38 78 43 79Z"/>
+    <linearGradient id="gloss" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".60"/><stop offset=".78" stop-color="#fff" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".09"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#tangerine)"/>
+  <circle cx="100" cy="106" r="104" fill="url(#gold)"/>
+  <use xlink:href="#notes" y="1.9" fill="#ffdc83" stroke="#ffb75c" stroke-width="1.8" opacity=".8"/>
+  <use xlink:href="#notes" fill="url(#ink)" stroke="#601a0d" stroke-width="1"/>
+  <path d="M0 0H114V45Q57 69 0 45Z" fill="url(#gloss)"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,219 @@
+/* iOS 5.1 Messages: 1:1 recreation matching Apple's iPhone User Guide (Ch. 9) */
+.ms-app {
+  position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#fff; color:#111; font:16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  text-align:left; text-shadow:none; -webkit-user-select:none; user-select:none;
+}
+.ms-app * { box-sizing:border-box; flex-shrink:0 }
+.ms-app :where(button,input) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; -webkit-appearance:none }
+.ms-app button { cursor:pointer }
+.ms-app button:disabled { opacity:.45; cursor:default }
+.ms-app input { min-width:0; -webkit-user-select:text; user-select:text; cursor:text }
+.ms-app svg { display:block; pointer-events:none }
+
+/* Blue-steel UINavigationBar */
+.ms-nav {
+  position:relative; z-index:4; display:flex; align-items:center; justify-content:space-between;
+  height:44px; padding:0 6px; color:#fff;
+  background:linear-gradient(#b5c3d6,#899fb9 49%,#7792b0 50%,#6d88aa);
+  box-shadow:inset 0 1px #ffffff87,inset 0 -1px #334f71; text-shadow:0 -1px #0006;
+}
+.ms-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:166px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 20px/24px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.35px;
+}
+.ms-nav > div { position:relative; z-index:1; display:flex; align-items:center }
+.ms-btn {
+  min-width:34px; height:30px; padding:0 9px; border-radius:5px;
+  border:1px solid #375274; color:#fff; font:700 12px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  background:linear-gradient(#9daec4,#617fa4 48%,#4f719b 50%,#597ca6);
+  box-shadow:inset 0 1px 1px #0003,0 1px 1px #ffffff5c; text-shadow:0 -1px #0007;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.ms-btn:active { filter:brightness(.82) }
+.ms-btn.blue { border-color:#1b4d9e; background:linear-gradient(#6aa6f7,#3a7ee4 49%,#1b65d6 51%,#2a73e3) }
+.ms-btn.compose { width:34px; padding:0 }
+.ms-btn.compose svg { width:19px; height:19px }
+.ms-btn.back {
+  position:relative; margin-left:4px; padding-left:14px; border-left:0;
+  clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
+}
+.ms-btn.back:before {
+  content:''; position:absolute; left:3px; top:4px; width:16px; height:20px;
+  transform:rotate(45deg) skew(10deg,10deg); border-left:1px solid #0006; border-bottom:1px solid #0006;
+}
+
+/* Conversation list & search */
+.ms-search {
+  padding:7px 8px; background:linear-gradient(#e7ebf0,#bdc6d2); border-bottom:1px solid #8a97a6;
+}
+.ms-search input {
+  width:100%; height:29px; padding:0 12px; border-radius:15px; background:#fff; color:#111; font-size:15px;
+  box-shadow:inset 0 1px 3px #0007,0 1px #fffb;
+}
+.ms-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; background:#fff }
+.ms-thread-wrap { position:relative; border-bottom:1px solid #d5d7dc; background:#fff }
+.ms-thread {
+  display:flex; align-items:center; width:100%; height:70px; padding:8px 12px 8px 22px;
+  text-align:left; background:#fff; gap:8px;
+}
+.ms-thread:active { background:linear-gradient(#1b88f9,#0156e4); color:#fff }
+.ms-thread:active * { color:#fff }
+.ms-unread-dot {
+  position:absolute; left:6px; top:29px; width:11px; height:11px; border-radius:50%;
+  background:linear-gradient(#7dcaff,#0d65e2); box-shadow:0 1px 2px #0004;
+}
+.ms-thread-body { flex:1; min-width:0 }
+.ms-thread-top { display:flex; align-items:baseline; justify-content:space-between; gap:8px }
+.ms-thread-top b {
+  font:700 17px/20px 'Helvetica Neue',Helvetica,sans-serif; color:#111;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.ms-thread-top small { font:400 13px/16px 'Helvetica Neue',Helvetica,sans-serif; color:#335a92; white-space:nowrap }
+.ms-thread-prev {
+  margin-top:2px; font:400 14px/17px 'Helvetica Neue',Helvetica,sans-serif; color:#777b82;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.ms-chev { width:8px; height:8px; border:solid #989ea6; border-width:2.5px 2.5px 0 0; transform:rotate(45deg) }
+.ms-minus {
+  position:absolute; left:9px; top:23px; z-index:2; width:24px; height:24px; border-radius:50%;
+  border:2px solid #fff; background:linear-gradient(#f28382,#d42420 50%,#b20b07 51%,#cd1c17);
+  box-shadow:0 1px 3px #0007;
+}
+.ms-minus:after { content:''; position:absolute; left:4px; top:8.5px; width:12px; height:3px; background:#fff }
+.ms-thread-wrap.editing .ms-thread { padding-left:42px }
+.ms-del {
+  position:absolute; right:9px; top:20px; z-index:3; height:30px; padding:0 11px; border-radius:5px;
+  border:1px solid #750908; color:#fff; font:700 13px/28px 'Helvetica Neue',Helvetica,sans-serif;
+  text-shadow:0 -1px #0007; background:linear-gradient(#f08383,#cf2b2b 49%,#b60f0f 50%,#c51e1e);
+}
+
+/* Conversation view (exact p. 82 ice-blue canvas & glossy bubbles) */
+.ms-chat {
+  flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  padding:8px 10px 14px; background:#dbe2ed;
+}
+.ms-chat-actions {
+  display:flex; gap:6px; margin-bottom:10px;
+}
+.ms-chat-actions button {
+  flex:1; height:30px; border-radius:7px; border:1px solid #a2aebf;
+  background:linear-gradient(#fff,#e3e8ef); box-shadow:0 1px #ffffffaa;
+  font:700 13px/28px 'Helvetica Neue',Helvetica,sans-serif; color:#3a5278;
+}
+.ms-chat-actions button:active { background:linear-gradient(#1b88f9,#0156e4); color:#fff }
+.ms-stamp {
+  text-align:center; margin:6px 0 9px; font:700 11.5px/14px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#6c798b; text-shadow:0 1px #ffffffc4;
+}
+.ms-msg-row {
+  display:flex; align-items:center; margin:6px 0; gap:8px;
+}
+.ms-msg-row.mine { justify-content:flex-end }
+.ms-sel-check {
+  width:22px; height:22px; border-radius:50%; border:2px solid #7b889c; background:#fff;
+  display:grid; place-items:center; flex-shrink:0; font:700 13px/18px Helvetica; color:#fff;
+}
+.ms-sel-check.on { border-color:#fff; background:linear-gradient(#53a2fa,#1367dc); box-shadow:0 1px 3px #0005 }
+
+/* Glossy iOS 5 bubbles (Silver incoming, Aqua iMessage blue, Lime SMS green) */
+.ms-bubble {
+  position:relative; max-width:224px; padding:7px 12px; border-radius:16px;
+  font:400 15.5px/19px 'Helvetica Neue',Helvetica,sans-serif; color:#111;
+  overflow-wrap:anywhere; text-shadow:0 1px #ffffff88;
+  background:linear-gradient(180deg,#ffffff 0%,#f0f1f3 34%,#dfe1e5 70%,#eaebee 100%);
+  border:1px solid #9da2aa;
+  box-shadow:inset 0 1px 1px #fff,0 1px 2px #0003;
+}
+.ms-bubble:after {
+  content:''; position:absolute; left:-5px; bottom:2px; width:11px; height:9px;
+  background:#e4e5e9; border-bottom:1px solid #9da2aa; border-radius:0 0 8px 0;
+  transform:skew(-36deg);
+}
+.ms-bubble.mine.imsg {
+  border-color:#4c83c4;
+  background:linear-gradient(180deg,#c9e6ff 0%,#8dc8ff 24%,#67b3fb 64%,#89c8ff 100%);
+  box-shadow:inset 0 1px 1px #ffffffcc,0 1px 2px #1c4c8a44;
+}
+.ms-bubble.mine.imsg:after {
+  left:auto; right:-5px; background:#7ec1fd; border-color:#4c83c4;
+  transform:scaleX(-1) skew(-36deg);
+}
+.ms-bubble.mine.sms {
+  border-color:#5b9c27;
+  background:linear-gradient(180deg,#dcf9b8 0%,#9be55b 24%,#76d130 64%,#9be45c 100%);
+  box-shadow:inset 0 1px 1px #ffffffcc,0 1px 2px #26590944;
+}
+.ms-bubble.mine.sms:after {
+  left:auto; right:-5px; background:#8bdc48; border-color:#5b9c27;
+  transform:scaleX(-1) skew(-36deg);
+}
+.ms-bubble.photo { padding:4px }
+.ms-bubble.photo img { display:block; width:170px; height:128px; border-radius:12px; object-fit:cover }
+.ms-delivered {
+  text-align:right; margin:-2px 4px 4px; font:700 11px/13px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#6c798b; text-shadow:0 1px #fff;
+}
+
+/* Bottom glossy silver composer bar (exact p. 82) */
+.ms-composer {
+  display:flex; align-items:center; gap:6px; padding:5px 7px; height:42px;
+  background:linear-gradient(#e7ecf2,#c3ccd7 49%,#b1bcc9 50%,#a4b1c0);
+  border-top:1px solid #808e9e; box-shadow:inset 0 1px #ffffffaa;
+}
+.ms-cam {
+  width:32px; height:30px; display:grid; place-items:center; color:#5d6878;
+}
+.ms-cam svg { width:24px; height:20px; filter:drop-shadow(0 1px #fff) }
+.ms-composer input {
+  flex:1; height:29px; padding:0 12px; border-radius:15px; background:#fff; color:#111; font-size:15px;
+  box-shadow:inset 0 1px 3px #0007,0 1px #fffc;
+}
+.ms-send {
+  height:29px; padding:0 13px; border-radius:15px; font:700 14px/27px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#fff; text-shadow:0 -1px #0006; border:1px solid #1b4d9e;
+  background:linear-gradient(#6aa6f7,#3a7ee4 49%,#1b65d6 51%,#2a73e3);
+  box-shadow:inset 0 1px #ffffff77,0 1px #ffffff88;
+}
+.ms-send.sms {
+  border-color:#26780c;
+  background:linear-gradient(#8ee068,#52b830 49%,#279905 50%,#3cb61a);
+}
+
+/* Edit mode bottom bar */
+.ms-editbar {
+  display:flex; gap:10px; padding:6px 10px; height:44px;
+  background:linear-gradient(#b5c3d6,#899fb9 49%,#7792b0 50%,#6d88aa);
+  border-top:1px solid #334f71;
+}
+.ms-editbar button {
+  flex:1; height:31px; border-radius:6px; font:700 13px/29px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#fff; text-shadow:0 -1px #0007; border:1px solid #375274;
+  background:linear-gradient(#9daec4,#617fa4 48%,#4f719b 50%,#597ca6);
+}
+.ms-editbar button.red {
+  border-color:#690d0b;
+  background:linear-gradient(#f08484,#cc3838 49%,#bf1212 50%,#c92626);
+}
+
+/* New Message To bar & autocomplete */
+.ms-to {
+  display:flex; align-items:center; gap:7px; height:42px; padding:0 10px;
+  background:#fff; border-bottom:1px solid #c9cdd4; color:#777; font-size:15px;
+}
+.ms-to input { flex:1; height:36px; color:#111 }
+.ms-suggest {
+  position:absolute; left:0; right:0; top:86px; z-index:10; max-height:180px; overflow-y:auto;
+  background:#fff; border-bottom:1px solid #b5bcc6; box-shadow:0 4px 10px #0003;
+}
+.ms-suggest button {
+  display:flex; justify-content:space-between; width:100%; height:40px; padding:0 12px;
+  border-bottom:1px solid #e2e5ea; align-items:center; font-size:15px;
+}
+.ms-suggest button:active { background:#1880f8; color:#fff }
+.ms-suggest small { color:#6c7480; font-size:12px }
+.ms-empty {
+  display:grid; place-items:center; height:100%; min-height:220px;
+  font:700 19px/24px 'Helvetica Neue',Helvetica,sans-serif; color:#8d929a;
+}

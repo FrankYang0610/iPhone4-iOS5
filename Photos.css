@@ -1,0 +1,276 @@
+/* iOS 5.1 Photos: 1:1 recreation matching Apple's iPhone User Guide (Ch. 12, pp. 89-94) */
+.pt-app {
+  position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#fff; color:#111; font:15px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  text-align:left; -webkit-user-select:none; user-select:none;
+}
+.pt-app * { box-sizing:border-box; flex-shrink:0 }
+.pt-app :where(button,input) { font:inherit; color:inherit; outline:none; margin:0; border:0; padding:0; background:transparent; -webkit-appearance:none }
+.pt-app button { cursor:pointer }
+.pt-app input[type=text] { -webkit-user-select:text; user-select:text; cursor:text }
+.pt-app svg { display:block; pointer-events:none }
+
+/* Blue-steel iOS 5 Browse Nav Bar (Guide p. 89) */
+.pt-nav {
+  position:relative; z-index:4; display:flex; align-items:center; justify-content:space-between;
+  height:44px; padding:0 6px; color:#fff;
+  background:linear-gradient(#b2c0d3, #8197b3 49%, #718aa9 51%, #6e85a2);
+  box-shadow:inset 0 1px #ffffff99, inset 0 -1px #304962, 0 1px 3px #0004;
+  text-shadow:0 -1px 1px #29466b;
+}
+.pt-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%); max-width:154px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  font:700 19px/24px 'Helvetica Neue',Helvetica,sans-serif; letter-spacing:-.3px;
+}
+.pt-nav > div { position:relative; z-index:1; display:flex; align-items:center; gap:5px }
+.pt-btn {
+  min-width:34px; height:30px; padding:0 9px; border-radius:5px;
+  border:1px solid #385377; color:#fff; font:700 12px/28px Helvetica;
+  background:linear-gradient(#93aaca, #5c789e 49%, #45658d 51%, #4a6c98);
+  box-shadow:inset 0 1px #ffffff66, 0 1px #ffffff44; text-shadow:0 -1px #253d5c;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.pt-btn:active { filter:brightness(.88) }
+.pt-btn.blue {
+  border-color:#1f4884; background:linear-gradient(#6db1f9, #2b76e0 49%, #195fc9 51%, #266dd6);
+}
+.pt-btn.back {
+  position:relative; margin-left:4px; padding-left:14px; border-left:0; max-width:94px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  clip-path:polygon(0 50%,10px 0,100% 0,100% 100%,10px 100%);
+}
+.pt-btn svg { width:17px; height:17px }
+
+/* Albums List */
+.pt-body { position:relative; flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; background:#fff }
+.pt-scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain }
+.pt-album-row {
+  display:flex; align-items:center; width:100%; height:64px; padding:4px 12px 4px 8px; gap:12px;
+  border-bottom:1px solid #d5d7dc; background:#fff; text-align:left;
+}
+.pt-album-row:active { background:linear-gradient(#1b88f9, #0156e4); color:#fff }
+.pt-album-row:active * { color:#fff }
+.pt-stack {
+  position:relative; width:56px; height:56px; flex-shrink:0;
+  background:#e6e8ec; border:1px solid #b8bcc4; padding:2px;
+  box-shadow:0 1px 2px #0003;
+}
+.pt-stack canvas { width:100%; height:100%; object-fit:cover; display:block }
+.pt-album-meta { flex:1; min-width:0 }
+.pt-album-meta b { display:block; font:700 16.5px/20px Helvetica; color:#111; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.pt-album-meta span { display:block; margin-top:2px; font:400 13px/16px Helvetica; color:#777e88 }
+.pt-chev { width:8px; height:8px; border:solid #989ea6; border-width:2.5px 2.5px 0 0; transform:rotate(45deg) }
+.pt-del-pill {
+  padding:4px 9px; border-radius:5px; font:700 11.5px/14px Helvetica; color:#fff;
+  background:linear-gradient(#e96159, #c8271f 50%, #b21c15); border:1px solid #8a140e;
+}
+
+/* 4-Column Thumbnail Grid (exact 75x75 + 4px gaps) */
+.pt-grid { display:grid; grid-template-columns:repeat(4,75px); gap:4px; padding:4px; align-content:start }
+.pt-cell {
+  position:relative; width:75px; height:75px; overflow:hidden; background:#1c1e22;
+  border:1px solid #00000018;
+}
+.pt-cell canvas { width:100%; height:100%; object-fit:cover; display:block }
+.pt-cell-vid {
+  position:absolute; inset:auto 0 0; height:17px; padding:0 4px;
+  background:linear-gradient(transparent, #000000b8); color:#fff;
+  display:flex; align-items:center; justify-content:space-between;
+  font:700 10px/17px Helvetica; font-variant-numeric:tabular-nums;
+}
+.pt-cell-sel {
+  position:absolute; right:4px; bottom:4px; width:22px; height:22px; border-radius:50%;
+  border:2px solid #fff; background:linear-gradient(#4295fa, #1463db);
+  color:#fff; font:700 13px/18px Helvetica; text-align:center; box-shadow:0 1px 3px #0009;
+}
+.pt-cell.picked canvas { opacity:.7 }
+.pt-grid-foot { padding:14px 10px 18px; text-align:center; font:400 15px/18px Helvetica; color:#777e88 }
+
+/* Multi-select Bottom Action Bar */
+.pt-sel-bar {
+  display:flex; align-items:center; justify-content:space-between; gap:6px; height:44px; padding:0 8px;
+  background:linear-gradient(#b2c0d3, #8197b3 49%, #718aa9 51%, #6e85a2);
+  border-top:1px solid #304962;
+}
+.pt-sel-bar button {
+  flex:1; height:30px; border-radius:5px; border:1px solid #385377; color:#fff;
+  font:700 12px/28px Helvetica; text-shadow:0 -1px #253d5c;
+  background:linear-gradient(#93aaca, #5c789e 49%, #45658d 51%, #4a6c98);
+}
+.pt-sel-bar button.danger {
+  border-color:#78130e; background:linear-gradient(#e96159, #c8271f 50%, #ad1912);
+}
+.pt-sel-bar button:disabled { opacity:.42; cursor:default }
+
+/* Places Classic Map Tab (Guide p. 93) */
+.pt-places {
+  position:relative; flex:1; overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg, #e7e1d1 0 38px, #d8d0bc 38px 39px),
+    repeating-linear-gradient(90deg, transparent 0 46px, #d8d0bc88 46px 47px),
+    linear-gradient(155deg, #c7e0ef 0%, #c7e0ef 26%, #ede6d6 26.5%, #e6dfc9 100%);
+}
+.pt-places-road { position:absolute; inset:0; pointer-events:none }
+.pt-pin {
+  position:absolute; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center;
+}
+.pt-pin-call {
+  padding:4px 8px; border-radius:7px; background:linear-gradient(#343840e8, #14161af2);
+  border:1px solid #ffffff55; color:#fff; box-shadow:0 3px 8px #0008;
+  font:700 11px/14px Helvetica; white-space:nowrap; margin-bottom:4px;
+}
+.pt-pin-call span { color:#9ac6ff; font-weight:400; margin-left:4px }
+.pt-pin-head {
+  width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ff9994, #e3241c 58%, #8f0804);
+  border:1.5px solid #fff; box-shadow:0 2px 5px #0008;
+}
+.pt-pin-stem { width:2px; height:10px; background:#333; box-shadow:0 2px 2px #0006 }
+
+/* Bottom Glossy Black 3-Tab Bar (Albums | Photo Stream | Places) */
+.pt-tabs {
+  display:flex; height:49px; padding:2px 3px 1px; z-index:4;
+  background:linear-gradient(#2f2f2f, #161616 49%, #000 50%, #000);
+  box-shadow:inset 0 1px #464646, inset 0 2px #000;
+}
+.pt-tabs button {
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color:#8f9195; font:700 10px/11px Helvetica; border-radius:4px; margin:1px; text-shadow:0 -1px #000;
+}
+.pt-tabs button svg { width:25px; height:24px }
+.pt-tabs button.selected {
+  color:#fff;
+  background:linear-gradient(#ffffff29, #ffffff14 49%, #ffffff08 50%, #ffffff12);
+  box-shadow:inset 0 1px #ffffff2b;
+}
+
+/* FULL-SCREEN PHOTO / VIDEO VIEWER (exact Guide pp. 89-92) */
+.pt-viewer {
+  position:absolute; inset:0; z-index:20; background:#000; color:#fff;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.pt-v-stage {
+  position:relative; flex:1; display:grid; place-items:center; overflow:hidden; background:#000;
+}
+.pt-v-canvas {
+  width:320px; height:400px; object-fit:contain; display:block;
+  transition:transform .24s cubic-bezier(.22,.82,.32,1);
+}
+.pt-v-canvas.zoomed { transform:scale(1.9) }
+.pt-v-nav, .pt-v-foot {
+  position:absolute; left:0; right:0; z-index:5; display:flex; align-items:center; justify-content:space-between;
+  padding:0 8px; color:#fff; text-shadow:0 -1px #000;
+  background:linear-gradient(#4d5056cc, #212327d9 49%, #0a0b0de0 50%, #14161ae0);
+  transition:opacity .22s ease;
+}
+.pt-v-nav { top:0; height:44px; border-bottom:1px solid #000; box-shadow:inset 0 1px #ffffff30 }
+.pt-v-nav strong {
+  position:absolute; left:50%; transform:translateX(-50%); font:700 17px/22px Helvetica;
+}
+.pt-v-foot { bottom:0; height:44px; border-top:1px solid #ffffff28; padding:0 14px }
+.pt-viewer.clean .pt-v-nav, .pt-viewer.clean .pt-v-foot { opacity:0; pointer-events:none }
+.pt-vbtn {
+  min-width:34px; height:30px; padding:0 9px; border-radius:5px; border:1px solid #000;
+  color:#fff; font:700 12px/28px Helvetica;
+  background:linear-gradient(#66686e, #36383d 49%, #1c1d21 50%, #282a2f);
+  box-shadow:inset 0 1px #ffffff40, 0 1px #ffffff20;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.pt-vbtn.blue {
+  border-color:#153666; background:linear-gradient(#6db1f9, #2b76e0 49%, #195fc9 51%, #266dd6);
+}
+.pt-v-foot button { width:38px; height:36px; display:grid; place-items:center; color:#f2f4f8 }
+.pt-v-foot button svg { width:21px; height:21px }
+
+/* Video Play Overlay & Yellow Trim Strip (Guide p. 87) */
+.pt-vid-play {
+  position:absolute; z-index:4; width:64px; height:64px; border-radius:50%;
+  background:#00000099; border:2.5px solid #ffffffcc; color:#fff;
+  display:grid; place-items:center; box-shadow:0 4px 16px #000a;
+}
+.pt-vid-play svg { width:26px; height:26px; margin-left:3px }
+.pt-trim-bar {
+  position:absolute; left:10px; right:10px; top:50px; z-index:6; padding:6px 8px; border-radius:8px;
+  background:#000000bf; border:1px solid #ffffff30; display:flex; align-items:center; gap:8px;
+}
+.pt-trim-strip {
+  flex:1; height:26px; border-radius:4px; border:2.5px solid #f7ca36;
+  background:repeating-linear-gradient(90deg, #3c5d78 0 18px, #2b4459 18px 20px);
+  position:relative; overflow:hidden;
+}
+.pt-trim-strip i { position:absolute; inset:0 auto 0 0; background:#ffffff55 }
+
+/* iOS 5.1 Photo Editor Bar (Rotate / Enhance / Red-Eye / Crop, exact Guide p. 91) */
+.pt-crop-box {
+  position:absolute; inset:56px 26px 66px; z-index:4; pointer-events:none;
+  border:2px solid #fff; box-shadow:0 0 0 999px rgba(0,0,0,.55);
+  background:
+    linear-gradient(#ffffff66 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff66 1px, transparent 1px);
+  background-size:33.333% 33.333%;
+}
+.pt-crop-ratios {
+  position:absolute; left:12px; right:12px; bottom:52px; z-index:6; display:flex; gap:6px; justify-content:center;
+}
+.pt-crop-ratios button {
+  padding:4px 9px; border-radius:11px; background:#000000b3; border:1px solid #ffffff44;
+  color:#fff; font:700 11px/14px Helvetica;
+}
+.pt-crop-ratios button.on { background:#2a7df2; border-color:#9bd0ff }
+.pt-edit-bar {
+  position:absolute; left:0; right:0; bottom:0; z-index:6; height:48px;
+  display:flex; align-items:center; justify-content:space-around;
+  background:linear-gradient(#34363b, #141518 50%, #050507);
+  border-top:1px solid #ffffff30;
+}
+.pt-edit-bar button {
+  display:flex; flex-direction:column; align-items:center; gap:2px; color:#d8dde6;
+  font:700 10px/11px Helvetica; padding:4px 10px;
+}
+.pt-edit-bar button.on { color:#5cb8ff }
+.pt-edit-bar svg { width:20px; height:20px }
+
+/* Action Sheets & Modals */
+.pt-sheet-bg {
+  position:absolute; inset:0; z-index:30; background:#0008; display:flex; flex-direction:column; justify-content:flex-end;
+}
+.pt-sheet {
+  padding:12px 16px 14px; background:linear-gradient(#4c5360eb, #1f232bf5 18%, #111318f8);
+  border-top:1px solid #ffffff55; box-shadow:0 -4px 18px #000b;
+}
+.pt-sheet-title { text-align:center; font:400 13px/16px Helvetica; color:#d4dae4; margin-bottom:10px }
+.pt-sheet button {
+  display:block; width:100%; height:41px; margin-bottom:8px; border-radius:9px; border:1px solid #000;
+  color:#111; font:700 16px/39px Helvetica; text-shadow:0 1px #fffb; text-align:center;
+  background:linear-gradient(#f8f9fb, #d6dae0 50%, #c5cad2); box-shadow:inset 0 1px #fff;
+}
+.pt-sheet button.danger {
+  color:#fff; text-shadow:0 -1px #0008;
+  background:linear-gradient(#eb6b64, #c5231b 49%, #a8140d 51%, #bd2018);
+}
+.pt-sheet button.cancel {
+  color:#fff; text-shadow:0 -1px #000; margin-top:4px; margin-bottom:0;
+  background:linear-gradient(#4a4e57, #262930 49%, #16181d 50%, #1f2228);
+}
+.pt-toast {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:35;
+  padding:10px 16px; border-radius:10px; background:#000000cc; color:#fff;
+  font:700 13.5px/17px Helvetica; text-align:center; pointer-events:none;
+}
+.pt-alert-bg { position:absolute; inset:0; z-index:32; background:#0008; display:grid; place-items:center }
+.pt-alert {
+  width:270px; border-radius:12px; padding:14px; color:#fff; text-align:center;
+  background:linear-gradient(#354f82ee, #192b52f5 46%, #122246f5);
+  border:2px solid #d5dfef; box-shadow:0 8px 22px #000c;
+}
+.pt-alert b { display:block; font:700 16px/20px Helvetica }
+.pt-alert input {
+  width:100%; height:30px; padding:0 8px; border-radius:4px; background:#fff; color:#111;
+  font:400 14px/30px Helvetica; margin:10px 0 12px;
+}
+.pt-alert-btns { display:flex; gap:8px }
+.pt-alert-btns button {
+  flex:1; height:34px; border-radius:6px; border:1px solid #0e1a36; color:#fff; font:700 14px/32px Helvetica;
+  background:linear-gradient(#6681b3, #314e87 49%, #213c73 50%, #2d4a84);
+}

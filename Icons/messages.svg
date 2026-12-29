@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="#79bd4b"/><stop offset=".33" stop-color="#60b421"/>
+      <stop offset=".58" stop-color="#3fb81b"/><stop offset="1" stop-color="#89f349"/>
+    </linearGradient>
+    <pattern id="lines" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M-3 3L3 -3M-3 14L14 -3M8 14L14 8" stroke="#235400" stroke-width="3.8" opacity=".12"/>
+      <path d="M-3 7L7 -3M1 14L14 1M12 14L14 12" stroke="#efff95" stroke-width="1.5" opacity=".06"/>
+    </pattern>
+    <linearGradient id="ceramic" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".41" stop-color="#e4ecf3"/>
+      <stop offset=".55" stop-color="#dfe6ed"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <path id="symbol" d="M57 21C79 21 96.4 35 96.4 52.5S79 84.6 57 84.6Q51.4 84.6 46.5 83.4C43.3 88.3 37.2 92.3 30 93.3C34.3 89 36.6 85.1 36.5 80C25 74.7 17.6 64.5 17.6 52.5C17.6 35 35 21 57 21Z"/>
+    <linearGradient id="gloss" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".67"/><stop offset=".78" stop-color="#fff" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#green)"/>
+  <rect width="114" height="114" fill="url(#lines)"/>
+  <use xlink:href="#symbol" y="3" fill="#16460e" opacity=".16" stroke="#114714" stroke-width="3"/>
+  <use xlink:href="#symbol" y="1.5" fill="#295422" opacity=".44" stroke="#1f591e" stroke-width="1.5"/>
+  <use xlink:href="#symbol" fill="url(#ceramic)" stroke="#fff" stroke-width="1.5"/>
+  <path d="M0 0H114V45Q57 69 0 45Z" fill="url(#gloss)"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
+</svg>

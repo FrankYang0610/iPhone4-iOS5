@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#2c94e7"/><stop offset=".54" stop-color="#186bc5"/>
+      <stop offset="1" stop-color="#6be5ff"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#ffd632"/><stop offset=".48" stop-color="#ffd632" stop-opacity=".98"/>
+      <stop offset=".64" stop-color="#ffdc2e" stop-opacity=".4"/>
+      <stop offset=".84" stop-color="#ffe43a" stop-opacity=".1"/><stop offset="1" stop-color="#ffeb4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffa112"/><stop offset=".54" stop-color="#ffaf01"/>
+      <stop offset="1" stop-color="#fef53b"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".79" stop-color="#fff593" stop-opacity="0"/><stop offset=".96" stop-color="#fff895" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#fffba0"/>
+    </radialGradient>
+    <path id="temperature" d="M42 85H56V88C51 93 50 96 49 104H45C45 98 48 92 52 88H42ZM58 90C58 82 72 82 72 90Q72 93 69 94C75 96 73 105 65 105Q58 105 58 98H61.4C61.4 103 69.2 103 69.2 98.5Q69.2 95.8 63.5 95.8V92.9C69.7 93.1 69.7 87.6 65 87.6Q61.5 87.6 61.5 90Z M79 84A4.2 4.2 0 1 1 79 92.4A4.2 4.2 0 1 1 79 84ZM79 86.1A2.1 2.1 0 1 0 79 90.3A2.1 2.1 0 1 0 79 86.1Z" fill-rule="evenodd"/>
+    <linearGradient id="gloss" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".67"/><stop offset=".78" stop-color="#fff" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#sky)"/>
+  <circle cx="57" cy="46" r="57" fill="url(#haze)"/>
+  <circle cx="57" cy="46" r="27.5" fill="url(#sun)"/>
+  <circle cx="57" cy="46" r="27.5" fill="url(#halo)"/>
+  <path d="M34 43C34 14 76 17 79 37C70 20 42 21 34 43Z" fill="#fff" opacity=".53"/>
+  <use xlink:href="#temperature" transform="translate(-6 .4) scale(1.04 .99)" fill="#084485" stroke="#094073" stroke-width="3" opacity=".2"/>
+  <use xlink:href="#temperature" transform="translate(-6 -.6) scale(1.04 .99)" fill="#154475" stroke="#134679" stroke-width="1.2" opacity=".42"/>
+  <use xlink:href="#temperature" transform="translate(-6 -1.6) scale(1.04 .99)" fill="white"/>
+  <path d="M0 0H114V45Q57 69 0 45Z" fill="url(#gloss)"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
+</svg>

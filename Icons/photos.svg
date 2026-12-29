@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b7d0f3"/><stop offset="25%" stop-color="#98c5ff"/><stop offset="50%" stop-color="#77acee"/><stop offset="75%" stop-color="#f2f7fa"/><stop offset="100%" stop-color="#eef9fb"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#193c0c"/><stop offset="33.33%" stop-color="#ddf691"/><stop offset="66.67%" stop-color="#7d8f01"/><stop offset="100%" stop-color="#163c02"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#5c9c0a"/><stop offset="33.33%" stop-color="#396204"/><stop offset="66.67%" stop-color="#0e2b01"/><stop offset="100%" stop-color="#040f01"/></linearGradient>
+<linearGradient id="petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff96a"/><stop offset="25%" stop-color="#ffe327"/><stop offset="50%" stop-color="#ffd00b"/><stop offset="75%" stop-color="#f3a300"/><stop offset="100%" stop-color="#a45700"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8cf2c"/><stop offset="33.33%" stop-color="#efa100"/><stop offset="66.67%" stop-color="#cf6700"/><stop offset="100%" stop-color="#843405"/></linearGradient>
+<linearGradient id="vein" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffb3"/><stop offset="50%" stop-color="#f6be05"/><stop offset="100%" stop-color="#db7800"/></linearGradient>
+<radialGradient id="head" cx="0.5" cy="0.5" r="0.5" fx="0.55" fy="0.61"><stop offset="0%" stop-color="#111313"/><stop offset="20%" stop-color="#070c0b"/><stop offset="40%" stop-color="#1c180f"/><stop offset="60%" stop-color="#2a2115"/><stop offset="80%" stop-color="#483118"/><stop offset="100%" stop-color="#946220"/></radialGradient>
+<radialGradient id="center" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#212314"/><stop offset="50%" stop-color="#171615"/><stop offset="100%" stop-color="#0a0906"/></radialGradient>
+<radialGradient id="haze" cx="0.22" cy="0.02" r="0.73"><stop offset="0%" stop-color="#f3f7ff" stop-opacity=".8"/><stop offset="100%" stop-color="#b5d8fe" stop-opacity="0"/></radialGradient>
+<g id="gold"><path d="M-1 -10 C-4 -18 -9 -33 -.3 -45 Q7 -40 6 -29 Q4 -19 1 -13Z" fill="url(#petal)" stroke="#db8e00" stroke-width=".21"/>
+<path d="M0 -14Q-4 -33 0 -44Q-2 -31 1 -14Z" fill="url(#vein)"/>
+<path d="M3 -20Q6 -32 1 -42Q7 -35 3 -20Z" fill="#fff892" opacity=".73"/>
+</g>
+<g id="orange"><path d="M0 -11 C-3 -23 -10 -33 0 -43 Q9 -36 4 -22Z" fill="url(#sun)" stroke="#c36400" stroke-width=".33"/>
+<path d="M-1 -19Q-5 -33 0 -41Q-3 -33 -1 -19Z" fill="#ffe95a" opacity=".59"/>
+</g>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".74"/><stop offset="100%" stop-color="#fff" stop-opacity=".10"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".88"/><stop offset="50%" stop-color="#fff" stop-opacity=".08"/><stop offset="100%" stop-color="#000" stop-opacity=".3"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="114" height="114" fill="url(#sky)"/>
+<rect x="0" y="0" width="114" height="114" fill="url(#haze)"/>
+<path d="M50 116Q52 85 50 65L57 65L55 116Z" fill="url(#stem)"/>
+<path d="M53 109Q43 83 25 83L25 80Q40 75 52 98Z" fill="url(#stem)"/>
+<path d="M47 75Q19 70 16 97Q20 89 34 87Q42 86 47 75Z" fill="url(#leaf)"/>
+<path d="M17 95Q23 81 41 80Q24 83 17 95Z" fill="#86b820"/>
+<path d="M54 112Q57 91 80 92Q71 89 55 104Z" fill="#39540e"/>
+<path d="M73 90C86 93 97 108 110 84C102 112 78 107 73 90Z" fill="url(#leaf)"/>
+<path d="M74 91Q96 108 108 89Q97 104 74 91Z" fill="#6b791a"/>
+<g transform="translate(58 51) rotate(16) scale(.97 1)">
+<use xlink:href="#orange" x="0" y="0" transform="rotate(3.78) scale(0.74 0.96) skewX(-4.69)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(14.3) scale(0.88 1.09) skewX(-4.17)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(18.02) scale(0.92 1.02) skewX(4.91)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(33.53) scale(1 1.03) skewX(-1.43)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(41.09) scale(0.69 1.07) skewX(-5.84)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(51.08) scale(0.98 1.09) skewX(0.43)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(63.07) scale(1.02 0.98) skewX(2.25)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(73.52) scale(1.13 1.04) skewX(-5.1)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(87.74) scale(1.12 1.08) skewX(-4.03)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(96.61) scale(0.61 1.1) skewX(0.67)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(108.11) scale(0.59 0.98) skewX(-4.83)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(116.88) scale(1.1 1.06) skewX(-3.96)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(131.46) scale(0.89 0.89) skewX(-0.48)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(140.18) scale(0.81 0.89) skewX(4.8)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(151.48) scale(0.91 0.97) skewX(-2.97)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(165.26) scale(1.1 0.96) skewX(-2.69)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(178.31) scale(1.15 0.96) skewX(5.16)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(183.62) scale(0.85 1.06) skewX(5.41)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(195.97) scale(0.72 0.98) skewX(2.83)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(205.5) scale(0.94 0.94) skewX(-3.83)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(214.51) scale(0.89 0.95) skewX(3.36)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(232.74) scale(1.06 1.06) skewX(4.43)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(239.22) scale(0.78 1.06) skewX(5.31)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(249.23) scale(0.73 1.09) skewX(-4.6)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(263.27) scale(0.76 0.89) skewX(0.65)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(270.37) scale(0.84 0.9) skewX(0.02)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(283.98) scale(0.87 1.09) skewX(-4.57)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(291.19) scale(0.72 1) skewX(2.33)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(304.49) scale(0.69 1.06) skewX(3.07)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(320.11) scale(1.13 1.01) skewX(3.94)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(326.07) scale(1.02 1) skewX(-4.76)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(334.25) scale(1 0.96) skewX(1.35)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(346.86) scale(1.08 1.03) skewX(-4.14)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(0.45) scale(0.74 0.92) skewX(1.42)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(18.78) scale(0.97 1.02) skewX(1.26)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(25.98) scale(1.05 1) skewX(0.73)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(43.05) scale(0.94 0.99) skewX(0.21)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(51.05) scale(0.67 0.99) skewX(5.03)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(65.53) scale(1.14 0.91) skewX(1.92)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(76.18) scale(1.02 0.93) skewX(-0.8)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(96.45) scale(0.89 1.04) skewX(5.73)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(104.03) scale(0.79 0.86) skewX(-5.09)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(119.78) scale(0.97 0.85) skewX(1.17)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(130.94) scale(1.04 1.03) skewX(-5.49)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(147.08) scale(0.85 0.93) skewX(-3.21)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(154.87) scale(1.07 0.88) skewX(4.8)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(169.54) scale(0.85 1.02) skewX(2.54)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(180.89) scale(0.86 0.9) skewX(-1.48)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(199.5) scale(0.84 0.99) skewX(0.92)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(205.08) scale(0.9 0.87) skewX(4.24)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(219.44) scale(0.94 0.86) skewX(3.71)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(234.02) scale(0.7 0.93) skewX(-0.23)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(243.9) scale(1.01 1.03) skewX(4.26)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(256.76) scale(0.71 1.01) skewX(-4.42)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(274.54) scale(1.12 0.95) skewX(-5.42)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(285.53) scale(1 0.86) skewX(-5.32)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(300.5) scale(1.15 0.91) skewX(-0.61)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(307.77) scale(1.11 0.96) skewX(-3.92)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(327.25) scale(1.08 0.93) skewX(-5.42)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(340.56) scale(0.72 1.05) skewX(-4.11)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(348.62) scale(0.61 0.99) skewX(-2.5)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(7.37) scale(1.13 0.83) skewX(2.9)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(20.35) scale(1.02 0.98) skewX(-4.54)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(39.03) scale(1.06 0.85) skewX(-1.81)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(55.23) scale(0.95 0.91) skewX(-3.19)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(72) scale(0.76 0.84) skewX(-2.98)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(82.24) scale(0.58 0.87) skewX(-2.67)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(104.19) scale(1.06 0.93) skewX(5.12)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(118.87) scale(0.61 0.91) skewX(-3.08)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(130.24) scale(0.64 0.94) skewX(5.96)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(144.74) scale(0.61 0.83) skewX(5.49)"/>
+<use xlink:href="#orange" x="0" y="0" transform="rotate(160.36) scale(1.03 0.8) skewX(3.21)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(180.79) scale(0.88 0.87) skewX(2.36)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(194.05) scale(0.67 0.86) skewX(-3.31)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(208.83) scale(0.96 0.82) skewX(-2.44)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(226.23) scale(0.83 0.95) skewX(3.39)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(241.68) scale(0.7 0.93) skewX(-0.97)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(256.91) scale(0.88 0.9) skewX(1.87)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(276.14) scale(0.8 0.87) skewX(1.66)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(286.15) scale(0.73 0.79) skewX(1.52)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(301.71) scale(0.72 0.99) skewX(3.52)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(317.11) scale(1.05 0.96) skewX(-0.06)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(335.01) scale(1.02 0.97) skewX(0.16)"/>
+<use xlink:href="#gold" x="0" y="0" transform="rotate(350.72) scale(1.05 0.96) skewX(2.3)"/>
+<circle cx="0" cy="0" r="17.8" fill="url(#head)"/>
+<circle cx="0.8" cy="1.7" r="7.9" fill="url(#center)"/>
+<path d="M19.55 0l-0.05 0.6M20.81 1.34l0.86 0.26M19.09 2.46l-0.83 -1.31M17.95 3.5l-0.06 -1.42M16.17 4.24l0.8 -0.13M19.2 6.38l0.71 0.38M17.26 6.99l0.74 -0.43M13.5 6.5l0.47 -0.08M16.16 9.1l0.74 0.82M14.51 9.45l0.35 -1.17M14.56 10.87l-0.35 1.41M14.89 12.68l-0.62 0.22M12.04 11.66l-0.72 -0.34M8.86 9.76l0.49 0.82M9.63 12.08l0.53 0.05M10.02 14.36l-0.7 -0.74M7.14 11.78l0.56 -0.41M7.88 15.1l0.8 -0.04M6.5 14.69l-0.85 1M6.99 19.01l-0.52 -0.69M5.48 18.46l-0.14 1.08M4.17 18.28l-0.79 1.25M2.17 13.43l-0.49 -0.08M1.4 14.55l-0.4 -0.16M0.5 15.72l-0.6 0.83M-0.42 13.01l0.88 -0.22M-1.58 16.33l-0.62 -1.05M-2.3 14.22l0.77 0.07M-4.03 17.66l-0.54 -0.9M-4.75 15.99l0.74 -1.42M-5.17 14.04l-0.45 0.64M-5.44 12.28l0.53 -0.15M-7.15 13.71l-0.49 -0.58M-8.94 14.75l0.21 0.83M-10.64 15.26l0.29 0.17M-8.23 10.32l-0.53 -0.5M-8.96 9.86l0.65 0.57M-13.38 12.96l0.07 1.17M-12.28 10.45l-0.35 -0.31M-12.89 9.62l0.03 0.2M-12.97 8.44l-0.8 -0.41M-16.58 9.34l0.6 0.16M-17.16 8.27l0.69 -0.81M-16.58 6.71l0.89 -0.02M-19.45 6.46l-0.33 1.3M-20.14 5.28l0.23 0.31M-13.05 2.54l0.79 1.36M-18.92 2.44l-0.53 0.47M-14.23 0.91l0.82 0.07M-13.14 0l0.26 -0.54M-17.07 -1.1l0.86 0.6M-14.49 -1.87l0.56 0.9M-19.5 -3.8l-0.44 -1.38M-18.52 -4.86l0.23 0.93M-13.72 -4.56l-0.89 -0.54M-15.48 -6.27l-0.85 1.41M-18.13 -8.73l-0.81 -1.33M-15.75 -8.87l-0.87 -0.22M-13.94 -9.08l-0.15 0.86M-15 -11.2l-0.86 -0.72M-10.06 -8.57l-0.59 1.19M-12.78 -12.37l0.29 1.12M-12.82 -14.11l-0.72 -1.02M-10.68 -13.39l-0.6 -1.39M-8.95 -12.83l-0.5 1.33M-9.28 -15.3l-0.15 -0.34M-7 -13.42l-0.88 -0.81M-7.35 -16.61l0.29 -1.28M-5.92 -16.08l0.41 -1.18M-4.82 -16.24l0.08 1.25M-3.57 -15.64l-0.24 -0.36M-2.44 -15.11l0.21 -1.5M-1.4 -14.49l-0.77 -0.87M-0.64 -19.82l-0.28 0.84M0.63 -19.8l-0.31 0.02M1.86 -19.32l-0.88 -1.47M2.76 -17.05l0.6 -0.01M3.55 -15.57l-0.11 0.21M5.83 -19.64l0.36 -1.12M5.39 -14.65l0.47 -0.02M6.37 -14.38l0.86 0.61M6.12 -11.74l0.65 -0.66M8.24 -13.59l-0.78 0.7M8.12 -11.65l-0.82 1.38M12.46 -15.62l0.45 -0.65M11.77 -12.96l-0.06 -0.14M12.68 -12.28l-0.7 1.26M10.84 -9.22l0.03 1.12M13.23 -9.87l-0.23 1.42M14.7 -9.57l0.37 -1.29M13.81 -7.78l0.61 1.33M13.23 -6.37l-0.24 -0.26M16.33 -6.61l0.37 -0.62M13.98 -4.64l0.72 1.34M20.25 -5.31l0.62 1.27M16.96 -3.3l0.23 -0.94M17.63 -2.27l0.11 -0.03M19.53 -1.25l-0.2 0.64" fill="none" stroke="#632501" stroke-width=".81" opacity=".65"/>
+<path d="M12.88 0l-0.85 -0.79M14.44 0.91l0.43 -0.16M10.97 1.39l0.5 0.76M11.86 2.26l0 0.07M10.91 2.8l-0.78 0.54M13.94 4.53l0.41 0.52M11.71 4.64l-0.41 -1.2M9.87 4.64l0.42 1.42M9.16 5.04l-0.5 -0.59M13.59 8.62l0.32 1.32M8.25 6l-0.41 1.43M8.63 7.14l0.11 0.06M10.81 10.15l-0.69 -0.53M11.52 12.27l0.1 0.58M10.66 12.88l0.48 0.11M7.83 10.77l0.39 0.46M8.94 14.09l-0.37 -1.28M6.38 11.61l0.31 0.63M4.77 10.14l0.13 1.19M4.09 10.33l-0.77 -0.03M4.07 12.52l-0.05 -0.55M2.81 10.96l-0.28 -0.23M2.62 13.73l0.62 0.84M2.04 16.11l0.82 1.29M0.81 12.94l-0.32 1.24M0 13.76l-0.55 -0.03M-1.01 16.01l-0.36 -1.32M-1.33 10.5l0.89 0.7M-1.92 10.05l-0.85 -1.5M-2.66 10.35l-0.3 -0.23M-5.18 15.93l0.32 0.93M-5.68 14.34l-0.71 -1.25M-6.94 14.75l0.71 1.14M-7.73 14.06l-0.46 1.37M-6.7 10.55l0.54 -1.18M-8.32 11.45l-0.65 0.94M-7.08 8.56l-0.7 -0.68M-11.08 11.8l-0.48 -0.59M-9.22 8.65l0.23 1.41M-8.94 7.4l0.5 0.88M-10.18 7.4l-0.62 -1.19M-10.49 6.65l0.21 0.51M-8.85 4.87l-0.12 -1.23M-9.56 4.5l-0.31 -1.13M-12.22 4.84l0.66 -0.44M-13.81 4.49l-0.83 1.18M-10.81 2.78l0.79 -0.3M-13.28 2.53l-0.63 -0.26M-10.94 1.38l0.5 0.12M-16.37 1.03l0.12 -1.41M-13.76 0l0.64 -1.2M-10.13 -0.64l0.68 -0.31M-12.62 -1.59l-0.58 -1.31M-10.63 -2.03l0.01 -0.54M-14.44 -3.71l-0.53 -0.61M-11.93 -3.88l-0.2 0.53M-14.7 -5.82l0.55 0.77M-14.52 -6.83l0.71 -0.37M-13.67 -7.51l-0.65 -0.59M-8.9 -5.65l-0.49 0.55M-11.34 -8.24l-0.86 0.51M-11.43 -9.46l0.73 0.51M-11.22 -10.54l-0.85 0.58M-9.88 -10.52l0.88 0.75M-9.77 -11.81l-0.06 0.72M-8.64 -11.9l-0.48 1.14M-7.17 -11.3l-0.07 -0.52M-5.92 -10.77l-0.69 -0.75M-5.66 -12.02l0.75 -0.46M-3.73 -9.41l-0.84 1.35M-4.89 -15.06l-0.29 1.17M-3.71 -14.44l-0.64 -1.13M-3.14 -16.44l0.55 -0.36M-1.56 -12.37l0.6 -1.05M-0.73 -11.64l-0.03 0.98M-0 -13.31l0.72 -1.11M0.77 -12.29l-0.22 0.89M2.1 -16.65l-0.04 -1.05M1.88 -9.86l-0.12 0.74M2.54 -9.9l0.02 0M4.11 -12.63l0.22 0.22M5.06 -12.77l0.18 0.11M6.18 -13.13l0.49 -1.26M7.58 -13.78l0.36 -0.27M5.65 -8.9l-0.88 1.25M7.77 -10.7l-0.76 -1.06M6.63 -8.01l0.03 -1.13M10.93 -11.64l0.16 0.28M9.72 -9.13l-0.06 1.34M8.89 -7.35l-0.37 -0.56M9.28 -6.75l-0.73 0.46M8.59 -5.45l0.85 -1.43M9.52 -5.23l-0.3 -0.89M11.21 -5.28l-0.2 0.63M15.71 -6.22l-0.25 -0.81M10.89 -3.54l0.57 1.41M12.42 -3.19l-0.61 0.5M10.52 -2.01l-0.39 -1.21M11.48 -1.45l-0.36 -0.5M13.51 -0.85l-0.11 1.09" fill="none" stroke="#e7bb56" stroke-width=".81" opacity=".65"/>
+<path d="M11.99 0l0.22 0.32M14.89 0.95l0.04 -1.35M15.29 1.95l-0.38 1.16M12.38 2.39l-0.66 -0.03M15.26 3.96l-0.04 1.03M12.26 4.03l-0.05 -1.35M10.67 4.27l0.72 0.77M13.4 6.38l0.9 0.84M10.81 6.01l0.78 -0.72M12.28 7.89l0.34 -1.22M9.67 7.12l-0.56 -0.52M8.86 7.44l-0.51 0.69M8.67 8.27l0.73 -0.79M10.09 10.93l-0.46 0.03M9.51 11.71l-0.84 1.35M6.99 9.82l0.79 -1.02M7.19 11.59l0.77 -1.23M6.97 13.01l-0.06 1.24M6.44 14.09l-0.82 1.06M4.59 12.01l0.24 -0.32M4.68 15.05l0.68 0.6M2.93 12.06l0.18 0.13M2.24 12.73l-0.5 1.43M1.33 11.95l-0.2 0.93M0.72 15.11l-0.32 -1.14M-0.18 11.17l0.36 0.66M-0.96 12.03l-0.76 -1.47M-2 13.94l-0.67 0.26M-2.98 14.22l0.22 -0.38M-3.81 13.8l0.49 0.98M-4.74 13.69l0.73 -0.68M-5.12 12.22l-0.25 1.28M-5 10.08l0.74 0.08M-6.63 11.49l-0.26 1.05M-7.98 11.99l0.75 -0.46M-8.27 10.86l0.87 -1.31M-8.3 9.58l-0.24 -0.44M-10.05 10.21l-0.56 -0.21M-8.36 7.48l-0.7 -1.47M-11.34 8.92l-0.11 -0.31M-11 7.57l-0.89 -0.38M-12.89 7.72l0.74 0.35M-13.21 6.81l0.07 0.66M-12.35 5.4l0.24 0.56M-13.52 4.92l-0.79 -1.15M-14.64 4.3l0.73 -1.12M-11.22 2.53l-0.83 0.29M-14.7 2.35l0.28 -0.71M-14.68 1.4l0.28 1.48M-12.9 0.41l-0.34 -0.07M-11.77 -0.37l-0.79 0.69M-13.31 -1.27l-0.47 -0.02M-14.25 -2.28l-0.67 -0.92M-11.26 -2.54l0.81 -0.06M-12.55 -3.68l-0.17 1.01M-12.21 -4.44l-0.46 -0.99M-12.88 -5.64l-0.61 -0.55M-12.14 -6.26l-0.56 -0.19M-10.96 -6.56l-0.53 0.58M-10.56 -7.27l-0.42 1.14M-12.01 -9.44l0.46 -0.31M-10.22 -9.14l-0.61 0.65M-8.97 -9.12l0.87 0.44M-7.22 -8.33l-0.34 -0.32M-7.89 -10.37l0.06 -1.46M-8.61 -12.94l-0.83 -0.39M-7.19 -12.46l-0.24 0.6M-4.99 -10.07l-0.64 0.15M-5.61 -13.39l-0.89 1.43M-3.81 -11.01l-0.76 0.91M-3.03 -10.95l0.17 0.72M-2.82 -13.47l-0.56 0.56M-1.84 -12.8l0.79 1.32M-0.88 -11.02l0.01 -0.62M-0.21 -13.38l-0.18 -0.72M0.73 -15.3l-0.6 -0.59M1.68 -15.04l0.21 0.34M2.23 -12.65l-0.01 -1.47M3.17 -13.08l0.32 0.4M3.61 -11.62l0.33 -0.17M5.67 -14.85l-0.45 0.78M5.31 -11.63l-0.72 -1.33M5.27 -9.84l-0.87 -0.84M6.21 -10l0.63 1.36M6.96 -9.77l-0.68 0.7M10.09 -12.42l0.55 -1.18M8.51 -9.21l-0.08 0.07M8.97 -8.55l0.41 -0.91M8.99 -7.54l-0.24 -1.15M8.89 -6.55l0.12 -1.18M11.34 -7.29l0.09 1.16M10.86 -6.04l-0.39 -1.17M11.65 -5.55l0.34 -1.36M13.35 -5.34l0.62 -0.29M14.8 -4.86l0.69 0.79M13.77 -3.57l0 -0.32M15.23 -2.93l0.41 0.92M14.2 -1.81l-0.62 -1.39M13.08 -0.83l-0.75 -0.14" fill="none" stroke="#502903" stroke-width=".81" opacity=".65"/>
+<path d="M15.51 0l0.82 1.02M9.92 0.65l0.61 -0.2M9.48 1.25l-0.17 -0.47M9 1.79l0.2 -0.56M13.69 3.67l-0.13 0.78M14.6 4.96l-0.47 1.23M13.6 5.63l0.66 -1.17M14.12 6.96l-0.18 1.31M12.68 7.32l0.01 0.84M11.49 7.68l-0.39 1.14M9.43 7.24l0.26 -1.17M11.42 10.01l0.24 1.47M8.81 8.81l-0.06 -1.09M8.57 9.78l0.3 1.39M5.83 7.6l0.32 -0.98M5.05 7.56l0.82 -0.62M8.31 14.39l0.69 -1.19M5.18 10.51l-0.08 -0.73M5.08 12.25l0.35 1.17M2.94 8.67l-0.47 -0.56M3.26 12.17l-0.52 0.95M3.3 16.6l-0.47 0.12M1.52 11.52l0.87 -0.52M0.83 12.73l0.48 0.48M0 14.06l0.84 1.36M-0.85 13l0.42 1.25M-1.35 10.26l0.66 1.19M-3.22 16.17l0.82 1.39M-3.94 14.7l0.21 -0.96M-3.9 11.5l-0.7 -0.09M-6.06 14.62l0.88 0.89M-6.21 12.58l0.63 0.8M-5.67 9.82l0.44 -0.02M-9.14 13.69l-0.25 0.79M-10.07 13.13l-0 -1.33M-10.66 12.15l-0.05 0.51M-11.6 11.6l-0.63 -1.28M-9.97 8.75l0.52 1.03M-12.24 9.39l-0.01 0.28M-7.81 5.22l0.6 -0.6M-14.22 8.21l0.65 0.75M-10.95 5.4l0.69 -1.38M-15.73 6.52l0.07 0.12M-11.17 3.79l-0.43 0.18M-14.89 3.99l-0.82 0.55M-17.6 3.5l0.08 0.33M-11.97 1.58l0.14 -0.12M-17.38 1.14l-0.66 -0.34M-13.13 0l0.77 -0.02M-13.92 -0.91l0.67 0.5M-15.48 -2.04l0.63 -0M-9.6 -1.91l0.04 0.2M-16.23 -4.35l0.86 0.18M-13.15 -4.46l-0.31 -0.06M-13.87 -5.75l-0.82 -0.3M-8.27 -4.08l0.02 -0.12M-10.45 -6.04l0.31 1.25M-13.78 -9.21l-0.72 0.59M-13.13 -10.07l0.32 -0.79M-10.29 -9.03l0.47 -0.72M-6.73 -6.73l-0.39 -1.08M-11.48 -13.09l0.5 -0.71M-9.28 -12.09l0.72 0.82M-6.46 -9.67l0.84 -1.03M-5.61 -9.72l-0.21 0.52M-7.7 -15.61l0.14 0.09M-3.67 -8.86l-0.19 -0.76M-3.94 -11.62l0.34 -0.62M-2.37 -8.86l-0.2 1.41M-2.31 -11.61l-0.01 0.18M-1.77 -13.41l-0.06 -0.7M-0.86 -13.12l-0.03 -1.19M-0 -14.41l-0.75 0.43M0.69 -10.54l0.85 -0.46M2.06 -15.62l0.37 -1.17M2.01 -10.13l-0.08 0.65M3.19 -11.9l-0.41 1.29M5.66 -16.67l0.67 0.09M3.91 -9.45l0.77 0.62M5.44 -11.03l-0.61 0.82M4.95 -8.58l0.33 0.33M9.74 -14.57l0.64 -1.46M8.62 -11.24l-0.83 1.17M6.61 -7.53l0.67 0.06M10.79 -10.79l0.31 -1.19M11.65 -10.22l0.73 -0.05M10.7 -8.21l0.36 0.12M10.41 -6.95l-0.89 -0.15M10.96 -6.33l0.17 -0.11M12.82 -6.32l-0.2 -0.19M13.81 -5.72l0.47 0.84M10.62 -3.61l-0.54 -1.45M15.62 -4.19l-0.07 1.17M11.1 -2.21l-0.5 -0.15M11.95 -1.57l0.85 -0.72M17.38 -1.14l-0.18 1.31" fill="none" stroke="#000" stroke-width=".81" opacity=".65"/>
+<path d="M12.7 0l-0.31 -0.36M15.39 1.13l0.57 1.42M12.08 1.78l-0.58 -1.28M12.97 2.89l0.47 -1.47M12.94 3.89l0.44 0.39M12.34 4.72l0.39 -0.48M12.13 5.69l0.01 1.24M8.48 4.76l-0.72 1.07M9.56 6.32l0.87 1.33M7.8 6.02l-0.14 0.26M8.72 7.82l-0.2 1.1M7 7.26l-0.36 0.51M7.77 9.34l-0.72 -0.26M7.74 10.81l-0.43 -0.62M8.01 13.13l-0.35 0.22M5.54 10.78l-0.48 0.66M4.05 9.53l-0.81 -0.11M3 8.8l-0.31 1.02M2.95 11.3l-0.01 0.63M1.69 9.13l-0.66 1.23M1.55 14.07l-0.2 -1.18M0.35 9.57l-0.16 -1.04M-0.34 9.4l-0.39 0.8M-1.45 13.18l-0.88 -1.12M-2.64 14.32l0.19 -0.47M-3.1 11.87l-0.76 1.1M-4.24 12.41l0.49 -1.48M-4.45 10.47l0.52 0.15M-6.26 12.17l-0.68 -0.17M-7.55 12.37l-0.2 -1.05M-8.22 11.49l0.3 -1.44M-5.82 6.99l0.52 0.85M-9.61 9.97l0.72 0.82M-7.47 6.7l0.47 1.1M-11.23 8.67l0.85 -0.64M-12.87 8.51l0.9 -1.17M-12.3 6.9l-0.13 -0.53M-10.52 4.93l-0.76 -1.46M-9.89 3.78l0.31 0.21M-10.99 3.31l-0.24 -1.24M-14.25 3.17l0.05 -0.87M-9.72 1.43l0.23 -0.48M-9.73 0.71l-0.48 -0.53M-15.66 0l-0.08 1.19M-11.28 -0.83l0.82 -0.72M-13.32 -1.96l-0.79 0.89M-9.61 -2.14l0.14 0.85M-12 -3.61l-0.34 -0.07M-12.2 -4.67l-0.76 -0.89M-13.37 -6.27l0.09 0.64M-7.86 -4.41l-0.17 -1.12M-7.81 -5.17l0.73 0.79M-7.46 -5.76l-0.68 -1.08M-6.88 -6.16l0.16 0.16M-6.59 -6.83l0.76 0.77M-9.6 -11.53l0.48 -0.49M-7.63 -10.66l-0.87 0.65M-6.47 -10.61l-0.43 -1.43M-5.54 -10.78l-0.62 -1.17M-5.55 -13.06l0.8 1.08M-5.02 -14.71l0.87 0M-4.02 -15.36l0.06 1.49M-1.98 -10.72l-0.33 -0.53M-0.99 -8.96l0.64 -1.3M-0.44 -12.13l-0.37 -0.29M0.47 -12.94l-0.61 0.51M1.67 -15.18l0.41 0.34M2.35 -12.75l0.02 1M3.47 -13.27l0.65 1.23M3.28 -9.61l-0.33 -0.04M4.69 -11.03l0.6 0.76M4.22 -8.2l0.77 -0.01M6.3 -10.32l-0.69 0.36M7.64 -10.67l-0 0.46M7.74 -9.3l-0.46 0.64M7.59 -7.87l-0.83 0.49M7.38 -6.61l0.32 -0.71M8.36 -6.46l-0.05 -1.16M11.18 -7.39l-0.84 -1.48M12.77 -7.17l0.34 0.27M10.62 -4.98l-0.14 0.25M12.91 -4.94l-0.32 0.1M9.78 -2.94l0.36 -1.39M9.69 -2.16l-0.61 0.21M9.5 -1.4l-0.03 0.69M12.59 -0.92l-0.83 -1.11" fill="none" stroke="#f0d88f" stroke-width=".81" opacity=".65"/>
+<path d="M5 2A7 7 0 0 0 -2 -6Q5 -5 5 2Z" fill="#bb8d2a" opacity=".72"/>
+</g>
+<path d="M0 0H114V46Q57 66 0 46Z" fill="url(#shine)" opacity=".79"/>
+<rect x="0.6" y="0.6" width="112.8" height="112.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.2" opacity="0.75"/>
+</svg>

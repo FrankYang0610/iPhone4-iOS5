@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+<defs>
+<linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#482511"/><stop offset="33.33%" stop-color="#884d1d"/><stop offset="66.67%" stop-color="#7e421f"/><stop offset="100%" stop-color="#60311f"/></linearGradient>
+<linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c5a85d"/><stop offset="25%" stop-color="#ebd696"/><stop offset="50%" stop-color="#d7bc83"/><stop offset="75%" stop-color="#f2eaca"/><stop offset="100%" stop-color="#fffbe2"/></linearGradient>
+<linearGradient id="trim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e7c183"/><stop offset="33.33%" stop-color="#a77541"/><stop offset="66.67%" stop-color="#fef4c2"/><stop offset="100%" stop-color="#916143"/></linearGradient>
+<linearGradient id="dials" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#251918"/><stop offset="50%" stop-color="#5f422e"/><stop offset="100%" stop-color="#241713"/></linearGradient>
+<radialGradient id="knob" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#ede8d5"/><stop offset="33.33%" stop-color="#493e2d"/><stop offset="66.67%" stop-color="#1c1814"/><stop offset="100%" stop-color="#49352b"/></radialGradient>
+<radialGradient id="screen" cx="0.5" cy="1" r="0.97"><stop offset="0%" stop-color="#c5c99f"/><stop offset="33.33%" stop-color="#9da77a"/><stop offset="66.67%" stop-color="#7b8960"/><stop offset="100%" stop-color="#565e45"/></radialGradient>
+<linearGradient id="reflect" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffffd" stop-opacity=".94"/><stop offset="100%" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+<radialGradient id="fade" cx="0.5" cy="0.5" r="0.68"><stop offset="0%" stop-color="#283119" stop-opacity="0"/><stop offset="73%" stop-color="#261d15" stop-opacity="0"/><stop offset="100%" stop-color="#1f2419" stop-opacity=".42"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".88"/><stop offset="50%" stop-color="#fff" stop-opacity=".08"/><stop offset="100%" stop-color="#000" stop-opacity=".3"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="114" height="114" fill="url(#case)"/>
+<rect x="4" y="5" width="106" height="104" rx="15" fill="url(#inside)" stroke="url(#trim)" stroke-width="1.5"/>
+<rect x="5.5" y="6.7" width="103" height="101" rx="14.5" fill="none" stroke="#63472d" stroke-width=".75"/>
+<path d="M34 10Q57 9 80 10C97 11 103 22 103 38V64C103 80 95 90 79 91Q57 92 35 91C19 90 11 79 11 63V38C11 21 18 11 34 10Z" fill="url(#screen)" stroke="#453b2f" stroke-width="1.45"/>
+<path d="M34 10Q57 9 80 10C97 11 103 22 103 38V64C103 80 95 90 79 91Q57 92 35 91C19 90 11 79 11 63V38C11 21 18 11 34 10Z" fill="url(#fade)"/>
+<path d="M12 45V38Q12 12 35 11Q57 10 79 11Q102 12 102 38V45Q57 57 12 45Z" fill="url(#reflect)"/>
+<path d="M14 35Q16 12 38 12H72Q22 12 14 35Z" fill="#fff" opacity=".58"/>
+<circle cx="20" cy="99" r="8.4" fill="url(#dials)" stroke="#1d1814" stroke-width=".9"/>
+<circle cx="20" cy="99" r="6.8" fill="url(#knob)" stroke="#331f18" stroke-width=".7"/>
+<circle cx="20" cy="99" r="3.2" fill="#7a684f" stroke="#1c1511" stroke-width=".7"/>
+<circle cx="19.2" cy="97.6" r="1.8" fill="#e7d5be"/>
+<g transform="rotate(0 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(30 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(60 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(90 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(120 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(150 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(180 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(210 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(240 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(270 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(300 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(330 20 99)">
+<path d="M20 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<circle cx="94" cy="99" r="8.4" fill="url(#dials)" stroke="#1d1814" stroke-width=".9"/>
+<circle cx="94" cy="99" r="6.8" fill="url(#knob)" stroke="#331f18" stroke-width=".7"/>
+<circle cx="94" cy="99" r="3.2" fill="#7a684f" stroke="#1c1511" stroke-width=".7"/>
+<circle cx="93.2" cy="97.6" r="1.8" fill="#e7d5be"/>
+<g transform="rotate(0 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(30 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(60 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(90 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(120 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(150 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(180 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(210 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(240 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(270 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(300 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<g transform="rotate(330 94 99)">
+<path d="M94 93v1.45" fill="none" stroke="#d6ae8e" stroke-width=".7"/>
+</g>
+<rect x="44" y="98.25" width="2" height="3.5" rx="1" fill="#211610"/>
+<rect x="48" y="97.5" width="2" height="5" rx="1" fill="#211610"/>
+<rect x="52" y="96" width="2" height="8" rx="1" fill="#211610"/>
+<rect x="56" y="95" width="2" height="10" rx="1" fill="#211610"/>
+<rect x="60" y="96" width="2" height="8" rx="1" fill="#211610"/>
+<rect x="64" y="97.5" width="2" height="5" rx="1" fill="#211610"/>
+<rect x="68" y="98.25" width="2" height="3.5" rx="1" fill="#211610"/>
+<rect x="0.6" y="0.6" width="112.8" height="112.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.2" opacity="0.55"/>
+</svg>

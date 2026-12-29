@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+  <defs>
+    <linearGradient id="frame" x2="0" y2="1">
+      <stop stop-color="#494949"/><stop offset=".45" stop-color="#262729"/>
+      <stop offset="1" stop-color="#070608"/>
+    </linearGradient>
+    <linearGradient id="page" x2="0" y2="1">
+      <stop stop-color="#d6d6d6"/><stop offset=".1" stop-color="#fcfcfc"/>
+      <stop offset=".75" stop-color="#f0f0f0"/><stop offset="1" stop-color="#e4e3e2"/>
+    </linearGradient>
+    <path id="check" d="M0 8L3.3 6.3L5.5 11Q11 4 16.5 1L18 3Q10.7 9.8 6 17L3.6 17Z"/>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".95" stop-color="#10131d" stop-opacity=".12"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <rect width="114" height="114" fill="url(#frame)"/>
+  <rect x="7.5" y="8" width="99" height="99" rx="10" fill="#0d0d0d" stroke="#fff" stroke-opacity=".16"/>
+  <rect x="11" y="11" width="92" height="92" rx="7" fill="url(#page)"/>
+  <path d="M11 41.5H103M11 72.5H103" stroke="#aeaeae"/>
+  <path d="M11 42.5H103M11 73.5H103" stroke="#fff"/>
+  <path d="M44.5 11V103M47.5 11V103" stroke="#ea9797" stroke-width="1.2"/>
+  <g fill="#1d1d20">
+    <use xlink:href="#check" x="19" y="17"/>
+    <use xlink:href="#check" x="19" y="48"/>
+    <use xlink:href="#check" x="19" y="79"/>
+  </g>
+  <path d="M55 26H93M55 57H83M55 88H93" stroke="#adadae" stroke-width="6"/>
+  <path d="M55 23H93M55 54H83M55 85H93" stroke="#8e8e91" stroke-width="1"/>
+  <path d="M55 29H93M55 60H83M55 91H93" stroke="#fff" stroke-width="1"/>
+  <rect x=".9" y=".9" width="112.2" height="112.2" rx="19" fill="none" stroke="url(#edge)" stroke-width="1.8"/>
+</svg>

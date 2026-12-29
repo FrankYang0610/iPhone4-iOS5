@@ -1,0 +1,141 @@
+.media-app {
+  position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column;
+  background:#000; color:#fff; font:16px/1.2 'Helvetica Neue',Helvetica,sans-serif; text-align:left; -webkit-user-select:none;
+}
+.media-app * { box-sizing:border-box; flex-shrink:0 }
+.media-app button { cursor:pointer; margin:0; padding:0; border:0; background:none; color:inherit; font:inherit; text-shadow:inherit }
+.media-app button:active { filter:brightness(.7) }
+.media-app svg { display:inline-block; vertical-align:middle; pointer-events:none }
+.media-app .me-bar, .media-app .me-footer {
+  z-index:1; position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 6px; height:44px; font-size:20px;
+  text-shadow:0 -1px #0009; font-weight:700; box-shadow:inset 0 1px #fff4,inset 0 -1px #0008;
+  background:linear-gradient(#595a5c,#2f3032 49%,#111113 50%,#030305);
+}
+.media-app .me-bar strong { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; font-weight:700 }
+.media-app .me-bar button {
+  border-radius:5px; box-shadow:inset 0 1px #fff5,0 1px #fff3; font-size:12px; padding:0 9px; height:30px;
+  border:1px solid #000b; background:linear-gradient(#646569,#353539 49%,#1e1e21 51%,#28282c);
+}
+.media-app .me-footer { justify-content:center; font-size:15px; height:40px }
+/* The portrait viewfinder fills the display above a 53-point camera strip. */
+.media-app .me-view { position:relative; flex:1; min-height:0; overflow:hidden }
+.media-app .me-view canvas { display:block; width:100%; height:100%; object-fit:cover; cursor:crosshair }
+.media-app .me-enhanced { filter:brightness(1.12) contrast(.92) saturate(1.12) }
+.media-app .me-focus { position:absolute; width:60px; height:60px; opacity:0; translate:-50% -50%; border:2px solid #a0d7ff; box-shadow:0 0 1px blue,inset 0 0 1px blue; pointer-events:none }
+.media-app .me-grid,.media-app .me-white { position:absolute; inset:0; pointer-events:none }
+.media-app .me-grid { background:linear-gradient(#fff6 1px,#0003 1px 1.5px,transparent 1.5px),linear-gradient(90deg,#fff6 1px,#0003 1px 1.5px,transparent 1.5px); background-size:33.333% 33.333% }
+.media-app .me-white { opacity:0; background:white; z-index:2 }
+.media-app.me-camera [hidden] { display:none }
+.media-app .me-options,.media-app .me-flash-menu,.media-app .me-camera-menu {
+  position:absolute; left:10px; right:10px; top:10px; height:35px;
+  font:700 15px/1 'Helvetica Neue',Helvetica,sans-serif;
+  text-shadow:0 1px #ffffff5c; color:#14171b;
+}
+.media-app .me-options,.media-app .me-flash-menu { display:flex; align-items:center; justify-content:space-between }
+.media-app .me-options button,.media-app .me-flash-menu,.media-app .me-camera-menu {
+  background:linear-gradient(#ffffff4a,#ffffff3a); border:1px solid #0006; border-radius:18px;
+  box-shadow:0 .5px .5px #ffffff40,inset 0 .5px 1px #0001;
+}
+.media-app .me-options button { height:35px; display:flex; align-items:center; justify-content:center; gap:6px }
+.media-app .me-options [data-media=flash] { min-width:68px; padding:0 10px }
+.media-app .me-options [data-media=options] { width:88px; position:absolute; left:106px }
+.media-app .me-options [data-media=scene] { width:70px; margin-left:auto }
+.media-app .me-options.expanded [data-media=options], .media-app .me-flash-menu, .media-app .me-camera-menu { background:#ffffff99 }
+.media-app .me-flash-menu { padding-left:13px; padding-right:5px }
+.media-app .me-flash-menu button { flex:1; height:100% }
+.media-app .me-flash-menu [aria-pressed=true] { color:#0061c0 }
+.media-app .me-camera-menu { top:64px; height:97px; border-radius:11px; overflow:hidden }
+.media-app .me-camera-menu button { width:100%; padding:0 11px 0 9px; display:flex; align-items:center; justify-content:space-between; height:50% }
+.media-app .me-camera-menu button + button { border-top:1px solid #0002 }
+.media-app .me-camera-menu i {
+  width:77px; height:27px; border-radius:14px; position:relative;
+  font-style:normal; line-height:27px; text-align:right; color:#83858a; padding-right:11px;
+  background:linear-gradient(#c9c9ce,#dadce0 51%,#ebecef 53%,#f2f2f6); box-shadow:inset 0 1px 2px #0006,0 .5px #fff9;
+}
+.media-app .me-camera-menu i:before {
+  content:''; position:absolute; left:0; top:0; width:25px; height:25px; border-radius:50%;
+  background:linear-gradient(#d8d9dc,#fff); border:1px solid #0004; box-shadow:0 1px 2px #0002,inset 0 1px 1px #fff6; transition:transform .15s;
+}
+.media-app .me-camera-menu [aria-pressed=true] i {
+  background:linear-gradient(#515359,#626468 48%,#7b7d80 51%,#a4a6aa); color:#fff; text-shadow:0 -1px #0005; padding-left:15px; text-align:left;
+}
+.media-app .me-camera-menu [aria-pressed=true] i:before { transform:translateX(50px) }
+.media-app .me-hdr { position:absolute; bottom:3px; left:0; right:0; text-align:center; font-size:13px; font-weight:700; text-shadow:0 1px 2px black,0 0 3px #000 }
+.media-app .me-running { position:absolute; top:14px; left:120px; border-radius:14px; padding:4px 8px; background:#0007; font-variant-numeric:tabular-nums; font-weight:700 }
+.media-app .me-running:before { content:''; display:inline-block; margin-right:6px; width:10px; height:10px; border-radius:50%; background:#ee1a18 }
+.media-app .me-camera-controls {
+  display:flex; justify-content:space-between; align-items:center; padding:0 10px; height:53px; position:relative; color:#28292b;
+  background:linear-gradient(#fff,#bdbec3 59%,#909197); box-shadow:inset 0 1px #fff,0 -1px #0003;
+}
+.media-app [data-media=latest] { width:37px; height:37px; border:1px solid #0007; border-radius:3px; overflow:hidden; box-shadow:0 1px #fffa; background:#333 }
+.media-app [data-media=latest] canvas { width:100%; height:100%; object-fit:cover }
+.media-app [data-media=shutter] {
+  position:absolute; left:111px; width:98px; height:39px; border-radius:20px; border:1px solid #0005;
+  background:linear-gradient(#f8f8f9,#d8d9de 51%,#a4a5aa); box-shadow:0 .5px #fffa,inset 0 1px .5px #fff9;
+}
+.media-app [data-media=shutter] svg { display:block; margin:auto; width:26px; height:26px; filter:drop-shadow(0 1px #fff9) }
+.media-app [data-media=shutter] i, .media-app [data-media=record] i {
+  display:block; margin:auto; width:25px; height:25px; border-radius:50%; box-shadow:inset 0 2px 3px #0008,0 1px #fffe;
+  background:radial-gradient(ellipse at top,#fff,#f33 45%,#900);
+}
+.media-app [data-media=shutter].recording i, .media-app [data-media=record].recording i { border-radius:4px }
+.media-app [data-media=mode] { display:flex; align-items:flex-start; justify-content:space-between; padding:0 1px; width:60px; height:37px; position:relative }
+.media-app [data-media=mode] svg { width:18px; height:18px }
+.media-app [data-media=mode] svg + svg { width:19px }
+.media-app [data-media=mode]:before { content:''; position:absolute; left:0; right:0; bottom:1px; height:15px; border-radius:8px; box-shadow:inset 0 1px 2px #0007,0 1px #fffa; background:linear-gradient(#898a8e,#aaaab0) }
+.media-app [data-media=mode] i { position:absolute; bottom:1px; left:0; width:22px; height:15px; border-radius:8px; background:linear-gradient(#f8f9fa,#bcbec4 58%,#89898d); border:1px solid #0005; box-shadow:0 .5px 1px #0004; transition:transform .2s }
+.media-app [data-media=mode].video i { transform:translateX(38px) }
+
+.media-app.me-photos, .media-app.me-videos, .media-app.me-music { background:#fff }
+.media-app .me-roll { overflow:auto; flex:1; padding:4px 0 0 4px; color:#000 }
+.media-app .me-roll p, .media-app .me-list p { color:#999; text-align:center; font-weight:bold; margin:130px 0 }
+.media-app.me-photos .me-roll button { width:75px; height:75px; position:relative; overflow:hidden; margin:0 4px 4px 0; vertical-align:top }
+.media-app .me-roll canvas { display:block; width:100%; height:100%; object-fit:cover }
+.media-app.me-photos .me-roll span { position:absolute; inset:auto 0 0 0; color:white; padding:2px; font:bold 11px Helvetica; background:#0008 }
+.media-app.me-videos .me-roll { padding:0 }
+.media-app.me-videos .me-roll button { display:flex; width:100%; align-items:center; gap:10px; text-align:left; padding:6px 12px; height:79px; border-bottom:1px solid #aaa; background:linear-gradient(#fff,#eaeaea) }
+.media-app.me-videos .me-roll canvas { width:93px; box-shadow:0 1px 3px #0007 }
+.media-app.me-videos .me-roll span { margin-left:auto; font-size:12px; color:#666 }
+.media-app .me-viewer { position:absolute; inset:0; background:#000 }
+.media-app .me-viewer canvas { width:100%; position:absolute; top:30px }
+.media-app .me-viewer .me-bar, .media-app .me-viewer .me-footer { opacity:.86 }
+.media-app .me-viewer .me-footer { position:absolute; bottom:0; width:100%; justify-content:space-between; padding:0 12px }
+.media-app .me-viewer .me-footer button { height:40px; width:40px; font-size:18px }
+.media-app .me-viewer progress { position:absolute; bottom:38px; left:0; width:100%; height:7px; z-index:2 }
+.media-app .me-confirm { display:flex; position:absolute; z-index:3; inset:0; align-items:center; justify-content:flex-end; flex-direction:column; gap:9px; padding-bottom:18px; background:#0007 }
+.media-app .me-confirm button { height:43px; width:285px; border-radius:8px; border:1px solid black; box-shadow:0 1px 1px #fff7,inset 0 1px 2px #fff8; background:linear-gradient(#e77777,#af2222 48%,#991010 51%,#bb2525); font-weight:bold; font-size:18px; text-shadow:0 -1px #0009 }
+.media-app .me-confirm button + button { background:linear-gradient(#777,#333 48%,#161616 51%,#333) }
+.media-app .me-music-list,.media-app .me-list { flex:1; background:#fff; color:#000; overflow:auto }
+.media-app .me-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; background:linear-gradient(#f0f0f0,#fefefe); color:#969696; text-shadow:0 1px white }
+.media-app .me-empty b { font-size:24px; margin-top:14px }
+.media-app .me-empty p { margin:8px 0; font-size:14px }
+.media-app .me-music-list button, .media-app .me-list button { width:100%; display:flex; align-items:center; text-align:left; padding:0 14px; height:48px; font-size:18px; font-weight:bold; border-bottom:1px solid #ccc }
+.media-app .me-music-list button b, .media-app .me-list button b { margin-left:auto; color:#878787; font-size:30px }
+.media-app .me-list button b { font-size:15px }
+.media-app .me-list button span { color:#bb1616; width:30px }
+.media-app .me-tabs { display:flex; height:49px; background:linear-gradient(#3a3a3a,#1b1b1b 49%,#020202 50%,#000); box-shadow:inset 0 1px #000,inset 0 2px #ffffff20 }
+.media-app .me-tabs button { flex:1; min-width:0; color:#999; font:bold 10px 'Helvetica Neue'; border-radius:4px; margin:3px 2px 2px }
+.media-app .me-tabs button.active { color:white; background:#ffffff21 }
+.media-app .me-tabs svg { display:block; margin:auto auto 2px; filter:drop-shadow(0 1px 1px #000) }
+.media-app .me-tabs .active svg { color:#53c6ff; filter:drop-shadow(0 -1px 0 #aff5ff) }
+
+.media-app .me-studio { position:relative; height:370px; text-align:center; background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 3px),radial-gradient(#405475,#1f2b41 63%,#0a1020); box-shadow:inset 0 0 35px #0008 }
+.media-app .me-time { font:26px/42px Helvetica; text-shadow:0 -2px #000 }
+.media-app .me-studio small { position:absolute; bottom:10px; left:0; right:0; color:#d0d4de; font-size:12px }
+.media-app .me-mic, .media-app .me-base, .media-app .me-stand {
+  position:absolute; background:linear-gradient(90deg,#353941,#f4f5f7 6%,#737984 13%,#c2c6ce 27%,#fbfbfd 38%,#9fabb8 65%,#53565a 89%,#d7d7d7 94%,#313237);
+  box-shadow:inset 0 2px 3px #fff9,inset 0 -6px 5px #0007,0 4px 8px #0009; border:1px solid #25272b;
+}
+.media-app .me-mic { z-index:3; height:190px; width:123px; left:98px; top:56px; border-radius:51px 51px 41px 41px }
+.media-app .me-mic div { position:absolute; inset:22px 2px; background:repeating-linear-gradient(0deg,transparent 0 7px,#16171a 8px 14px); border-radius:27px }
+.media-app .me-mic:after { content:''; position:absolute; inset:0 48px 14px; background:linear-gradient(90deg,#878e9a,#fff 33%,#9da1ac); border-radius:4px }
+.media-app .me-stand { width:35px; left:142px; top:233px; height:75px; z-index:2; border-radius:6px }
+.media-app .me-base { width:138px; left:91px; height:37px; top:288px; border-radius:50% }
+.media-app .me-deck {
+  display:flex; align-items:center; justify-content:space-between; height:90px; padding:0 13px; background:linear-gradient(#555961,#1d2128 48%,#10141c 51%,#1c2028); box-shadow:inset 0 1px 1px #fff8;
+}
+.media-app .me-deck button { height:55px; width:55px; border:2px solid #000; background:linear-gradient(#ccced3,#777c84 48%,#494e58 51%,#8e9297); color:white; font:bold 36px Helvetica; border-radius:50%; box-shadow:inset 0 0 5px #fff8,0 1px 1px #fff7 }
+.media-app .me-meter { position:relative; overflow:hidden; width:151px; height:63px; border-radius:9px; border:4px solid #111; color:#333; text-align:center; box-shadow:inset 0 2px 8px #0009,0 1px #fff6; background:linear-gradient(#d5b777,#ffedbd) }
+.media-app .me-meter span { font:bold 10px Helvetica; line-height:24px }
+.media-app .me-meter b { display:block; font:bold 15px Georgia }
+.media-app .me-meter i { position:absolute; width:2px; height:48px; left:50%; bottom:-4px; background:#a20909; transform-origin:bottom; transform:rotate(-55deg); transition:transform .07s linear }

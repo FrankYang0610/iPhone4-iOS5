@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="114" height="114" viewBox="0 0 114 114">
+<defs>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86abed"/><stop offset="25%" stop-color="#4e87e1"/><stop offset="50%" stop-color="#1344a3"/><stop offset="75%" stop-color="#5faae8"/><stop offset="100%" stop-color="#b6e3f2"/></linearGradient>
+<linearGradient id="continents" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67abde"/><stop offset="33.33%" stop-color="#4786c5"/><stop offset="66.67%" stop-color="#c3e9f3"/><stop offset="100%" stop-color="#6ea6dc"/></linearGradient>
+<linearGradient id="needle" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b54e15"/><stop offset="50%" stop-color="#da650f"/><stop offset="100%" stop-color="#9f4013"/></linearGradient>
+<radialGradient id="vignette" cx="0.5" cy="0.5" r="0.74"><stop offset="0%" stop-color="#214380" stop-opacity="0"/><stop offset="63%" stop-color="#001a6b" stop-opacity="0"/><stop offset="100%" stop-color="#2f479e" stop-opacity=".39"/></radialGradient>
+<radialGradient id="hub" cx="0.5" cy="0.5" r="0.5" fx="0.29" fy="0.15"><stop offset="0%" stop-color="#fff"/><stop offset="50%" stop-color="#e3e3e3"/><stop offset="100%" stop-color="#94969d"/></radialGradient>
+<linearGradient id="gleam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffcfc"/><stop offset="100%" stop-color="#777"/></linearGradient>
+<path d="M57 0V8M61 0L60 4M65 0L64 5M69 1L68 6M73 2L72 8" fill="none" stroke="#17438d" stroke-width=".85" id="ticks" opacity=".72"/>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".78"/><stop offset="100%" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".88"/><stop offset="50%" stop-color="#fff" stop-opacity=".08"/><stop offset="100%" stop-color="#000" stop-opacity=".3"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="114" height="114" fill="url(#water)"/>
+<path d="M78 65L82 64L85 66L89 64L90 68L94 68L94 71L98 69L98 73L94 77L94 82L91 85L88 85L86 88L84 92L81 90L81 95L79 98L80 100L77 101L80 105L79 108L75 105L74 109L69 104L69 93L71 89L69 86L68 80L64 79L63 74L65 71L62 66L66 60L72 58L78 65ZM0 18L6 17L7 14L12 14L11 20L17 21L18 26L24 25L23 30L32 29L34 36L43 37L44 42L52 44L51 50L56 51L58 59L49 59L49 55L42 56L40 50L37 54L30 50L30 54L21 52L20 47L14 42L10 45L11 40L4 35Z" fill="url(#continents)" opacity=".66"/>
+<rect x="0" y="0" width="114" height="114" fill="url(#vignette)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(0 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(20 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(40 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(60 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(80 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(100 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(120 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(140 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(160 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(180 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(200 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(220 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(240 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(260 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(280 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(300 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(320 57 57)"/>
+<use xlink:href="#ticks" x="0" y="0" transform="rotate(340 57 57)"/>
+<circle cx="57" cy="57" r="17" fill="none" stroke="#f6fdff" stroke-width="3"/>
+<circle cx="57" cy="57" r="13.5" fill="none" stroke="#cbf4ff" stroke-width=".5"/>
+<g transform="rotate(0 57 57)">
+<path d="M57 17L63 41L57 40L51 41Z" fill="#fff"/>
+<path d="M57 17L63 41L57 40Z" fill="#a2c4e1"/>
+<text x="57" y="15" font-family="Times New Roman,serif" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">N</text>
+</g>
+<g transform="rotate(90 57 57)">
+<path d="M57 17L63 41L57 40L51 41Z" fill="#fff"/>
+<path d="M57 17L63 41L57 40Z" fill="#a2c4e1"/>
+<text x="57" y="15" font-family="Times New Roman,serif" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">E</text>
+</g>
+<g transform="rotate(180 57 57)">
+<path d="M57 17L63 41L57 40L51 41Z" fill="#fff"/>
+<path d="M57 17L63 41L57 40Z" fill="#a2c4e1"/>
+<text x="57" y="15" font-family="Times New Roman,serif" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">S</text>
+</g>
+<g transform="rotate(270 57 57)">
+<path d="M57 17L63 41L57 40L51 41Z" fill="#fff"/>
+<path d="M57 17L63 41L57 40Z" fill="#a2c4e1"/>
+<text x="57" y="15" font-family="Times New Roman,serif" font-size="16" text-anchor="middle" font-weight="700" fill="#fff">W</text>
+</g>
+<g transform="rotate(45 57 57)">
+<path d="M57 -1L63 57L57 114L51 57Z" fill="#101936" opacity=".47" transform="translate(3 4)"/>
+<path d="M57 -1L63 57L57 114L51 57Z" fill="#193064" opacity=".32" transform="translate(2 2)"/>
+<path d="M57 0L63 57L51 57Z" fill="url(#needle)" stroke="#80320a" stroke-width=".55"/>
+<path d="M57 0L57 57L51 57Z" fill="#f4781b"/>
+<path d="M57 114L63 57L51 57Z" fill="#fefcfa" stroke="#525260" stroke-width=".55"/>
+<path d="M57 114L63 57L57 57Z" fill="#989ca1"/>
+</g>
+<circle cx="57" cy="58" r="5" fill="#263037" opacity=".52"/>
+<circle cx="57" cy="57" r="4.9" fill="url(#hub)" stroke="#55565a" stroke-width=".75"/>
+<circle cx="57" cy="57" r="3.3" fill="url(#gleam)"/>
+<circle cx="57" cy="57" r="1.5" fill="#f5f2de"/>
+<path d="M0 0H114V51 Q57 71 0 51Z" fill="url(#gloss)" opacity="0.64"/>
+<rect x="0.6" y="0.6" width="112.8" height="112.8" rx="20" fill="none" stroke="url(#rim)" stroke-width="1.2" opacity="0.75"/>
+</svg>

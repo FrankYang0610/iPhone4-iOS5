@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPhone 4 · iOS 5.1</title>
+<link rel="icon" type="image/svg+xml" href="Icons/phone.svg">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #24262b, #121316 70%, #090a0c);
+    display: grid; place-items: center;
+    user-select: none; -webkit-user-select: none;
+  }
+  #stage {
+    position: relative; width: 388px; height: 752px;
+    transform-origin: center center;
+    filter: drop-shadow(0 28px 54px rgba(0,0,0,.72)) drop-shadow(0 6px 14px rgba(0,0,0,.45));
+  }
+  #shell {
+    position: absolute; inset: 0; width: 388px; height: 752px; display: block;
+  }
+  #screen {
+    position: absolute; left: 34px; top: 136px; width: 320px; height: 480px;
+    border: 0; background: #000; display: block; overflow: hidden;
+  }
+  .hw-hit {
+    position: absolute; border: 0; padding: 0; margin: 0; background: transparent;
+    cursor: pointer; outline: none;
+  }
+  #hit-power  { left: 262px; top: 0px;   width: 75px; height: 21px }
+  #hit-mute   { left: 0px;   top: 65px;  width: 21px; height: 51px }
+  #hit-up     { left: 0px;   top: 133px; width: 21px; height: 43px }
+  #hit-down   { left: 0px;   top: 196px; width: 21px; height: 43px }
+  #hit-home   { left: 158px; top: 645px; width: 72px; height: 72px; border-radius: 50% }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="shell" width="776" height="1504" aria-hidden="true"></canvas>
+  <iframe id="screen" src="app.html" title="iPhone 4 iOS 5.1 Display" allow="geolocation"></iframe>
+  <button id="hit-power" class="hw-hit" data-hw="power" aria-label="Lock or Wake"></button>
+  <button id="hit-mute"  class="hw-hit" data-hw="mute"  aria-label="Ring or Silent"></button>
+  <button id="hit-up"    class="hw-hit" data-hw="up"    aria-label="Volume Up"></button>
+  <button id="hit-down"  class="hw-hit" data-hw="down"  aria-label="Volume Down"></button>
+  <button id="hit-home"  class="hw-hit" data-hw="home"  aria-label="Home"></button>
+</div>
+<script>
+(() => {
+  'use strict';
+  const stage = document.getElementById('stage');
+  const canvas = document.getElementById('shell');
+  const ctx = canvas.getContext('2d');
+  const screen = document.getElementById('screen');
+
+  // 1:1 port of Sources/HardwareView.swift Faceplate drawing (388 x 752 @ 2x)
+  const SWITCHES = {
+    power: { x: 267, y: 1.5, w: 65, h: 9 },
+    mute:  { x: 1,   y: 71,  w: 9,  h: 39 },
+    up:    { x: 1.5, y: 139, w: 9,  h: 31 },
+    down:  { x: 1.5, y: 202, w: 9,  h: 31 },
+    home:  { x: 158, y: 645, w: 72, h: 72 }
+  };
+
+  function rr(x, y, w, h, r) {
+    const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+  function circle(x, y, r) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.closePath();
+  }
+  function shade(x, y, w, h, colors, stops, horizontal = false) {
+    const g = ctx.createLinearGradient(x, y, horizontal ? x + w : x, horizontal ? y : y + h);
+    colors.forEach((c, i) => g.addColorStop(stops ? stops[i] : i / (colors.length - 1), c));
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+
+  let pressed = null;
+
+  function drawMetalButton(name) {
+    const b = SWITCHES[name];
+    const top = name === 'power';
+    const inset = pressed === name ? 2.4 : 0;
+    const x = b.x + (top ? 0 : inset);
+    const y = b.y + (top ? inset : 0);
+    rr(x, y, b.w, b.h, 1.9);
+    ctx.fillStyle = '#292a2b';
+    ctx.fill();
+    rr(x + 0.6, y + 0.6, b.w - 1.2, b.h - 1.2, 1.4);
+    shade(x + 0.6, y + 0.6, b.w - 1.2, b.h - 1.2,
+      ['#636566', '#f9f9f8', '#9c9d9e', '#dcdddd', '#a6a6a6', '#f9fafa', '#525357'],
+      [0, 0.055, 0.13, 0.5, 0.85, 0.93, 1], top);
+    rr(x + 1, y + 1, top ? b.w - 2 : 0.7, top ? 0.7 : b.h - 2, 0.35);
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.fill();
+  }
+
+  function contour(inset) {
+    rr(6 + inset, 6 + inset, 376 - inset * 2, 740 - inset * 2, 57 - inset);
+  }
+
+  function drawShell() {
+    ctx.save();
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, 388, 752);
+
+    ['power', 'mute', 'up', 'down'].forEach(drawMetalButton);
+
+    // Outer stainless steel band + antenna seams
+    contour(0); ctx.fillStyle = '#242525'; ctx.fill();
+    contour(0.6); shade(6.6, 6.6, 374.8, 738.8, ['#e5e5e5', '#ffffff', '#97999b', '#f4f5f7', '#6e6f71'], [0, 0.05, 0.38, 0.95, 1]);
+    contour(1.2); shade(7.2, 7.2, 373.6, 737.6,
+      ['#66686b', '#f8f9f9', '#8b8d8e', '#bcbdbf', '#e5e6e6', '#999b9e', '#bfc0c0', '#7b7b7d', '#ededed', '#494a4b'],
+      [0, 0.023, 0.05, 0.10, 0.19, 0.53, 0.90, 0.95, 0.976, 1]);
+    ctx.save();
+    ctx.globalAlpha = 0.8;
+    contour(1.2); shade(7.2, 7.2, 373.6, 737.6,
+      ['#9e9e9e', '#e2e3e4', '#808185', '#d8d9da', '#9b9c9f', '#f1f2f3', '#89898a', '#d8d9d9', '#858688'],
+      [0, 0.028, 0.086, 0.19, 0.48, 0.79, 0.91, 0.966, 1], true);
+    ctx.restore();
+    ctx.fillStyle = '#272728';
+    ctx.fillRect(97, 6, 6, 5);
+    ctx.fillRect(6, 670, 5, 6);
+    ctx.fillRect(377, 670, 5, 6);
+
+    // Gasket, chamfer, and front glass
+    contour(3.5); ctx.fillStyle = '#111214'; ctx.fill();
+    contour(4.3); shade(10.3, 10.3, 367.4, 731.4, ['#636567', '#202124', '#333436', '#17181a'], [0, 0.075, 0.90, 1]);
+    contour(5.4); ctx.fillStyle = '#050507'; ctx.fill();
+    contour(6.2); shade(12.2, 12.2, 363.6, 727.6, ['#343537', '#16171a', '#0e0f12', '#252627'], [0, 0.10, 0.90, 1]);
+    contour(6.8); shade(12.8, 12.8, 362.4, 726.4, ['#18191b', '#101012', '#060607', '#080809', '#0c0c0e'], [0, 0.19, 0.52, 0.92, 1]);
+
+    // Diagonal glass reflection
+    ctx.save();
+    contour(6.8); ctx.clip();
+    ctx.beginPath();
+    ctx.moveTo(213, 10); ctx.lineTo(380, 10); ctx.lineTo(380, 363); ctx.closePath();
+    ctx.globalAlpha = 0.11;
+    shade(213, 10, 167, 353, ['#f7f8fb', '#676870', '#1b1c1f']);
+    ctx.restore();
+
+    // Screen reveal bezel
+    rr(33, 135, 322, 482, 1); shade(33, 135, 322, 482, ['#050505', '#212123']);
+    ctx.fillStyle = '#000000'; ctx.fillRect(34, 136, 320, 480);
+
+    // Earpiece receiver grille
+    rr(158, 66, 72, 14, 7); shade(158, 66, 72, 14, ['#050506', '#222326', '#6b6b6b']);
+    rr(158.8, 66.8, 70.4, 12.4, 6.2); ctx.fillStyle = '#020203'; ctx.fill();
+    rr(160, 68, 68, 10, 5); shade(160, 68, 68, 10, ['#0c0d0e', '#454649', '#85868a', '#46474a'], [0, 0.25, 0.83, 1]);
+    ctx.save();
+    rr(160, 68, 68, 10, 5); ctx.clip();
+    ctx.fillStyle = '#0b0b0c';
+    for (let r = 0; r < 7; r++) {
+      for (let c = 0; c < 40; c++) {
+        const px = 160 + c * 1.77 + (r % 2 === 0 ? 0 : 0.885);
+        circle(px, 68.6 + r * 1.51, 0.66);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    // Front camera & proximity sensor
+    const cx = 132, cy = 73;
+    circle(cx, cy, 9.5); shade(cx - 9.5, cy - 9.5, 19, 19, ['#070708', '#323337']);
+    circle(cx, cy, 8.8); ctx.fillStyle = '#070708'; ctx.fill();
+    circle(cx, cy, 6.1); shade(cx - 6.1, cy - 6.1, 12.2, 12.2, ['#22232c', '#09090a', '#393a45']);
+    circle(cx, cy, 5.3); ctx.fillStyle = '#020306'; ctx.fill();
+    circle(cx, cy, 3.9); shade(cx - 3.9, cy - 3.9, 7.8, 7.8, ['#343b55', '#0c1120', '#324162']);
+    circle(cx, cy, 2.6); ctx.fillStyle = '#03060f'; ctx.fill();
+    circle(cx - 1.45, cy - 1.8, 0.85); ctx.fillStyle = 'rgba(171,192,244,0.6)'; ctx.fill();
+    circle(cx + 1.2, cy + 2.8, 0.55); ctx.fillStyle = 'rgba(109,169,204,0.5)'; ctx.fill();
+    rr(176, 35, 36, 9, 4.5); ctx.fillStyle = 'rgba(9,8,11,0.38)'; ctx.fill();
+    circle(181, 39.5, 3.6); ctx.fillStyle = 'rgba(11,11,14,0.32)'; ctx.fill();
+    circle(207, 39.5, 3.6); ctx.fillStyle = 'rgba(11,11,14,0.32)'; ctx.fill();
+
+    // Home button
+    const hb = SWITCHES.home;
+    const hx = hb.x + hb.w / 2, hy = hb.y + hb.h / 2, hr = hb.w / 2;
+    const isHome = pressed === 'home';
+    circle(hx, hy, hr); shade(hx - hr, hy - hr, hb.w, hb.h, ['#000001', '#1c1c1e', '#48484a']);
+    circle(hx, hy, hr - 0.9); ctx.fillStyle = '#020203'; ctx.fill();
+    const kr = hr - (isHome ? 3 : 1.8);
+    circle(hx, hy, kr); shade(hx - kr, hy - kr, kr * 2, kr * 2, ['#070708', '#0c0c0d', '#1c1c1e', '#565658'], [0, 0.45, 0.70, 1]);
+    ctx.save();
+    circle(hx, hy, kr); ctx.clip();
+    circle(hx, hy + 90, 82); ctx.fillStyle = 'rgba(255,255,255,0.055)'; ctx.fill();
+    if (isHome) { circle(hx, hy, kr); ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fill(); }
+    ctx.restore();
+    rr(hb.x + 23.5, hb.y + 23.5 + (isHome ? 1 : 0), hb.w - 47, hb.h - 47, 5.5);
+    ctx.lineWidth = 2.25;
+    ctx.strokeStyle = isHome ? '#99999a' : '#d3d3d5';
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function fit() {
+    const pad = 20;
+    const scale = Math.min((window.innerWidth - pad) / 388, (window.innerHeight - pad) / 752, 1.35);
+    stage.style.transform = `scale(${Math.max(0.42, scale).toFixed(4)})`;
+  }
+
+  function sendHardware(ev) {
+    try { screen.contentWindow?.PhoneUI?.hardware?.(ev); } catch {}
+  }
+
+  let lastHomeTap = 0;
+  document.querySelectorAll('.hw-hit').forEach(btn => {
+    const hw = btn.dataset.hw;
+    btn.addEventListener('pointerdown', () => { pressed = hw; drawShell(); });
+    const release = () => { if (pressed) { pressed = null; drawShell(); } };
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointerleave', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('click', () => {
+      if (hw === 'home') {
+        const now = performance.now();
+        if (now - lastHomeTap < 330) {
+          lastHomeTap = 0;
+          sendHardware('switcher');
+        } else {
+          lastHomeTap = now;
+          sendHardware('home');
+        }
+      } else {
+        sendHardware(hw);
+      }
+    });
+  });
+
+  window.addEventListener('resize', fit);
+  fit();
+  drawShell();
+})();
+</script>
+</body>
+</html>

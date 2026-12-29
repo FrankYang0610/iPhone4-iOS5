@@ -1,0 +1,90 @@
+/* iOS 5.1 Calculator: 1:1 recreation matching Apple's iPhone User Guide (p. 130) */
+.cc-app {
+  position:absolute; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  background:#0a0a0c; color:#fff; font:16px/1.2 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  -webkit-user-select:none; user-select:none;
+}
+.cc-app * { box-sizing:border-box; flex-shrink:0 }
+.cc-app :where(button) { font:inherit; color:inherit; border:0; margin:0; padding:0; outline:none; cursor:pointer; background:transparent; -webkit-appearance:none }
+
+/* Backlit sage-olive iOS 5 LCD screen (exact p. 130 tint & top glass sheen) */
+.cc-lcd {
+  position:relative; height:90px; width:100%; padding:0 12px 2px;
+  display:flex; align-items:flex-end; justify-content:flex-end;
+  background:
+    linear-gradient(180deg,#ffffff4c 0%,#ffffff24 38%,transparent 39%),
+    linear-gradient(180deg,#c5cdb7 0%,#dde3d1 35%,#e7edd9 72%,#d6ddc8 100%);
+  border-top:1px solid #2b2d28; border-bottom:2px solid #000;
+  box-shadow:inset 0 3px 7px #00000059,inset 0 -1px 2px #00000033;
+  touch-action:pan-y;
+}
+.cc-lcd output {
+  display:block; max-width:100%; overflow:hidden; white-space:nowrap;
+  font:400 62px/76px 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  color:#11130f; letter-spacing:-2px; text-shadow:0 1px #ffffffaa;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Copy / Paste classic black iOS 5 edit menu popover */
+.cc-menu {
+  position:absolute; top:8px; right:14px; z-index:10; display:flex;
+  border-radius:7px; overflow:hidden; border:1px solid #000;
+  background:linear-gradient(#56585c,#27292d 49%,#121316 50%,#1d1f23);
+  box-shadow:0 3px 10px #000a,inset 0 1px #ffffff55;
+}
+.cc-menu button {
+  padding:6px 12px; font:700 13px/16px 'Helvetica Neue',Helvetica,sans-serif;
+  color:#fff; text-shadow:0 -1px #000; border-right:1px solid #000;
+}
+.cc-menu button:last-child { border-right:0 }
+.cc-menu button:active { background:#2a70dd }
+
+/* 4x6 Glossy Glass Keypad Housing */
+.cc-pad {
+  flex:1; min-height:0; padding:10px 9px 11px;
+  display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(6,1fr);
+  gap:8px 8px;
+  background:linear-gradient(165deg,#1d1e21 0%,#0b0b0d 55%,#131416 100%);
+  box-shadow:inset 0 1px #ffffff1f;
+}
+.cc-key {
+  position:relative; border-radius:9px; border:1px solid #000;
+  display:flex; align-items:center; justify-content:center;
+  font:700 28px/1 'Helvetica Neue',Helvetica,Arial,sans-serif; color:#fff;
+  text-shadow:0 -1px 1px #000b;
+  box-shadow:inset 0 1px 1px #ffffff52,inset 0 -1px 1px #00000055,0 2px 2px #000,0 3px 0 #ffffff1c;
+}
+.cc-key:active { filter:brightness(1.26); transform:translateY(1px) }
+
+/* Digit keys: jet-black split glass (exact p. 130) */
+.cc-key.num {
+  background:linear-gradient(180deg,#4d4d50 0%,#262629 48.5%,#0c0c0e 50.5%,#151518 100%);
+}
+/* Memory keys (mc, m+, m-, mr): cool charcoal glass */
+.cc-key.mem {
+  font-size:20px; font-weight:700; letter-spacing:-.3px;
+  background:linear-gradient(180deg,#7c7d80 0%,#505154 48.5%,#37383b 50.5%,#414245 100%);
+}
+/* Operator & clear/sign keys: warm taupe-bronze metallic glass (exact p. 130) */
+.cc-key.op {
+  font-size:29px;
+  background:linear-gradient(180deg,#9c948e 0%,#726a64 48.5%,#57504b 50.5%,#665e58 100%);
+}
+.cc-key.op.clear { font-size:22px }
+.cc-key.op.sign { font-size:22px; letter-spacing:-.5px }
+/* Orange equals key spanning rows 5-6, label aligned toward bottom like p. 130 */
+.cc-key.eq {
+  grid-column:4; grid-row:5 / 7; font-size:32px;
+  align-items:flex-end; padding-bottom:13px;
+  background:linear-gradient(180deg,#fab05a 0%,#eb811d 49%,#d86502 50.5%,#ea7914 100%);
+  border-color:#261000;
+  box-shadow:inset 0 1px 1px #ffffff88,inset 0 -1px 2px #823600,0 2px 2px #000,0 3px 0 #ffffff1c;
+}
+/* Wide 0 key: digit positioned in left column under 1 (exact p. 130) */
+.cc-key.zero {
+  grid-column:span 2; justify-content:flex-start; padding-left:27px;
+}
+/* Crisp white ring for active pending operator & non-zero memory on mr (exact p. 130) */
+.cc-key.ring {
+  box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 6px #ffffff88,0 0 3px #ffffff66,0 2px 2px #000;
+}

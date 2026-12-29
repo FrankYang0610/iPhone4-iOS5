@@ -1,0 +1,107 @@
+/* The original glass board starts 66 points below the top of the display.
+   Icons sit above its frame. Six 38-point rows share the same fixed aperture. */
+.extras.weather { background:#000; perspective:940px; font-family:"Helvetica Neue",Helvetica,sans-serif }
+.wx-flipper,.wx-front,.wx-reverse { position:absolute; inset:0 }
+.wx-flipper { perspective:940px }
+.wx-front,.wx-reverse {
+  background:#000; visibility:visible; transform:rotateY(0);
+  transition:transform .23s ease-out .22s,visibility 0s .22s;
+}
+.weather:not(.wx-flipped) .wx-reverse,.wx-flipped .wx-front {
+  visibility:hidden; transition:transform .22s ease-in,visibility 0s .22s;
+}
+.weather:not(.wx-flipped) .wx-reverse { transform:rotateY(90deg) }
+.wx-flipped .wx-front { transform:rotateY(-90deg) }
+.wx-board {
+  position:absolute; top:46px; left:16px; width:288px; height:375px;
+  color:white; text-shadow:0 1px 1px #000b,0 2px 2px #0005;
+  --rim:#6c9ccd; --top:#3473b7; --bottom:#7fb3e3; --line:#0003;
+  --row:#3d7ab7; --alt:#326ca8; --low:#acd4fa; --hour:#25568e; --hour-alt:#2b609b;
+}
+.wx-board.overcast {
+  --rim:#61718a; --top:#344560; --bottom:#3b4e6b;
+  --row:#445b7d; --alt:#394b68; --low:#8299b8; --hour:#1a2337; --hour-alt:#222f47;
+}
+.wx-board.night {
+  --rim:#624f60; --top:#2b192a; --bottom:#301b2c;
+  --row:#3a2336; --alt:#321d30; --low:#756476; --hour:#1e121e; --hour-alt:#281828;
+}
+.wx-board:before,.wx-glass { content:""; position:absolute; inset:0; border-radius:12px; pointer-events:none }
+.wx-board:before { background:linear-gradient(#d3d6e099,transparent 35px),var(--rim); box-shadow:0 0 3px #fff1,inset 0 1px #fff4 }
+.wx-glass {
+  inset:4px; border-radius:8px;
+  background:linear-gradient(#ffffff44, #ffffff09 25px, #0001 26px,transparent 27px),
+    linear-gradient(var(--top),var(--bottom) 116px,var(--alt) 117px,var(--top) 340px);
+  box-shadow:inset 0 1px #fff4,0 -1px 1px #0003,0 1px #fff2;
+}
+.wx-symbol { display:block; object-fit:contain; pointer-events:none; vertical-align:middle }
+.extras .wx-hero { position:absolute; left:86px; top:-34px; width:116px; height:97px; filter:drop-shadow(0 3px 3px #0006) }
+.wx-hero .wx-symbol { width:100%; height:100% }
+.wx-title { position:absolute; left:9px; bottom:263px; width:161px; text-align:left }
+.wx-title strong,.wx-title small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700 }
+.wx-title strong { font-size:20px; letter-spacing:-.55px; line-height:1.18 }
+.wx-title small { font-size:13px; margin:1px 0 }
+.extras .wx-hourly { display:block; height:18px; text-align:left; font-size:13px; font-weight:700; color:#fff9; text-shadow:0 1px 1px #0006; width:70px }
+.extras .wx-hourly[aria-expanded=true] { color:white }
+.extras .wx-current {
+  position:absolute; right:10px; top:41px; height:75px;
+  font:300 72px/75px "Helvetica Neue",Helvetica,sans-serif; letter-spacing:-2px;
+  text-shadow:0 1px 1px #000,0 2px 2px #0008;
+}
+.wx-current sup { display:inline-block; vertical-align:top; font:400 33px/45px Helvetica,sans-serif; margin-left:3px }
+.extras .wx-current[data-digits="3"] { font-size:60px }
+.extras .wx-current[data-digits="4"] { font-size:50px }
+.wx-table { position:absolute; top:117px; left:4px; width:280px; height:228px; overflow:hidden }
+.extras .wx-day,.wx-hour {
+  width:100%; height:38px; display:grid; grid-template-columns:114px 46px 60px 56px;
+  align-items:center; padding:0 4px 0 0; text-align:right; background:var(--row);
+  box-shadow:inset 0 1px var(--line),inset 0 2px #ffffff06;
+}
+.extras .wx-day:nth-child(even) { background:var(--alt) }
+.wx-day strong,.wx-hour strong { font:bold 15px/1 Helvetica,sans-serif; margin-left:5px; text-align:left; letter-spacing:-.2px }
+.wx-day .wx-symbol,.wx-hour .wx-symbol { width:38px; height:32px; justify-self:center; filter:drop-shadow(0 2px 2px #0005) }
+.wx-day b,.wx-hour b { font:bold 25px/1 Helvetica,sans-serif; letter-spacing:-1.1px }
+.wx-day[data-digits="3"] b { font-size:22px }
+.wx-day[data-digits="4"] b { font-size:18px }
+.wx-day b:last-child { color:var(--low); text-shadow:0 1px 1px #0008,0 2px 1px #0006 }
+.wx-hours { height:190px; overflow-y:auto; overscroll-behavior:contain; position:relative; background:var(--hour) }
+.wx-hours:before { content:""; position:sticky; top:0; display:block; height:0; z-index:1; box-shadow:0 2px 6px 2px #0009 }
+.wx-hour { background:var(--hour); color:#ffffffca }
+.wx-hour:nth-child(even) { background:var(--hour-alt) }
+.wx-hour b { font-weight:400; letter-spacing:-.5px }
+.wx-hour small { text-align:left; font-size:16px; opacity:.55; padding-left:4px }
+.wx-footer { position:absolute; inset:auto 4px 4px; height:26px; border-top:1px solid #fff2; box-shadow:0 -1px #0003; display:flex; align-items:center }
+.extras .wx-update { flex:1; height:26px; text-align:center; font-weight:400; font-size:12px; letter-spacing:-.2px; white-space:nowrap }
+.extras .wx-update:disabled { opacity:.9 }
+.wx-front[data-status=error] .wx-update { font-size:10px }
+.extras .wx-yahoo { width:35px; font:bold 19px/1 Georgia,serif; letter-spacing:-1px; transform:skew(-7deg) }
+.wx-yahoo b { display:inline-block; background:#f5f6f8; color:var(--top); font:900 13px/16px Georgia,serif; text-shadow:none; width:19px; height:16px; border-radius:50%; transform:scaleX(1.25); margin-right:1px; box-shadow:0 1px 1px #0007 }
+.extras .wx-info { width:28px; height:26px; background:radial-gradient(circle,#fffe 8px,transparent 9px); color:var(--top); text-shadow:none; font:bold italic 16px/26px Georgia,serif; filter:drop-shadow(0 1px 1px #0008) }
+.wx-pages { position:absolute; inset:auto 0 0; height:39px; display:flex; align-items:center; justify-content:center }
+.extras .wx-pages button { width:16px; height:34px; display:grid; place-items:center; opacity:.28 }
+.extras .wx-pages button[aria-pressed=true] { opacity:1 }
+.wx-pages button:after { content:""; width:6px; height:6px; border-radius:50%; background:#fff; box-shadow:0 0 3px #fffb }
+.wx-pages button.wx-local-dot:after { border-radius:0; width:9px; height:9px; clip-path:polygon(0 41%,100% 0,59% 100%,48% 53%) }
+.extras .wx-provider { position:absolute; bottom:5px; right:3px; color:#96969b; font:10px/28px Helvetica,sans-serif; padding:0 3px }
+.extras .wx-empty { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px; padding:16px; width:100%; height:100%; background:linear-gradient(var(--row),var(--alt)); box-shadow:inset 0 1px #0004 }
+.extras .wx-empty:disabled { opacity:1 }
+.wx-empty strong { font-size:18px; line-height:1.35 }
+.wx-empty span { color:#fffb; font-size:15px }
+.extras .wx-details { width:100%; height:100%; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:39px repeat(3,63px) }
+.wx-details strong { grid-column:span 2; background:var(--alt); line-height:39px; font-size:18px }
+.wx-details span { display:grid; align-content:center; gap:3px; font-size:13px; background:var(--row); box-shadow:inset 0 1px #0002,inset -1px 0 #0001; color:#fffc }
+.wx-details b { font-size:18px; color:#fff }
+#shade #forecast { height:70px; padding:2px 4px; gap:3px; position:relative; overflow:hidden }
+#forecast .wx-symbol { width:63px; height:59px }
+#forecast .wx-summary { flex:1; min-width:0; font-size:17px }
+#forecast strong,#forecast small { display:block; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+#forecast .wx-summary small { font-size:13px; opacity:.8; margin-top:3px }
+#forecast .wx-hilo { color:#bbb; font-size:13px; font-weight:bold; line-height:1.2; padding-right:3px }
+#forecast .wx-hilo b { color:#fff }
+#forecast .wx-degrees { font:300 35px/1 "Helvetica Neue",Helvetica; letter-spacing:-1px }
+#forecast .wx-credit { position:absolute; bottom:2px; right:6px; font-size:9px; color:#bbb }
+#shade #forecast.wx-week { display:grid; grid-template-columns:repeat(6,1fr); gap:0 }
+#forecast.wx-week span { text-align:center; font-size:14px; min-width:0 }
+#forecast.wx-week small { font-size:11px; padding-top:2px; font-weight:bold }
+#forecast.wx-week .wx-symbol { height:34px; width:39px; margin:auto }
+@media (prefers-reduced-motion:reduce) { .wx-front,.wx-reverse { transition:none!important } }

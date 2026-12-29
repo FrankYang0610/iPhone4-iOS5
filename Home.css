@@ -1,0 +1,143 @@
+* { box-sizing:border-box; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent }
+html, body { margin:0; width:320px; height:480px; overflow:hidden; background:#000; font-family:"Helvetica Neue",Helvetica,sans-serif; -webkit-user-select:none; user-select:none; color:black; cursor:default; overscroll-behavior:none }
+button, input, textarea, select { font:inherit; color:inherit }
+button { border:0; background:none; padding:0; margin:0; cursor:pointer }
+input, textarea { -webkit-user-select:text; user-select:text; outline:none }
+img, a { -webkit-user-drag:none }
+[hidden] { display:none!important }
+::-webkit-scrollbar { display:none }
+#device,#wallpaper,#lock,#folder,#sleep { position:absolute; inset:0; overflow:hidden }
+#device { isolation:isolate; z-index:1; background:black; transition:transform .27s ease-out }
+#device.lifted { transform:translateY(-96px); pointer-events:none }
+#wallpaper { background:var(--wallpaper) center/cover no-repeat; color:white }
+#lock { background:var(--lockWallpaper,var(--wallpaper)) center/cover no-repeat; color:white; transition:transform .28s cubic-bezier(.22,.84,.32,1) }
+#lock.dragging { transition:none }
+#wallpaper { isolation:isolate }
+#status { position:absolute; inset:0 0 auto; display:flex; align-items:center; gap:3px; height:20px; padding:0 5px 1px 4px; background:rgba(0,0,0,.74); color:#f1f2f2; font:700 12px "Helvetica Neue",Helvetica,sans-serif; text-shadow:0 -1px 1px #222; white-space:nowrap }
+#status time { position:absolute; text-align:center; width:100%; left:0; font-size:13px }
+#status svg { fill:currentColor; filter:drop-shadow(0 -1px .4px #0005) }
+#bars { width:20px; height:12px; margin-right:-2px }
+#wifi { width:15px; height:12px; margin-left:1px }
+#battery { position:absolute; right:5px; top:4px; width:21px; height:11px; border:1px solid; border-radius:2.5px; padding:1px }
+#battery:after { content:""; position:absolute; left:20.5px; top:2.5px; width:2px; height:4px; border-radius:0 1px 1px 0; background:currentColor }
+#battery:before { display:block; content:""; width:100%; height:100%; background:linear-gradient(#d0d0d0,#fff) }
+#statusRight { margin-left:auto; margin-right:25px; display:flex; align-items:center; gap:4px }
+#playIcon { width:10px; height:10px; display:block }
+#alarmIcon { width:11px; height:11px; display:block }
+#device.inApp #status { background:linear-gradient(#fefefe,#c2c7cc 78%,#aeb5bd); color:#1b2333; text-shadow:0 1px #fff9 }
+#device.inApp #battery:before { background:linear-gradient(#59ad54,#0e8a12 52%,#7cd877) }
+#device.inApp #wifi { color:#0067c5 }
+#device.darkBar #status,#device.locked #status { background:#000; color:#fff; text-shadow:none }
+#device.darkBar #wifi,#device.locked #wifi {color:#fff}
+#pages { position:absolute; top:20px; left:0; height:337px; width:960px; display:flex; transform:translateX(-320px); transition:transform .34s cubic-bezier(.18,.8,.24,1) }
+#pages>section { width:320px; flex:none }
+.grid { display:grid; grid-template-columns:repeat(4,76.5px); grid-auto-rows:88px; align-content:start; padding:13px 7px 0 }
+.appIcon { display:flex; position:relative; flex-direction:column; align-items:center; width:76.5px; height:76px; color:white; text-align:center; font:700 11.5px/14px "Helvetica Neue",Helvetica,sans-serif; white-space:nowrap; letter-spacing:0; text-shadow:0 1px 2px #000d,0 1px .5px #0004 }
+.art { position:relative; width:57px; height:57px; flex:none; display:block; border-radius:10px; background-size:cover; background-repeat:no-repeat; box-shadow:0 2px 3px #0009,0 1px 1px #0005; overflow:hidden }
+.appIcon:active .art:after { position:absolute; content:""; inset:0; background:#0006 }
+.caption { padding-top:3px; z-index:1 }
+.calendarArt { background:linear-gradient(to bottom,#fff 16px,#eee 22px,#fff 27px,#fff 86%,#c9c9c9); color:#0b0b0b; text-shadow:none }
+.calendarArt .weekday { display:block; line-height:15px; font-size:9px; padding-top:1px; letter-spacing:0; color:white; text-shadow:0 -1px .5px #730000; background:linear-gradient(#ffa49b,#dd594c 35%,#c3372f 73%,#860f0b 95%,#5a110d); box-shadow:inset 0 1px #fff8,0 1px 1px #0006 }
+.calendarArt .date { display:block; font:400 39px/40px "Helvetica Neue",Helvetica; letter-spacing:-2px; padding-right:2px }
+.folderArt { display:grid; grid-template-columns:repeat(3,15px); grid-auto-rows:15px; align-content:start; gap:1.5px; padding:4.5px; background:linear-gradient(#747577,#28292b); box-shadow:inset 0 0 0 1.5px #c4c4c4,inset 0 3px 5px #000,0 2px 3px #0009 }
+.folderArt .art { width:15px; height:15px; border-radius:2.5px; box-shadow:0 1px 1px #0008 }
+#dots { position:absolute; top:369px; left:0; height:25px; display:flex; justify-content:center; width:100%; align-items:center }
+#dots button { width:16px; height:23px; display:grid; place-items:center; opacity:.48; color:white }
+#dots button.selected { opacity:1 }
+#dots button:not(:first-child):after { display:block; content:""; background:white; width:6px; height:6px; border-radius:50%; box-shadow:0 1px 2px #0003 }
+.lens { display:block; width:8px; height:8px; border:1.7px solid currentColor; border-radius:50%; position:relative; margin:0 1px 2px 0 }
+.lens:after { content:""; position:absolute; background:currentColor; width:4px; height:1.7px; transform:rotate(45deg); left:4.1px; top:5.5px; border-radius:1px }
+#dock { position:absolute; inset:auto 0 0; height:82px; padding-top:4px; isolation:isolate; transition:opacity .2s,transform .36s cubic-bezier(.22,.84,.32,1) }
+#wallpaper.unlocking #dock { animation:ios5DockRise .38s cubic-bezier(.22,.84,.32,1) both }
+@keyframes ios5DockRise { from { transform:translateY(88px) } to { transform:translateY(0) } }
+#dock:before { content:""; position:absolute; z-index:-1; left:-14px; top:32px; right:-14px; height:45px; background:linear-gradient(#e3edefc7,#838d93b3 5%,#b5bfc5c4 51%,#7e888e 97%,#f1f4f7); clip-path:polygon(8% 0,92% 0,100% 100%,0% 100%); border-top:1px solid #e9f0f8; box-shadow:inset 0 1px #0006 }
+#dock:after { content:""; position:absolute; inset:auto 0 0; height:5px; background:linear-gradient(#e0e4e7,#899297 27%,#4e5357 80%,#2c3034); box-shadow:0 -1px #fff6 }
+#dock .art { box-shadow:0 1px 3px #000a }
+#dock .caption { padding-top:2px; text-shadow:0 1px 2px #000e,0 1px 1px #0006 }
+#dock,#dots { transition:opacity .2s }
+#wallpaper.searching #dock { opacity:0; pointer-events:none }
+#search { padding:12px 10px; height:460px; position:relative }
+#search label { display:flex; align-items:center; height:32px; padding:0 9px; background:white; color:#93969c; border-radius:17px; box-shadow:inset 0 2px 4px #0009,0 1px #fff9 }
+#search .lens { transform:scale(1.5); margin:0 7px 3px 4px }
+#query { min-width:0; height:30px; border:0; padding:2px 4px 0; font-size:16px; color:#202226; flex:1; background:none; appearance:none }
+#results { position:absolute; z-index:1; top:55px; left:0; width:100%; max-height:405px; overflow-y:auto; background:white; color:#192433 }
+#results button { display:flex; width:100%; height:44px; padding:0 10px; align-items:center; gap:12px; border-bottom:1px solid #ccc; font-weight:bold }
+#results button:active { color:white; background:#1377e8 }
+#results .art { zoom:.56 }
+#results p { padding:12px 16px; margin:0 }
+.linen { background-color:#373a3e; background-image:repeating-linear-gradient(90deg,#0003,transparent 1px,#fff1 2px,transparent 3px),repeating-linear-gradient(#0004,transparent 1px,#fff1 2px,transparent 3px); box-shadow:inset 0 4px 9px #000a,inset 0 -3px 7px #0007 }
+#folder { background:#0006 }
+#folder>div { position:absolute; width:100%; top:108px; padding-top:9px; box-shadow:0 0 0 1px #fff6,inset 0 4px 7px #000c,inset 0 -3px 8px #000b }
+#folder strong { font-size:20px; margin-left:15px; text-shadow:0 1px 2px #000 }
+#folder>div:before { content:""; position:absolute; top:-9px; left:var(--tip,32px); border:10px solid transparent; border-top:none; border-bottom-color:#232425 }
+#switcher { isolation:isolate; z-index:0; visibility:hidden; transition:visibility 0s .27s; position:absolute; bottom:0; width:100%; height:96px; overflow:auto; color:white; display:flex; align-items:center; padding:0 4px }
+#switcher .appIcon { flex:none }
+#switcher>span { margin:auto; text-shadow:0 1px black; font-weight:500; color:#eee }
+#app { position:absolute; top:20px; left:0; width:320px; height:460px; overflow:hidden; background:white }
+#sleep { background:black }
+#shade { position:absolute; transform:translateY(-105%); top:20px; left:0; width:100%; height:460px; transition:transform .28s ease-out; color:white; padding:5px; text-shadow:0 -1px 1px #111; box-shadow:0 3px 8px #0009,inset 0 1px 5px #0008 }
+#shade button { background:#151b2166; width:100%; padding:6px 10px; border-radius:6px; box-shadow:inset 0 1px 5px #000b,0 .5px #fff8; display:flex; align-items:center; gap:12px; text-align:left; margin-bottom:7px; text-shadow:inherit }
+#shade #ticker { font:bold 12px Helvetica; padding:8px 9px; gap:5px; justify-content:space-between }
+#ticker em,#ticker i { background:#287327; font-style:normal; border-radius:3px; padding:3px }
+#ticker i { background:#a43429 }
+#noAlerts { text-align:center; color:#bbb; margin-top:140px; font-size:19px; font-weight:bold }
+.handle { position:absolute; width:44px; height:7px; border-radius:4px; background:#1b1c1e; box-shadow:0 1px #ffffff69; bottom:6px; left:138px }
+.lockTime,.unlock { position:absolute; text-align:center; width:100%; background:linear-gradient(#484d54cc,#1a1c21bf 49%,#0009 50%,#202329aa); box-shadow:0 1px #fffb,inset 0 -1px #000,0 2px 6px #0006; text-shadow:0 -1px 2px black }
+.lockTime { top:20px; height:96px; font-size:17px }
+.lockTime time { display:block; font:200 64px/66px "Helvetica Neue"; letter-spacing:-2px }
+.unlock { height:96px; bottom:0; border-top:1px solid #111; padding:22px 0 0 13px; box-shadow:inset 0 1px #fff7 }
+#track { position:relative; width:247px; border-radius:13px; background:linear-gradient(#090909,#232427 55%,#4c4f50); box-shadow:0 1px #fffa,inset 0 2px 4px #000; height:52px; overflow:hidden }
+#track span { display:block; margin-left:68px; line-height:51px; font-size:23px; padding-right:9px; text-shadow:none; background:linear-gradient(110deg,#aaa 40%,white 50%,#aaa 60%) 100% / 280% 100%; -webkit-background-clip:text; color:transparent; animation:shine 3s linear infinite }
+@keyframes shine { to { background-position:0 } }
+#slider { position:absolute; top:4px; left:4px; height:44px; width:64px; border-radius:10px; background:linear-gradient(#fff,#d9d9d9 50%,#ccc 51%,#bcbcbc); border:1px solid #d0d0d0; box-shadow:0 1px 3px #0008; display:grid; place-items:center }
+#slider svg,#quickCamera svg { width:30px; fill:#777; filter:drop-shadow(0 1px 0 #fff) }
+#quickCamera { position:absolute; bottom:22px; right:10px; width:42px; height:52px }
+#quickCamera svg { filter:drop-shadow(0 -1px 0 #000) }
+#hud { position:absolute; border-radius:12px; top:161px; left:85px; width:150px; height:150px; text-align:center; background:#151515bd; color:white; padding-top:11px; font-size:15px; pointer-events:none }
+#hud svg { display:block; width:100px; margin:7px auto 8px }
+#meter { height:8px; width:129px; border:1px solid #000; background:repeating-linear-gradient(90deg,white 0 7px,#000 7px 8px) left/var(--volume) 100% no-repeat,#111; margin:auto }
+.jiggle .appIcon { animation:wobble .14s ease-in-out infinite alternate }
+.jiggle .appIcon:nth-child(even) { animation-delay:-.11s }
+@keyframes wobble { from { transform:rotate(-2.2deg) } to { transform:rotate(2.2deg) } }
+.dragGhost { position:fixed; z-index:8; pointer-events:none; transform:scale(1.13); opacity:.94 }
+@media (prefers-reduced-motion: reduce) { * { animation-duration:.01s!important; transition-duration:.01s!important; animation-iteration-count:1!important } }
+
+#status .padlock { display:none; position:absolute; left:155px; width:10px; height:13px }
+#device.locked #status .padlock { display:block }
+#device.locked #status time { display:none }
+#dock .reflection { position:absolute; top:58px; border-bottom:1px solid #0006; transform:scaleY(-1); -webkit-mask-image:linear-gradient(transparent 56%,#0007); pointer-events:none }
+#dock .reflection .art { box-shadow:none }
+
+#switcher.open { visibility:visible; transition-delay:0s }
+
+#app:has(.me-camera) { top:0; height:480px }
+#device:not(.locked):not(.notifications):has(#app:not([hidden]) .me-camera) #status { display:none }
+
+/* iOS 5.1 Lock Screen Music Controls (double-click Home on Lock Screen, Guide p. 76) */
+#lock.musicMode .lockTime time, #lock.musicMode .lockTime span { display:none }
+#lock .lockArt { position:absolute; inset:116px 0 96px; display:none; place-items:center; background:#000 }
+#lock.musicMode .lockArt { display:grid }
+#lock.musicMode .lockArt:empty { display:none }
+#lock .lockArt img { width:320px; height:320px; object-fit:cover; display:block }
+#lock .lockMusic { display:none; flex-direction:column; align-items:center; justify-content:center; height:100%; padding:4px 16px 6px; gap:4px }
+#lock.musicMode .lockMusic { display:flex }
+.lockMusic-meta { width:100%; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font:700 12px/15px Helvetica; color:#e8edf5 }
+.lockMusic-btns { display:flex; align-items:center; justify-content:center; gap:26px }
+.lockMusic-btns button { width:34px; height:28px; display:grid; place-items:center; color:#fff; filter:drop-shadow(0 1px 2px #000) }
+.lockMusic-btns button svg { width:22px; height:20px; fill:currentColor }
+.lockMusic-vol { width:240px; height:8px; border-radius:4px; -webkit-appearance:none; background:linear-gradient(90deg,#1a78f2 0%,#5cb4ff var(--pct,65%),#d8dce2 var(--pct,65%),#aeb4be 100%); box-shadow:inset 0 1px 2px #000b,0 1px #ffffff30 }
+.lockMusic-vol::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; border:1px solid #3c424b; background:radial-gradient(circle at 38% 30%,#fff,#dfe4ea 50%,#a7aeb8 88%); box-shadow:0 1px 3px #000c }
+
+/* iOS 5.1 Multitasking Bar Audio Controls (flick right in App Switcher, Guide p. 76) */
+#switcher { scroll-snap-type:x mandatory }
+.sw-audio { flex:none; width:312px; height:86px; scroll-snap-align:start; display:flex; align-items:center; justify-content:space-between; padding:0 12px; gap:8px }
+.sw-rot { width:48px; height:48px; border-radius:10px; border:1px solid #ffffff38; background:linear-gradient(#555860,#2a2d33 50%,#1d1f24); box-shadow:0 2px 4px #0009,inset 0 1px #ffffff44; color:#e6eaf0; display:grid; place-items:center; font:700 20px/1 Helvetica }
+.sw-rot.locked { color:#59baff; border-color:#59baff88 }
+.sw-trans { display:flex; align-items:center; gap:10px }
+.sw-trans button { width:38px; height:38px; border-radius:50%; border:1.5px solid #ffffff88; background:linear-gradient(#e4e7ec,#adb3bc 50%,#8d949e); color:#1a1d22; box-shadow:0 2px 5px #000a,inset 0 1px #fff; display:grid; place-items:center }
+.sw-trans button:active { filter:brightness(.86) }
+.sw-trans button svg { width:16px; height:16px; fill:currentColor }
+.sw-music-shortcut { width:52px; height:52px; border-radius:10px; overflow:hidden; box-shadow:0 2px 4px #0009; display:grid; place-items:center }
+.sw-music-shortcut .art { width:52px; height:52px }
+.sw-apps { flex:none; min-width:312px; height:86px; scroll-snap-align:start; display:flex; align-items:center }
+.sw-apps > span { margin:auto; text-shadow:0 1px black; font-weight:500; color:#eee }
